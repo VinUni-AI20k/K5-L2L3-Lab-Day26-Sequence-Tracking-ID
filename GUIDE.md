@@ -50,7 +50,7 @@ Task **Day26-W** có 22 frame (0–21), 10 frame/s. Tọa độ của clip cố 
 - **Đáy box.** Trong **Side** và **Front**, so đáy với điểm mặt đường cạnh xe. Tìm box lơ lửng hoặc chìm dưới mặt đường.
 - **Hướng.** Trong **Top**, so đầu box với hướng thân xe ở frame này và các frame kề. Xem ảnh camera để phân biệt đầu và đuôi xe.
 - **Vị trí.** Trong **Top**, theo dõi tâm box và cụm điểm qua từng frame. Tìm frame mà tâm box nhảy lệch khỏi quỹ đạo của xe.
-- **ID.** Theo dõi từng cụm điểm trong **Top**. Xem ảnh camera để nhận ra cùng một xe qua màu và dáng. Kiểm tra một xe bị đổi sang ID khác, hai xe đổi ID cho nhau, hoặc một box hay một ID gộp hai xe.
+- **ID.** Chọn **Appearance → Color by → Instance** để mỗi Track có một màu, rồi đọc số ID trong bảng **Objects**. Theo dõi từng cụm điểm trong **Top**. Xem ảnh camera để nhận ra cùng một xe qua màu và dáng. Kiểm tra một xe bị đổi sang ID khác, hai xe đổi ID cho nhau, hoặc một box hay một ID gộp hai xe.
 
 ## 4. Vẽ hai Track còn thiếu ở clip W (phút 75–115)
 

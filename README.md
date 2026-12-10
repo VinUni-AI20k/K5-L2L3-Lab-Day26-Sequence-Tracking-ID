@@ -4,21 +4,25 @@ Bài cá nhân L2–L3. Thời lượng 240 phút, tổng 100 điểm.
 
 ## Bạn sẽ làm gì
 
-Mỗi xe trên đường được bao bằng một khối hộp 3D (cuboid). Nhãn có sẵn đang có lỗi, và vài xe chưa có khối. Việc của bạn là xem qua **cả chuỗi frame**, sửa cho đúng và vẽ phần còn thiếu.
+Trọng tâm của bài là **gán ID cho xe qua chuỗi frame** (tracking): cùng một xe phải mang cùng một ID từ frame đầu đến frame cuối. Mỗi xe là một khối hộp 3D, và một Track giữ khối của xe đó qua các frame. Bạn sửa chỗ ID bị sai, vẽ Track cho xe chưa có nhãn, rồi giữ khối khớp với xe.
 
-### 1. Làm quen màn hình CVAT 3D
+### 1. Gán ID qua các frame
 
-![Sáu vùng của màn hình CVAT 3D được đánh số](docs/img/man-hinh-chu-thich.png)
+![Ba tình huống: giữ đúng ID, một xe bị tách ID, hai xe bị đổi ID](docs/img/gan-id-qua-frame.png)
 
-### 2. Nhìn ra khối sai
+Mẹo tìm lỗi ID: trong CVAT, ở mục **Appearance**, chọn **Color by → Instance**. Mỗi Track có một màu riêng, nên khi tua bằng `D`/`F`, xe nào đổi màu là xe đó đổi ID. Hai đoạn của một xe bị tách ID có thể có màu gần giống nhau, vì vậy hãy đọc cả số ID trong bảng **Objects**. Số trong bảng Objects do CVAT tự đánh. ID gốc dùng trong phiếu QC là thuộc tính `ref`, xem ở mục **Details**.
+
+### 2. Giữ khối khớp với xe
+
+Một Track đúng ID vẫn cần khối đúng ở từng frame.
 
 ![Khối đúng so với sai kích thước, sai hướng, sai vị trí và sai cao độ](docs/img/loi-thuong-gap.png)
 
 Khối quay ngược 180° trông vẫn khít trong **Top**. Bật **Cuboid orientation** ở mục **Appearance** và đối chiếu mũi tên đỏ với đầu xe trong ảnh camera.
 
-### 3. Giữ đúng ID qua các frame
+### 3. Màn hình CVAT 3D
 
-![Một xe giữ một ID, so với một xe bị tách thành hai ID](docs/img/mot-xe-mot-id.png)
+![Sáu vùng của màn hình CVAT 3D được đánh số](docs/img/man-hinh-chu-thich.png)
 
 ## Các bước
 
