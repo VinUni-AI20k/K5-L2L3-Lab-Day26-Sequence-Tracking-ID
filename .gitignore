@@ -1,0 +1,19 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.tmp
+*.bak
+~$*
+*.zip
+!cvat/*.zip
+drafts/
+exports/
+tracks.json
+!submission/tracks.json
+tracks_w.json
+!submission/tracks_w.json
+review.csv
+!submission/review.csv
+tracks (*).json
+review (*).csv

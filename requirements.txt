@@ -1,0 +1,2 @@
+# CVAT 2.81.0 chạy bằng Docker trên máy bạn (xem docs/CVAT_3D.md).
+# Không có gói Python cần cài cho bài lab.
