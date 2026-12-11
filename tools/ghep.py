@@ -1,10 +1,14 @@
 """Ghép tệp của các thành viên và liệt kê chỗ chưa thống nhất.
 
-python3 ghep.py 1.json 2.json 3.json 4.json --goc d26_nhom_backup.zip --ra nhom_backup.zip
+Windows:
+    python tools/ghep.py nop_bai/p1/1.json nop_bai/p1/2.json nop_bai/p1/3.json nop_bai/p1/4.json --goc cvat/d26_nhom_backup.zip --ra nhom_p1.zip --bao-cao khac_biet_p1.csv
+
+macOS / Linux:
+    python3 tools/ghep.py nop_bai/p1/1.json nop_bai/p1/2.json nop_bai/p1/3.json nop_bai/p1/4.json --goc cvat/d26_nhom_backup.zip --ra nhom_p1.zip --bao-cao khac_biet_p1.csv
 
 Thứ tự tệp là thứ tự người 1, 2, ... trong bảng chia khúc. Mỗi tệp là annotations.json lấy từ
-Backup Task (hoặc chính tệp .zip backup). Kết quả là một tệp backup mới: Create from backup là mở được.
-Thêm --track ở Phase 2 để ghép theo gid.
+Backup Task (hoặc chính tệp .zip backup). Kết quả là một tệp backup mới (.zip) kèm tệp .json cùng tên:
+Create from backup là mở được. Thêm --track ở Phase 2 để ghép theo gid.
 """
 import argparse
 import csv
@@ -32,22 +36,24 @@ def thuoc_tinh(*rows):
     return {a.get("name", str(a.get("spec_id"))): str(a.get("value", "")) for row in rows for a in row.get("attributes", [])}
 
 
-def khoi(document):
-    """Mọi cuboid đang hiện, kể cả khối nội suy giữ nguyên từ keyframe trước (theo Track)."""
+def khoi(document, stop_frame=24):
+    """Mọi cuboid đang hiện, kể cả khối nội suy hoặc giữ nguyên từ keyframe trước (theo Track)."""
     out = []
     for s in document.get("shapes", []):
         if s["type"] == "cuboid":
-            out.append(dict(frame=s["frame"], label=s["label"], p=s["points"], gid=thuoc_tinh(s).get("gid", ""),
+            out.append(dict(frame=s["frame"], label=s["label"], p=s["points"], gid=thuoc_tinh(s).get("gid", "").strip(),
                             track=None, shape=s))
     for t, track in enumerate(document.get("tracks", [])):
         keys = sorted(track["shapes"], key=lambda s: s["frame"])
         for i, s in enumerate(keys):
             if s.get("outside"):
                 continue
-            end = keys[i + 1]["frame"] if i + 1 < len(keys) else s["frame"] + 1
+            has_next = i + 1 < len(keys)
+            end = keys[i + 1]["frame"] if has_next else stop_frame + 1
+            interp = has_next and not keys[i + 1].get("outside")
             for frame in range(s["frame"], end):
                 p = s["points"]
-                if i + 1 < len(keys):
+                if interp:
                     k = (frame - s["frame"]) / (end - s["frame"])
                     q = keys[i + 1]["points"]
                     p = [a + k * (b - a) for a, b in zip(p, q)]
@@ -84,7 +90,7 @@ def so_sanh(rows, chia, track):
             for x, y in cap:
                 if x["label"] != y["label"]:
                     them(frame, ten, f"khác lớp: {x['label']} / {y['label']}", x)
-                if any(abs(x["p"][i] - y["p"][i]) > 0.15 * max(abs(x["p"][i]), 0.1) for i in (6, 7, 8)):
+                if any(abs(x["p"][i] - y["p"][i]) > 0.15 * max(min(abs(x["p"][i]), abs(y["p"][i])), 0.1) for i in (6, 7, 8)):
                     them(frame, ten, "kích thước lệch quá 15%", x)
                 if abs(math.remainder(x["p"][5] - y["p"][5], 2 * math.pi)) > math.radians(15):
                     them(frame, ten, "hướng lệch quá 15 độ", x)
@@ -98,44 +104,72 @@ def chu(chia, k):
     return range(chia[k][0] if k == 0 else chia[k - 1][1] + 1, chia[k][1] + 1)
 
 
+def _tao_track_shapes(frames, stop_frame):
+    shapes = []
+    def them(frame, r, outside):
+        s = dict(r["shape"], frame=frame, points=r["p"], outside=outside, type="cuboid")
+        s.pop("label", None); s.pop("group", None); s.pop("source", None)
+        s["attributes"] = [a for a in s.get("attributes", []) if a.get("name") != "gid"]
+        shapes.append(s)
+    for frame in sorted(frames):
+        them(frame, frames[frame], False)
+        if frame + 1 not in frames and frame < stop_frame:
+            them(frame + 1, frames[frame], True)
+    return shapes
+
+
 def ghep(docs, chia, track):
-    rows = [[r for r in khoi(d) if chia[k][0] <= r["frame"] <= chia[k][1]] for k, d in enumerate(docs)]
+    stop_frame = chia[-1][1]
+    rows = [[dict(r, nguoi=k + 1) for r in khoi(d, stop_frame) if chia[k][0] <= r["frame"] <= chia[k][1]]
+            for k, d in enumerate(docs)]
     loi = so_sanh(rows, chia, track)
     giu = [r for k, rs in enumerate(rows) for r in rs if r["frame"] in chu(chia, k)]
-    ket = {"version": 0, "tags": [], "shapes": [], "tracks": []}
+    ket = {"version": 0, "tags": [], "shapes": [], "tracks": [], "intervals": []}
     if not track:
         ket["shapes"] = [dict(r["shape"], frame=r["frame"], points=r["p"]) for r in giu]
         for s, r in zip(ket["shapes"], giu):
-            s.setdefault("label", r["label"]); s.pop("outside", None)
+            s.setdefault("label", r["label"])
+            s.setdefault("group", 0)
+            s.setdefault("source", "manual")
+            s.pop("outside", None)
         return ket, loi
     nhom = {}
     for r in giu:
-        if not r["gid"]:
-            loi.append(dict(frame=r["frame"], nguoi="", van_de="thiếu gid", lop=r["label"], gid="",
-                            x=round(r["p"][0], 1), y=round(r["p"][1], 1)))
-        nhom.setdefault(r["gid"] or f"?{id(r['shape'])}", []).append(r)
-    for gid, rs in sorted(nhom.items()):
+        if r["gid"]:
+            key = ("gid", r["gid"])
+        elif r["track"] is not None:
+            key = ("missing_track", r["nguoi"], r["track"])
+        else:
+            key = ("missing_shape", r["nguoi"], id(r["shape"]))
+        nhom.setdefault(key, []).append(r)
+    for key, rs in sorted(nhom.items(), key=lambda kv: (kv[0][0], str(kv[0][1:]))):
+        has_gid = key[0] == "gid"
+        gid = key[1] if has_gid else ""
+        if not has_gid:
+            dau = min(rs, key=lambda r: r["frame"])
+            loi.append(dict(frame=dau["frame"], nguoi=str(dau["nguoi"]), van_de="thiếu gid",
+                            lop=dau["label"], gid="", x=round(dau["p"][0], 1), y=round(dau["p"][1], 1)))
         frames = {}
+        dups = []
         for r in rs:
             if r["frame"] in frames:
-                loi.append(dict(frame=r["frame"], nguoi="", van_de="một gid cho hai khối", lop=r["label"], gid=gid,
-                                x=round(r["p"][0], 1), y=round(r["p"][1], 1)))
-            frames[r["frame"]] = r
+                loi.append(dict(frame=r["frame"], nguoi=str(r["nguoi"]), van_de="một gid cho hai khối",
+                                lop=r["label"], gid=gid, x=round(r["p"][0], 1), y=round(r["p"][1], 1)))
+                dups.append(r)
+            else:
+                frames[r["frame"]] = r
         if len({r["label"] for r in rs}) > 1:
-            loi.append(dict(frame=min(frames), nguoi="", van_de="một gid có nhiều lớp", lop=rs[0]["label"], gid=gid, x="", y=""))
-        shapes = []
-        def them(frame, r, outside):
-            s = dict(r["shape"], frame=frame, points=r["p"], outside=outside, type="cuboid")
-            s.pop("label", None); s.pop("group", None); s.pop("source", None)
-            s["attributes"] = [a for a in s.get("attributes", []) if a.get("name") != "gid"]
-            shapes.append(s)
-        for frame in sorted(frames):
-            them(frame, frames[frame], False)
-            if frame + 1 not in frames and frame < chia[-1][1]:
-                them(frame + 1, frames[frame], True)
+            nguoi_lq = ",".join(sorted({str(r["nguoi"]) for r in rs}))
+            loi.append(dict(frame=min(frames), nguoi=nguoi_lq, van_de="một gid có nhiều lớp",
+                            lop=rs[0]["label"], gid=gid, x="", y=""))
+        attrs = [{"name": "gid", "value": gid}] if has_gid else []
         first = frames[min(frames)]
-        ket["tracks"].append(dict(label=first["label"], frame=min(frames), group=0, source="manual", shapes=shapes,
-                                  attributes=[] if gid.startswith("?") else [{"name": "gid", "value": gid}]))
+        ket["tracks"].append(dict(label=first["label"], frame=min(frames), group=0, source="manual",
+                                  shapes=_tao_track_shapes(frames, stop_frame), elements=[], attributes=attrs))
+        for dup in dups:
+            ket["tracks"].append(dict(label=dup["label"], frame=dup["frame"], group=0, source="manual",
+                                      shapes=_tao_track_shapes({dup["frame"]: dup}, stop_frame),
+                                      elements=[], attributes=attrs))
     return ket, loi
 
 
@@ -149,6 +183,8 @@ def main():
     a = ap.parse_args()
     if len(a.tep) not in CHIA:
         ap.error("cần đúng 4, 5 hoặc 6 tệp, theo thứ tự người 1..n")
+    if Path(a.ra).suffix.lower() != ".zip":
+        ap.error("--ra phải có đuôi .zip")
     if Path(a.ra).resolve() == Path(a.goc).resolve():
         ap.error("--ra phải khác tệp gốc")
     ket, loi = ghep([doc(p) for p in a.tep], CHIA[len(a.tep)], a.track)

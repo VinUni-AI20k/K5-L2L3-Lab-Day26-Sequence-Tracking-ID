@@ -1,20 +1,24 @@
 # Day 26 — Gán cuboid và tracking 3D theo nhóm
 
-Nhóm 4–6 người gán một chuỗi 25 frame LiDAR kèm ảnh camera trên CVAT 2.81.0, từ task chưa có khối nào.
-Mỗi người một khúc, cả nhóm phải thống nhất lớp, kích thước, hướng và ID để ghép được thành một chuỗi.
+**Loại bài:** Nhóm 4–6 người (K5 · L2L3 · Day 26). Cả nhóm dùng chung một repo fork công khai, nhưng **mỗi thành viên tự nộp link repo lên LMS**.
+
+Nhóm 4–6 người gán một chuỗi 25 frame LiDAR kèm ảnh camera trên **CVAT 2.81.0** (chạy Docker local tại `http://localhost:8080`), từ task chưa có khối nào.
+Mỗi người phụ trách một khúc frame, cả nhóm phải thống nhất lớp, kích thước, hướng và `gid` để ghép thành một chuỗi duy nhất.
 
 | Phút | Việc | Sản phẩm |
 |---|---|---|
-| 0–20 | Fork, nhận vai, đọc guideline | Bảng phân công |
+| 0–20 | Mở CVAT, fork repo theo mẫu, nhận vai, đọc guideline | `TEAM.md`, bộ sổ ở gốc |
 | 20–40 | Cả nhóm gán độc lập frame 0 và 12, so và chốt | `QUYET_DINH.md` |
-| 40–110 | **Phase 1 — cuboid:** gán khúc của mình | Tệp cá nhân |
-| 110–130 | Kiểm chéo, ghép, **push Phase 1 lên repo nhóm** | Commit `Phase 1` |
+| 40–110 | **Phase 1 — cuboid:** gán khúc của mình | `nop_bai/p1/<số>.json` và `goc/` |
+| 110–130 | Kiểm chéo, ghép, tự kiểm và **push Phase 1** | Commit `Phase 1` |
 | 130–140 | Nghỉ | |
-| 140–200 | **Phase 2 — tracking:** nối cuboid thành Track, gán `gid` | Tệp cá nhân |
-| 200–225 | Ghép, kiểm chỗ nối | Một chuỗi duy nhất |
-| 225–240 | Báo cáo, push, **nộp link repo lên LMS** | Repo nhóm |
+| 140–200 | **Phase 2 — tracking:** nối cuboid thành Track, gán `gid` | `nop_bai/p2/<số>.json` và `goc/` |
+| 200–225 | Ghép (`--track`), kiểm chỗ nối | `nop_bai/p2/nhom.json`, `SO_ID.csv` |
+| 225–240 | Hoàn thiện báo cáo nhóm & cá nhân, tự kiểm, push, **từng người nộp link trên LMS** | Repo nhóm public |
 
 Đọc theo thứ tự: [Guideline](GUIDELINE.md) → [Phối hợp](PHOI_HOP.md) → [Hướng dẫn thao tác và nộp bài](HUONG_DAN.md).
+
+Tài liệu chuẩn của bài lab: [Nộp bài & mẫu tên repo](SUBMISSION.md) · [Mốc kiểm tra](CHECKPOINTS.md) · [Thang điểm](RUBRIC.md) · [Quy định](RULES.md) · [Phân công nhóm](TEAM.md).
 
 ## Hai phase
 
@@ -31,12 +35,15 @@ Hai ảnh trên chỉ để minh họa, chụp từ dữ liệu khác với tên
 ## Điểm
 
 | Phần | Điểm | Của ai |
-|---|---|---|
+|---|---:|---|
 | Phase 1: cuboid ghép (đủ vật, đúng lớp, khít, đúng hướng) | 30 | Nhóm |
-| Phase 1: cuboid trong khúc của mình | 20 | Cá nhân |
+| Phase 1: cuboid trong khúc của mình (`goc/`) | 20 | Cá nhân |
 | Phase 2: giữ đúng ID, kể cả qua chỗ nối | 30 | Nhóm |
-| Phase 2: ID trong khúc của mình | 10 | Cá nhân |
+| Phase 2: ID trong khúc của mình (`goc/`) | 10 | Cá nhân |
 | Quy trình: sổ quyết định, sổ ID, biên bản kiểm chéo | 10 | Nhóm |
 
-Mỗi nhóm tự làm, không xem repo của nhóm khác. Gán đúng như thấy trong point cloud và ảnh. Không dùng nhãn hay mô hình dự đoán có sẵn.
-Nguồn và giấy phép dữ liệu: [NOTICE](data/NOTICE.md).
+Chi tiết tiêu chí chấm và điều kiện trừ điểm xem tại [RUBRIC.md](RUBRIC.md). Quy định liêm chính, AI và dữ liệu xem tại [RULES.md](RULES.md). Nguồn và giấy phép dữ liệu: [data/NOTICE.md](data/NOTICE.md).
+
+## Góp ý bài lab
+
+[Góp ý bài lab](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform)

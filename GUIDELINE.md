@@ -1,6 +1,6 @@
 # Label guideline
 
-Guideline là chuẩn chung. Gặp ca chưa có trong đây thì nhóm chốt một cách làm và ghi vào sổ quyết định.
+Guideline là chuẩn chung. Gặp ca chưa có trong đây thì nhóm chốt một cách làm và ghi vào `QUYET_DINH.md`.
 
 ## 1. Gán cái gì
 
@@ -31,15 +31,15 @@ Car 4 × 1,8 × 1,5 · Van 4,8 × 1,9 × 2 · Truck từ 6 × 2,3 × 2,8 · Pede
 
 | Thuộc tính | Giá trị | Nghĩa |
 |---|---|---|
-| occlusion | 0 / 1 / 2 | thấy gần đủ / bị che dưới một nửa / bị che quá nửa |
-| truncated | có / không | bị cắt ở mép ảnh |
-| uncertain | có / không | không chắc lớp hoặc kích thước |
-| gid | số | ID chung của nhóm (chỉ điền ở Phase 2) |
+| `occlusion` | `0` / `1` / `2` | thấy gần đủ / bị che dưới một nửa / bị che quá nửa (dùng khi vật còn hiện ≥ 10 điểm) |
+| `truncated` | `có` / `không` | bị cắt ở mép ảnh |
+| `uncertain` | `có` / `không` | không chắc lớp hoặc kích thước |
+| `gid` | số nguyên dương (`1`, `2`, `3`...) | ID chung của nhóm (chỉ điền ở Phase 2; không thêm số 0 ở đầu, không khoảng trắng hay chữ cái) |
 
 ## 4. Tracking (Phase 2)
 
-- Một vật ngoài đời = **một Track, một gid**, từ lúc xuất hiện đến khi biến mất.
-- Bị che rồi hiện lại: **giữ nguyên ID**. Ở frame không còn điểm nào, đặt `Occluded`; ra khỏi vùng gán thì `Outside`.
-- Ra khỏi vùng rồi quay lại và nhận ra chắc chắn là vật cũ: giữ ID. Không chắc: ID mới, ghi vào sổ.
-- Kích thước một Track **không đổi** giữa các frame (người đi bộ cho phép lệch dài/rộng theo bước chân tối đa 0,2 m).
-- Không đổi lớp giữa chừng.
+- Một vật ngoài đời = **một Track, một `gid`**, từ lúc xuất hiện đến khi biến mất.
+- **Bị che hẳn rồi hiện lại:** **giữ nguyên một Track và một `gid`**. Khi gộp qua frame vật bị che hoàn toàn (0 điểm), CVAT tự nội suy khối ở frame giữa: bật nút **Occluded (`Q` hoặc `/`)** cho frame nội suy đó (không xóa khối và không nhầm với thuộc tính `occlusion = 0/1/2`). Khi vật ra khỏi vùng gán hẳn, bấm nút **Outside (`O`)** tại frame đầu tiên vật không còn trong vùng.
+- **Ra khỏi vùng rồi quay lại:** nếu nhận ra chắc chắn là vật cũ thì giữ nguyên `gid`; không chắc thì cấp `gid` mới và ghi vào `QUYET_DINH.md`.
+- **Kích thước một Track không đổi** giữa các frame (người đi bộ cho phép lệch dài/rộng theo bước chân tối đa 0,2 m).
+- **Không đổi lớp** giữa chừng.
