@@ -1,48 +1,42 @@
-# Day 26 · Chuỗi frame 3D: giữ ID, kích thước và hướng
+# Day 26 — Gán cuboid và tracking 3D theo nhóm
 
-Bài cá nhân L2–L3. Thời lượng 240 phút, tổng 100 điểm, chia hai phase.
+Nhóm 4–6 người gán một chuỗi 25 frame LiDAR kèm ảnh camera trên CVAT 2.81.0, từ task chưa có khối nào.
+Mỗi người một khúc, cả nhóm phải thống nhất lớp, kích thước, hướng và ID để ghép được thành một chuỗi.
 
-| Phase | Phút | Làm gì | Điểm | Nộp ở đâu |
-|---|---|---|---|---|
-| Làm quen | 0–20 | Fork, tạo task, tập thao tác trên task nháp | 0 | Không nộp |
-| **1**, tại lớp | 20–120 | Dọn nhãn của một tracker kém trên 40 frame đường phố | 40 | Google Form: một tệp `.json`. Có phần thưởng nhỏ giữa lab |
-| Nghỉ | 120–130 | | | |
-| **2** | 130–240 | Vẽ Track còn thiếu ở A, sửa A và B, QC, báo cáo | 60 | Push lên fork công khai, nộp link trên LMS |
+| Phút | Việc | Sản phẩm |
+|---|---|---|
+| 0–20 | Fork, nhận vai, đọc guideline | Bảng phân công |
+| 20–40 | Cả nhóm gán độc lập frame 0 và 12, so và chốt | `QUYET_DINH.md` |
+| 40–110 | **Phase 1 — cuboid:** gán khúc của mình | Tệp cá nhân |
+| 110–130 | Kiểm chéo, ghép, **push Phase 1 lên repo nhóm** | Commit `Phase 1` |
+| 130–140 | Nghỉ | |
+| 140–200 | **Phase 2 — tracking:** nối cuboid thành Track, gán `gid` | Tệp cá nhân |
+| 200–225 | Ghép, kiểm chỗ nối | Một chuỗi duy nhất |
+| 225–240 | Báo cáo, push, **nộp link repo lên LMS** | Repo nhóm |
 
-**Chưa push bài lên fork trước phút 120**, vì fork công khai và người khác sẽ xem được.
+Đọc theo thứ tự: [Guideline](GUIDELINE.md) → [Phối hợp](PHOI_HOP.md) → [Hướng dẫn thao tác và nộp bài](HUONG_DAN.md).
 
-## Bạn sẽ làm gì
+## Hai phase
 
-Trọng tâm của bài là **gán ID cho xe qua chuỗi frame** (tracking): cùng một xe phải mang cùng một ID từ frame đầu đến frame cuối. Mỗi xe là một khối hộp 3D, và một Track giữ khối của xe đó qua các frame. Bạn sửa chỗ ID bị sai, vẽ Track cho xe chưa có nhãn, rồi giữ khối khớp với xe.
-
-### 1. Gán ID qua các frame
-
-![Ba tình huống: giữ đúng ID, một xe bị tách ID, hai xe bị đổi ID](docs/img/gan-id-qua-frame.png)
-
-Mẹo tìm lỗi ID: trong CVAT, ở mục **Appearance**, chọn **Color by → Instance**. Mỗi Track có một màu riêng, nên khi tua bằng `D`/`F`, xe nào đổi màu là xe đó đổi ID. Hai đoạn của một xe bị tách ID có thể có màu gần giống nhau, vì vậy hãy đọc cả số ID trong bảng **Objects**. Số trong bảng Objects do CVAT tự đánh. ID gốc dùng trong phiếu QC là thuộc tính `ref`, xem ở mục **Details**.
-
-### 2. Giữ khối khớp với xe
-
-Một Track đúng ID vẫn cần khối đúng ở từng frame.
+**Phase 1, cuboid.** Mỗi người vẽ khối cho mọi vật trong khúc của mình. Khối phải đủ, đúng lớp, khít và đúng hướng.
 
 ![Khối đúng so với sai kích thước, sai hướng, sai vị trí và sai cao độ](docs/img/loi-thuong-gap.png)
 
-Khối quay ngược 180° trông vẫn khít trong **Top**. Bật **Cuboid orientation** ở mục **Appearance** và đối chiếu mũi tên đỏ với đầu xe trong ảnh camera.
+**Phase 2, tracking.** Gộp các khối của cùng một vật thành một Track và đặt `gid` thống nhất cả nhóm.
 
-### 3. Màn hình CVAT 3D
+![Ba tình huống: giữ đúng ID, một xe bị tách ID, hai xe bị đổi ID](docs/img/gan-id-qua-frame.png)
 
-![Sáu vùng của màn hình CVAT 3D được đánh số](docs/img/man-hinh-chu-thich.png)
+Hai ảnh trên chỉ để minh họa, chụp từ dữ liệu khác với tên lớp khác. Lớp dùng trong bài xem ở [Guideline](GUIDELINE.md).
 
-## Các bước
+## Điểm
 
-1. **Fork** repo này vào tài khoản GitHub của bạn (giữ công khai), rồi `git clone` fork đó về máy.
-2. Bật CVAT 2.81 trên máy bạn (cài từ Day 08) và tạo **ba task** từ các tệp trong `cvat/`. Xem [CVAT 3D](docs/CVAT_3D.md).
-3. **Làm quen** trên task `Nhap`.
-4. **Phase 1.** Gán lại Track cho mọi ô tô trong task `Day26-P1`. Backup task và nộp Google Form trước phút 120.
-5. **Phase 2.** Vẽ Track còn thiếu ở A. Sửa Track ở A và B. Ghi 2 quyết định QC vào `submission/review.csv`.
-6. Backup task A-B, chép `annotations.json` thành `submission/tracks.json`, điền `submission/REPORT.md`.
-7. Commit, push lên fork và nộp **link fork** trên LMS trước hoặc tại phút 240. Xem [Nộp bài](SUBMISSION.md).
+| Phần | Điểm | Của ai |
+|---|---|---|
+| Phase 1: cuboid ghép (đủ vật, đúng lớp, khít, đúng hướng) | 30 | Nhóm |
+| Phase 1: cuboid trong khúc của mình | 20 | Cá nhân |
+| Phase 2: giữ đúng ID, kể cả qua chỗ nối | 30 | Nhóm |
+| Phase 2: ID trong khúc của mình | 10 | Cá nhân |
+| Quy trình: sổ quyết định, sổ ID, biên bản kiểm chéo | 10 | Nhóm |
 
-Không có giảng và demo: làm theo [Hướng dẫn](GUIDE.md). Không có công cụ tự kiểm. Hãy duyệt từng frame trong CVAT.
-
-[CVAT 3D](docs/CVAT_3D.md) · [Hướng dẫn](GUIDE.md) · [Mốc thời gian](CHECKPOINTS.md) · [Checklist](CHECKLIST.md) · [Thang điểm](RUBRIC.md) · [Quy định](RULES.md) · [Nộp bài](SUBMISSION.md)
+Mỗi nhóm tự làm, không xem repo của nhóm khác. Gán đúng như thấy trong point cloud và ảnh. Không dùng nhãn hay mô hình dự đoán có sẵn.
+Nguồn và giấy phép dữ liệu: [NOTICE](data/NOTICE.md).

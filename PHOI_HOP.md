@@ -1,0 +1,38 @@
+# Quy trình chia việc và đồng thuận
+
+## 1. Vai (mỗi người một vai, nhóm 4 thì người cuối kiêm hai)
+
+| Vai | Giữ gì |
+|---|---|
+| Trưởng nhóm | bảng phân công, ghép tệp, nộp |
+| Giữ guideline | `QUYET_DINH.md`: ca khó, cách chốt, frame ví dụ |
+| Giữ sổ ID | `SO_ID.csv`: gid, lớp, mô tả (màu/vị trí), frame đầu, frame cuối |
+| QC | biên bản kiểm chéo |
+| (5–6 người) Kiểm hướng và kích thước; Viết báo cáo | |
+
+## 2. Hiệu chỉnh trước khi chia
+
+Cả nhóm gán độc lập **frame 0 và frame 12**, đặt cạnh nhau, đếm số vật mỗi người gán,
+so lớp, hướng, kích thước. Mỗi chỗ khác nhau ghi một dòng vào `QUYET_DINH.md`. Chốt xong mới chia.
+
+## 3. Chia khúc (frame tính theo CVAT, 0–24)
+
+Khúc kề nhau gối **1 frame**. Khúc chia theo số khối nên số frame mỗi người khác nhau (đầu đoạn đông vật hơn).
+
+| Người | Nhóm 4 | Nhóm 5 | Nhóm 6 |
+|---|---|---|---|
+| 1 | 0–4 | 0–3 | 0–3 |
+| 2 | 4–9 | 3–7 | 3–6 |
+| 3 | 9–15 | 7–11 | 6–9 |
+| 4 | 15–24 | 11–16 | 9–12 |
+| 5 | | 16–24 | 12–17 |
+| 6 | | | 17–24 |
+
+## 4. Đồng thuận sau khi gán
+
+1. **Frame gối nhau:** hai người cạnh nhau so từng vật: có/không, lớp, kích thước lệch quá 15%, hướng lệch quá 15°.
+2. **Kiểm chéo:** người k kiểm khúc của người k+1 (người cuối kiểm người 1), ghi lỗi gồm frame, vật, vấn đề. Chủ khúc tự sửa.
+3. **Bất đồng:** theo guideline; guideline chưa nói thì xem lại ảnh và point cloud, biểu quyết, người giữ guideline chốt và ghi lại.
+4. **Phase 2:** người 1 cấp gid cho khúc của mình; người kế tiếp nhận gid của vật có mặt ở frame gối nhau, rồi mới cấp số mới. Mọi số mới đều ghi vào `SO_ID.csv`.
+5. **Ghép:** trưởng nhóm chạy `tools/ghep.py` (xem [Hướng dẫn](HUONG_DAN.md)), mở `khac_biet_p1.csv` (Phase 2: `khac_biet_p2.csv`), xử lý từng dòng rồi ghép lại.
+6. **Giữ tệp gốc:** mỗi người xuất bản của mình **trước** khi sửa theo kiểm chéo (để chấm cá nhân).
