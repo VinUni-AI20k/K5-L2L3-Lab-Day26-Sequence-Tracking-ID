@@ -42,6 +42,45 @@ và `nhom_p1.json`.
 6. Lấy `annotations.json` như trên, đặt vào `nop_bai/p2/<số>.json`, chép thêm một bản vào
    `nop_bai/p2/goc/` và không sửa bản đó nữa.
 
+### Các nút dùng khi làm Track
+
+**Thanh công cụ bên trái** (ba nút dưới công cụ cuboid)
+
+| Nút | Phím | Dùng để |
+|---|---|---|
+| Merge (hai ô chữ nhật so le) | `M` | Gộp khối ở nhiều frame thành một Track. Bấm `M`, chọn khối, bấm `M` để chốt |
+| Group (ô có khung bao) | `G` | Nhóm các vật. **Bài này không dùng**, Group không gán cùng ID |
+| Split (ô bị chia đôi) | `Alt+M` | Cắt một Track thành hai tại frame đang xem, dùng khi gộp nhầm |
+
+**Thẻ của một Track** trong bảng Objects bên phải
+
+![Mười nút trên thẻ Track, đánh số từ 1 đến 10](docs/img/nut-track.jpg)
+
+| Số | Nút | Phím | Dùng để |
+|---|---|---|---|
+| 1 | Keyframe đầu | | Nhảy đến frame đầu tiên đã đặt khối của vật |
+| 2 | Keyframe trước | `E` | Lùi đến keyframe liền trước |
+| 3 | Keyframe sau | `R` | Tiến đến keyframe liền sau |
+| 4 | Keyframe cuối | | Nhảy đến frame cuối cùng đã đặt khối |
+| 5 | Outside | `O` | Vật đã ra khỏi vùng gán: Track không còn hiện từ frame này |
+| 6 | Lock | `L` | Khóa vật để không sửa nhầm |
+| 7 | Occluded | `Q` hoặc `/` | Đánh dấu vật bị che ở frame này, Track vẫn giữ |
+| 8 | Hidden | `H` | Tạm ẩn trên màn hình cho đỡ rối, không đổi dữ liệu |
+| 9 | Keyframe | `K` | Sao đặc nghĩa là frame này có khối do bạn đặt. Sửa khối sẽ tự thành keyframe |
+| 10 | Pinned | `P` | Ghim khối để không kéo lệch bằng chuột |
+
+Mở `DETAILS` ở cuối thẻ để điền `gid`.
+
+**Di chuyển và sửa sai**
+
+| Phím | Dùng để |
+|---|---|
+| `F` / `D` | Sang frame sau / lùi frame trước |
+| `Ctrl+Z` (Mac: `Cmd+Z`) | Hoàn tác, kể cả một lần gộp |
+| `Ctrl+S` (Mac: `Cmd+S`) | Lưu. Lưu thường xuyên, và lưu trước khi Backup task |
+
+Khi gộp, chọn khối ở **mọi frame** vật xuất hiện trong khúc của bạn, đừng bỏ cách frame.
+
 Ghép có thêm `--track`:
 
 ```bash
