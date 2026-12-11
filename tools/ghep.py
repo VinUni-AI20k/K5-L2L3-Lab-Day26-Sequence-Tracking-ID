@@ -26,10 +26,18 @@ CHIA = {4: [(0, 4), (4, 9), (9, 15), (15, 24)],
 def doc(path):
     if zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as z:
+            if "annotations.json" not in z.namelist():
+                raise ValueError(f"{path}: tệp .zip không có annotations.json")
             data = json.loads(z.read("annotations.json"))
     else:
         data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
-    return data[0] if isinstance(data, list) else data
+    if isinstance(data, list):
+        if not data:
+            raise ValueError(f"{path}: tệp annotations.json rỗng ([])")
+        data = data[0]
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: không đúng định dạng đối tượng CVAT annotations.json")
+    return data
 
 
 def thuoc_tinh(*rows):
@@ -187,7 +195,11 @@ def main():
         ap.error("--ra phải có đuôi .zip")
     if Path(a.ra).resolve() == Path(a.goc).resolve():
         ap.error("--ra phải khác tệp gốc")
-    ket, loi = ghep([doc(p) for p in a.tep], CHIA[len(a.tep)], a.track)
+    try:
+        docs = [doc(p) for p in a.tep]
+    except (OSError, ValueError, json.JSONDecodeError) as e:
+        ap.error(f"không đọc được tệp đầu vào: {e}")
+    ket, loi = ghep(docs, CHIA[len(a.tep)], a.track)
     with zipfile.ZipFile(a.goc) as src, zipfile.ZipFile(a.ra, "w", zipfile.ZIP_DEFLATED) as dst:
         for name in src.namelist():
             dst.writestr(name, json.dumps([ket]) if name == "annotations.json" else src.read(name))

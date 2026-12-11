@@ -16,9 +16,9 @@ Mỗi người phụ trách một khúc frame, cả nhóm phải thống nhất 
 | 200–225 | Ghép (`--track`), kiểm chỗ nối | `nop_bai/p2/nhom.json`, `SO_ID.csv` |
 | 225–240 | Hoàn thiện báo cáo nhóm & cá nhân, tự kiểm, push, **từng người nộp link trên LMS** | Repo nhóm public |
 
-Đọc theo thứ tự: [Guideline](GUIDELINE.md) → [Phối hợp](PHOI_HOP.md) → [Hướng dẫn thao tác và nộp bài](HUONG_DAN.md).
+Làm bài theo thứ tự: [Guideline](GUIDELINE.md) → [Phối hợp](PHOI_HOP.md) → [Hướng dẫn thao tác](HUONG_DAN.md).
 
-Tài liệu chuẩn của bài lab: [Nộp bài & mẫu tên repo](SUBMISSION.md) · [Mốc kiểm tra](CHECKPOINTS.md) · [Thang điểm](RUBRIC.md) · [Quy định](RULES.md) · [Phân công nhóm](TEAM.md).
+Tra cứu quy định và chấm điểm: [Nộp bài & mẫu tên repo](SUBMISSION.md) · [Mốc kiểm tra](CHECKPOINTS.md) · [Thang điểm](RUBRIC.md) · [Quy định](RULES.md) · [Phân công nhóm](TEAM.md).
 
 ## Hai phase
 

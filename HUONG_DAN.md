@@ -18,7 +18,7 @@ Bài này dùng **CVAT 2.81.0 chạy bằng Docker trên laptop của bạn** (�
 1. **Fork và dựng khung nhóm (phút 0–20):**
    - Trưởng nhóm fork repo đề theo đúng mẫu tên `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID` trong [SUBMISSION.md](SUBMISSION.md), để **public**, mời toàn bộ thành viên làm collaborator.
    - Chép 3 tệp `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md` từ `mau/` ra **thư mục gốc**, điền bảng thành viên vào `TEAM.md` (STT `1..n` khớp tên tệp `1.json..n.json`), commit khung ban đầu rồi mọi người clone bằng URL HTTPS của fork nhóm.
-2. **Tạo task `P1`:** mỗi người mở CVAT → **Tasks → + → Create from backup** → chọn `cvat/d26_nhom_backup.zip`, đổi tên task thành `P1`.
+2. **Tạo task `P1`:** mỗi người mở CVAT → **Tasks → + → Create from backup** → chọn `cvat/d26_nhom_backup.zip`. CVAT sẽ tạo task tên mặc định `d26v2-nhom-25` — bấm vào tên task để đổi ngay thành `P1` (tránh trùng tên khi tạo `P2` ở Phase 2).
 3. **Kiểm tra task:** mở job, xác nhận thấy point cloud, ảnh camera, 5 lớp (`Car`, `Van`, `Truck`, `Pedestrian`, `Cyclist`), số frame chạy `0–24` và chưa có khối nào.
 4. **Hiệu chỉnh cả nhóm (phút 20–40):** mỗi người gán độc lập **frame 0 và frame 12** ngay trong `P1`, so kết quả cạnh nhau theo [PHOI_HOP.md](PHOI_HOP.md) và ghi mọi điểm đã chốt vào `QUYET_DINH.md`. Xong bước này, thành viên không phụ trách frame 0 hoặc 12 có thể xóa 2 frame hiệu chỉnh cho gọn (nếu để nguyên, `tools/ghep.py` cũng tự lọc theo đúng khúc).
 
@@ -53,7 +53,7 @@ Nhóm 5–6 người thêm `nop_bai/p1/5.json`, `nop_bai/p1/6.json` theo đúng 
 
 ## 3. Phase 2 — tracking (phút 140–225)
 
-1. Mỗi người `git pull`, chạy lại đúng lệnh ghép Phase 1 ở trên với **đúng đủ số tệp của nhóm (4, 5 hoặc 6 tệp)** để tạo lại `nhom_p1.zip` trên máy (tệp `.zip` không nằm trong repo), rồi **Create from backup** từ `nhom_p1.zip`, đổi tên task thành `P2`.
+1. Mỗi người `git pull`, chạy lại đúng lệnh ghép Phase 1 ở trên với **đúng đủ số tệp của nhóm (4, 5 hoặc 6 tệp)** để tạo lại `nhom_p1.zip` trên máy (tệp `.zip` không nằm trong repo), rồi **Create from backup** từ `nhom_p1.zip`. Mở task mới tạo (tên mặc định `d26v2-nhom-25`) và đổi tên ngay thành `P2`.
 2. Trong khúc của mình, với từng vật xuất hiện từ 2 frame trở lên: bấm `M` (nút **Merge** ở thanh trái sáng lên), bấm vào khối của vật đó ở lần lượt từng frame (`F` để sang frame sau), bấm `M` lần nữa để gộp thành một Track.
    - Gộp xong, mục của vật trong bảng **Objects** bên phải đổi từ `CUBOID SHAPE` thành `CUBOID TRACK`. Khung 3D không ghi số lên khối, nên kéo cửa sổ đủ rộng để thấy bảng này.
    - Số ở góc mục là ID do CVAT tự đánh, mỗi máy một khác. `gid` mới là ID chung của nhóm.
@@ -121,7 +121,7 @@ Xử lý toàn bộ lỗi trong `khac_biet_p2.csv`, mở `nhom_p2.zip` trong CVA
 ## 4. Nộp cuối (phút 225–240)
 
 1. Hoàn thiện `TEAM.md`, `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md`, báo cáo nhóm `report/team/group_report.md` và báo cáo từng thành viên `report/team/<MSSV>_<HoTen>.md` (xem chi tiết cấu trúc và hạn nộp theo múi giờ `GMT+7` tại [SUBMISSION.md](SUBMISSION.md)).
-2. Chạy tự kiểm trước khi push (thay `<4|5|6>` theo số thành viên):
+2. Chạy tự kiểm trước khi push (**nhóm 5 hoặc 6 người bắt buộc đổi `--so-nguoi 4` thành `5` hoặc `6`**):
    - Windows: `python tools/kiem_tra.py --phase 2 --so-nguoi 4`
    - macOS / Linux: `python3 tools/kiem_tra.py --phase 2 --so-nguoi 4`
 3. Chạy `git status --short` để bảo đảm không commit tệp `.zip` ngoài `cvat/` hay dữ liệu giải nén CVAT, rồi commit và push lên repo fork public của nhóm.

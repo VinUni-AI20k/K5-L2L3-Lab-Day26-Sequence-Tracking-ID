@@ -60,7 +60,7 @@ Mọi thành viên clone bằng **URL HTTPS của fork nhóm**, không tạo rep
 
 ## Tự kiểm tra trước khi push
 
-Chạy công cụ tự kiểm tra (thay `<4|5|6>` bằng số thành viên của nhóm):
+Chạy công cụ tự kiểm tra (ví dụ dưới dành cho nhóm 4 người; **nhóm 5 hoặc 6 người bắt buộc đổi `--so-nguoi 4` thành `5` hoặc `6`**):
 
 Windows (PowerShell / CMD):
 

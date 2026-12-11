@@ -44,6 +44,16 @@ def dem_dong_bang(path: Path) -> int:
     return max(0, count - 1)
 
 
+def con_placeholder_md(txt: str) -> bool:
+    for line in txt.splitlines():
+        s = line.strip()
+        if s == "..." or re.search(r":\s*\.\.\.\s*$", s) or re.match(r"^\d+\.\s*\.\.\.\s*$", s):
+            return True
+        if s.startswith("|") and any(c.strip() == "..." for c in s.strip("|").split("|")):
+            return True
+    return False
+
+
 def kiem_tra(phase: int, so_nguoi: int):
     fails = []
     warns = []
@@ -58,14 +68,19 @@ def kiem_tra(phase: int, so_nguoi: int):
         fail(f"--so-nguoi phải là 4, 5 hoặc 6 (đang nhận {so_nguoi})")
         return fails, warns
 
+    # 0. Giữ nguyên tệp đề gốc bắt buộc
+    for req_file in ("cvat/d26_nhom_backup.zip", "data/NOTICE.md"):
+        if not (ROOT / req_file).exists():
+            fail(f"Thiếu tệp gốc bắt buộc {req_file} (không được xóa)")
+
     # 1. TEAM.md
     team_md = ROOT / "TEAM.md"
     if not team_md.exists():
         fail("Thiếu TEAM.md ở thư mục gốc")
     else:
         txt = team_md.read_text(encoding="utf-8-sig")
-        if any(tok in txt for tok in ("<TenNhom>", "<HoVaTen>", "Kn-L")):
-            fail("TEAM.md vẫn còn placeholder mẫu; hãy điền đủ thông tin nhóm và thành viên")
+        if any(tok in txt for tok in ("<TenNhom>", "<HoVaTen>", "<Level>", "<MSSV>", "<số>", "Kn-L")):
+            fail("TEAM.md vẫn còn placeholder mẫu (<Level>, <TenNhom>, <HoVaTen>...); hãy điền đủ thông tin nhóm và thành viên")
         rows = dem_dong_bang(team_md)
         if rows < so_nguoi:
             fail(f"TEAM.md mới có {rows} dòng thành viên đã điền đủ, cần đủ {so_nguoi} người")
@@ -87,7 +102,7 @@ def kiem_tra(phase: int, so_nguoi: int):
                 try:
                     d = doc_ann(p)
                     if not d.get("shapes") and not d.get("tracks"):
-                        warn(f"{rel} chưa có cuboid nào")
+                        fail(f"{rel} chưa có cuboid nào (tệp rỗng sẽ mất điểm phần này)")
                 except Exception as e:
                     fail(f"{rel} không đọc được JSON: {e}")
 
@@ -115,7 +130,7 @@ def kiem_tra(phase: int, so_nguoi: int):
                     try:
                         d = doc_ann(p)
                         if not d.get("tracks") and not d.get("shapes"):
-                            warn(f"{rel} chưa có Track hoặc cuboid nào")
+                            fail(f"{rel} chưa có Track hoặc cuboid nào (tệp rỗng sẽ mất điểm phần này)")
                     except Exception as e:
                         fail(f"{rel} không đọc được JSON: {e}")
 
@@ -167,8 +182,8 @@ def kiem_tra(phase: int, so_nguoi: int):
             fail("Thiếu report/team/group_report.md")
         else:
             txt = gr.read_text(encoding="utf-8-sig")
-            if "\n...\n" in txt or txt.strip().endswith("..."):
-                warn("report/team/group_report.md vẫn còn chỗ đánh dấu '...' chưa điền")
+            if con_placeholder_md(txt):
+                fail("report/team/group_report.md vẫn còn chỗ đánh dấu '...' chưa điền")
 
         # Individual reports in report/team/<MSSV>_<HoTen>.md
         team_dir = ROOT / "report/team"
@@ -179,6 +194,9 @@ def kiem_tra(phase: int, so_nguoi: int):
                     continue
                 if REPORT_RE.match(p.name):
                     ind_files.append(p)
+                    ind_txt = p.read_text(encoding="utf-8-sig")
+                    if "HoVaTen-MSSV" in ind_txt or con_placeholder_md(ind_txt):
+                        fail(f"{p.relative_to(ROOT).as_posix()} vẫn còn placeholder mẫu chưa điền")
                 else:
                     warn(f"Tệp {p.relative_to(ROOT)} chưa đúng mẫu report/team/<MSSV>_<HoTen>.md")
         if len(ind_files) < so_nguoi:
