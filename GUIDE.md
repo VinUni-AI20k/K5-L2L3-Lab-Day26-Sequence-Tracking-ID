@@ -2,17 +2,19 @@
 
 Toàn bộ phần gán và sửa nhãn làm trên **CVAT 3D**. Phiếu QC là `submission/review.csv`, báo cáo là `submission/REPORT.md`, mở bằng trình soạn văn bản hoặc Excel. Cài đặt, phím tắt và cách mở task nằm trong [CVAT 3D](docs/CVAT_3D.md).
 
-Buổi này không có giảng và demo. Làm theo thứ tự dưới đây và bám [mốc thời gian](CHECKPOINTS.md). Nếu chậm tiến độ, chuyển sang phần có điểm tiếp theo. Từ phút 220, dừng tìm thêm lỗi và ghi QC từ các vị trí đã xem. Từ phút 230, dừng chỉnh bài, lưu CVAT, tạo backup, hoàn tất báo cáo và nộp. Nếu không push được, xem [Nộp bài](SUBMISSION.md).
+Buổi này không có giảng và demo. Làm theo thứ tự dưới đây và bám [mốc thời gian](CHECKPOINTS.md). Nếu chậm tiến độ, chuyển sang phần có điểm tiếp theo. Bài chia hai phase: **Phase 1** (phút 20–120) là task Day26-P1, nộp qua Google Form. **Phase 2** (phút 130–240) là clip A, B, QC và nộp link GitHub. Hết giờ Phase 1 thì nộp những gì đang có rồi làm tiếp.
+
+Từ phút 220, dừng tìm thêm lỗi và ghi QC từ các vị trí đã xem. Từ phút 230, dừng chỉnh bài, lưu CVAT, tạo backup, hoàn tất báo cáo và nộp. Nếu không push được, xem [Nộp bài](SUBMISSION.md).
 
 ## 1. Chuẩn bị
 
 1. Mở repo lớp theo link trên LMS, bấm **Fork** để tạo bản sao trong tài khoản GitHub của bạn, giữ chế độ công khai. Clone **fork của bạn** về máy bằng `git clone`, với URL lấy ở nút **Code**. Máy chưa có Git: trên Windows cài Git for Windows từ trang chính thức, trên macOS chạy `xcode-select --install`.
-2. Bật CVAT và tạo hai task **Day26-W** và **Day26-A-B** bằng **Create from backup** theo [CVAT 3D](docs/CVAT_3D.md), mục 0 và 1.
-3. Tua hết frame của cả hai task để chắc point cloud, ảnh camera và các khối đều hiện.
+2. Bật CVAT và tạo ba task bằng **Create from backup** theo [CVAT 3D](docs/CVAT_3D.md), mục 0 và 1: `Nhap` (`d26_w_backup.zip`), `Day26-P1` (`d26_p1_backup.zip`) và `Day26-A-B` (`d26_task_backup.zip`).
+3. Tua hết frame của `Day26-P1` và `Day26-A-B` để chắc point cloud, ảnh camera và các khối đều hiện. Tệp P1 khoảng 40 MB, nên tạo task trước giờ học.
 
-## 2. Tự làm quen (phút 0–25)
+## 2. Tự làm quen (phút 0–20)
 
-Phần này không chấm điểm, nhưng làm hết thì các phần sau mới nhanh. Tạo thêm một task nháp bằng **Create from backup** với `cvat/d26_w_backup.zip`, đặt tên `Nhap`. Thử thoải mái trong task đó rồi xóa. Đọc [CVAT 3D](docs/CVAT_3D.md), mục 3, trong lúc làm.
+Phần này không chấm điểm, nhưng làm hết thì Phase 1 mới nhanh. Dùng task `Nhap`, thử thoải mái. Đọc [CVAT 3D](docs/CVAT_3D.md), mục 3, trong lúc làm.
 
 ![Màn hình CVAT 3D: khung chính, ảnh camera, ba khung Top, Side, Front và bảng Objects](docs/img/man-hinh.jpg)
 
@@ -27,24 +29,35 @@ Làm đủ sáu việc, tự đánh dấu khi làm được:
 
 ![Nút Draw new cuboid ở thanh bên trái, chọn Track](docs/img/ve-track.jpg)
 
-## 3. Sửa tám lỗi ở clip W (phút 25–75)
+## 3. Phase 1: dọn nhãn của một tracker kém (phút 20–115)
 
-Task **Day26-W** có 22 frame (0–21), 10 frame/s. Tọa độ của clip cố định theo mặt đường, nên **xe đỗ phải đứng yên** qua mọi frame. Clip có **tám lỗi**:
+Task **Day26-P1** có 40 frame, 5 frame/s. Xe thu thập đi từ vòng xuyến ra đường hai chiều. Tọa độ cố định theo mặt đường. Nhãn có sẵn là đầu ra của một tracker kém, nên **đừng tin chúng**:
 
-| Nhóm | Số lỗi | Gợi ý |
-|---|---:|---|
-| Kích thước | 2 | Một lỗi ở một frame, một lỗi phình dần qua nhiều frame |
-| Hướng | 2 | Một khối quay ngược 180°, một khối xoay lệch dần |
-| Vị trí | 2 | Một khối nhảy ở một frame, một xe đỗ có khối trượt dần |
-| Cao độ | 1 | |
-| ID | 1 | Một xe bị tách thành hai Track |
+- một xe bị vỡ thành nhiều Track;
+- hai xe bị tráo ID;
+- có xe không được phát hiện, hoặc chỉ được phát hiện vài frame;
+- có Track nằm trên thứ không phải xe;
+- khối lệch vị trí, hướng và kích thước ở nhiều frame.
 
-1. Tua từng frame bằng `D`/`F`, kiểm tra theo mục **Xem từng frame** dưới đây.
-2. Lỗi trôi dần khó thấy khi bấm `F`, vì mỗi bước rất nhỏ. Với từng Track, so frame đầu, frame giữa và frame cuối.
-3. Sửa trực tiếp trên khối ở **mọi frame bị lệch**. Với lỗi tách ID, dùng `M` theo đúng thao tác ở [CVAT 3D](docs/CVAT_3D.md), mục 3.
-4. Giữ nguyên các khối đã đúng. Lưu bằng `Ctrl` + `S`.
+Không có số lượng lỗi cho trước. Ảnh camera là căn cứ để biết có bao nhiêu xe.
 
-### Xem từng frame (dùng cho cả ba clip)
+**Gán những gì:** mọi ô tô và xe van **nhìn thấy trong ảnh camera** và cách xe thu thập (tâm các vòng quét) không quá khoảng 40 m, đang chạy hay đang đỗ. Không gán xe máy, xe đạp, người, rơ-moóc, máy xúc. Xe phía sau xe thu thập không chấm.
+
+**Mỗi xe một Track** từ frame đầu đến frame cuối nó còn trong vùng, kể cả đoạn bị che. Một kích thước cho cả Track. Bật **Outside** khi xe ra khỏi vùng.
+
+Gợi ý cách làm:
+
+1. Xem ảnh camera cả 40 frame trước, ghi ra giấy từng chiếc xe: màu, dáng, frame vào, frame ra.
+2. Chọn **Appearance → Color by → Instance** để thấy Track nào đổi giữa chừng.
+3. Xóa Track thừa, gộp các đoạn của cùng một xe (`M`), tách chỗ bị tráo (`Alt` + `M`). Làm ID đúng trước.
+4. Chỉnh khối: đo kích thước ở frame gần và dày điểm nhất, rồi giữ cho cả Track. Đặt keyframe cách vài frame và để CVAT nội suy.
+5. Vẽ các xe còn thiếu.
+
+### Cách chấm (40 điểm)
+
+Giữ đúng ID chiếm một nửa, khớp khối khoảng một phần ba, không thừa khối là phần còn lại. Chi tiết ở [thang điểm](RUBRIC.md). Nộp nguyên tệp ban đầu được 0 điểm.
+
+### Xem từng frame (dùng cho cả A và B)
 
 - **Kích thước.** So chiều dài và rộng trong **Top**, chiều cao trong **Side** và bề rộng trong **Front**. Tìm mặt box hụt thân xe hoặc dư nhiều so với cụm điểm.
 - **Đáy box.** Trong **Side** và **Front**, so đáy với điểm mặt đường cạnh xe. Tìm box lơ lửng hoặc chìm dưới mặt đường.
@@ -52,16 +65,15 @@ Task **Day26-W** có 22 frame (0–21), 10 frame/s. Tọa độ của clip cố 
 - **Vị trí.** Trong **Top**, theo dõi tâm box và cụm điểm qua từng frame. Tìm frame mà tâm box nhảy lệch khỏi quỹ đạo của xe.
 - **ID.** Chọn **Appearance → Color by → Instance** để mỗi Track có một màu, rồi đọc số ID trong bảng **Objects**. Theo dõi từng cụm điểm trong **Top**. Xem ảnh camera để nhận ra cùng một xe qua màu và dáng. Kiểm tra một xe bị đổi sang ID khác, hai xe đổi ID cho nhau, hoặc một box hay một ID gộp hai xe.
 
-## 4. Vẽ hai Track còn thiếu ở clip W (phút 75–115)
+## Nộp Phase 1 (phút 115–120)
 
-Hàng xe đỗ bên **trái** đường thiếu khối ở **hai chiếc**. Bạn thấy cụm điểm hình xe mà không có cuboid nào.
+1. Bấm **Save** ở task Day26-P1, rồi **Actions → Backup Task** và tải ZIP ở trang **Requests**.
+2. Mở ZIP, chép `annotations.json` ra ngoài và đổi tên thành **mã học viên** của bạn, ví dụ `MAHOCVIEN.json`.
+3. Mở Google Form giảng viên gửi, tải tệp đó lên và bấm **Gửi** trước phút 120. Mỗi người gửi một lần, nên kiểm tra tên tệp trước khi gửi.
 
-1. Tua hết clip để tìm hai cụm điểm đó. Dùng ảnh camera để xác nhận là xe.
-2. Đo kích thước ở frame gần và dày điểm nhất (thường là cuối clip). Vẽ **Track** tại frame đầu tiên bạn thấy được cụm điểm, rồi giữ cùng L/W/H cho cả Track.
-3. Xe đỗ đứng yên: đặt đúng vị trí và hướng ở một frame dày điểm rồi giữ nguyên qua các frame khác. Kiểm tra lại vài frame đầu, chỗ điểm thưa.
-4. Mỗi xe là một Track, kéo dài đến frame 21. Không bật Outside. Để `ref` trống.
+Điểm Phase 1 là 40 trong 100 điểm của bài và cũng dùng để xét phần thưởng nhỏ. Chỉ tính tệp gửi qua form.
 
-## 5. Vẽ Track còn thiếu ở clip A (phút 125–170)
+## 5. Vẽ Track còn thiếu ở clip A (phút 130–170)
 
 Trong ảnh camera ở các frame đầu của A, tìm chiếc sedan xanh dương ở bên trái xe van vàng nhạt đang đỗ. Theo dõi sedan khi đi khuất sau xe van rồi hiện lại. Đối chiếu cụm điểm trong **Top** để xác định vị trí xe và mốc ra khỏi vùng gán nhãn.
 
@@ -119,14 +131,14 @@ qc,B,1,1,99,position_jump,escalate,Top có hai cụm điểm nên chưa xác đ�
 
 ## 8. Lưu, lấy tệp nộp, viết báo cáo và nộp
 
-1. Trong CVAT, bấm **Save** ở cả hai task.
-2. Ở trang **Tasks**, với từng task chọn **Actions → Backup Task**, rồi tải ZIP ở trang **Requests**. Làm bước này ngay khi xong từng phần lớn để có bản dự phòng.
-3. Mở ZIP của **Day26-W**, chép **chỉ** `annotations.json` vào thư mục `submission/` và đổi tên thành `tracks_w.json`. Mở ZIP của **Day26-A-B**, làm tương tự và đổi tên thành `tracks.json`. Không đưa ZIP lên repo. Trên Windows, bật phần mở rộng tên tệp để kiểm tra đuôi.
+1. Trong CVAT, bấm **Save** ở task Day26-A-B.
+2. Ở trang **Tasks**, với task Day26-A-B chọn **Actions → Backup Task**, rồi tải ZIP ở trang **Requests**. Làm bước này ngay khi xong từng phần lớn để có bản dự phòng.
+3. Mở ZIP của **Day26-A-B**, chép **chỉ** `annotations.json` vào thư mục `submission/` và đổi tên thành `tracks.json`. Không đưa ZIP lên repo. Trên Windows, bật phần mở rộng tên tệp để kiểm tra đuôi.
 4. Điền `submission/REPORT.md`. Nên ghi dần mỗi khi xong một phần, vì phút cuối không đủ để nhớ lại. Không đưa task `Nhap` vào bài nộp.
 5. Commit, push lên fork và nộp link LMS theo [hướng dẫn nộp bài](SUBMISSION.md).
 
 ## Khác với slide
 
 - Bài này không dùng `check_tracks.py` hay `tracks.csv`. Mọi lỗi được tìm và sửa trong CVAT.
-- Tốc độ ONCE 1 frame/s ở slide 58 không áp dụng. A và B có 2 frame/s, W có 10 frame/s.
+- Tốc độ ONCE 1 frame/s ở slide 58 không áp dụng. A và B có 2 frame/s, P1 có 5 frame/s.
 - Slide 58 nói có kiểm tự động. Bài này không có công cụ tự kiểm. Hãy duyệt từng frame.

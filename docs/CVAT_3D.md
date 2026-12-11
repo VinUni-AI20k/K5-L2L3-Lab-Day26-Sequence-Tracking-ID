@@ -17,19 +17,20 @@ point cloud, ảnh camera kèm theo và các Track có sẵn. Bạn sửa và v�
 3. Kiểm tra phiên bản: bấm tên tài khoản (góc phải) → **About**, phải là **2.81.0**. Bản khác có thể không mở được file backup.
 4. RAM 8 GB: đóng ứng dụng thừa và giới hạn Docker Desktop khoảng 5 GB. Mac chip Apple: bật *Use Rosetta for x86/amd64 emulation*.
 
-## 1. Mở hai task từ tệp backup
+## 1. Mở ba task từ tệp backup
 
-1. **Tasks → nút + → Create from backup**, chọn `cvat/d26_w_backup.zip`, bấm **Submit**.
-2. Làm lại với `cvat/d26_task_backup.zip`.
+1. **Tasks → nút + → Create from backup**, chọn `cvat/d26_w_backup.zip`, bấm **Submit**, đổi tên task thành `Nhap`.
+2. Làm lại với `cvat/d26_p1_backup.zip` và `cvat/d26_task_backup.zip`.
 3. Mở từng task → **Job #…**. Phải thấy point cloud, ảnh camera ở góc và các khối cuboid.
 
-| Task | Frame trong CVAT | Clip và frame (dùng trong `review.csv`) | Tốc độ |
+| Task | Frame trong CVAT | Dùng cho | Tốc độ |
 |---|---|---|---|
-| Day26-W | 0–21 | W 0–21 | 10 frame/s |
+| Nhap | 0–21 | Làm quen, không nộp | 10 frame/s |
+| Day26-P1 | 0–39 | Phase 1 | 5 frame/s |
 | Day26-A-B | 0–11 | A 0–11 | 2 frame/s |
 | Day26-A-B | 12–23 | B 0–11 (frame CVAT trừ 12) | 2 frame/s |
 
-## 2. ID gốc là thuộc tính `ref`
+## 2. ID gốc là thuộc tính `ref` (chỉ ở A và B)
 
 CVAT tự đánh số lại object khi tạo task, nên số `#` trong danh sách Objects **không phải** ID gốc. Chọn một khối, xem
 thuộc tính **ref** ở bảng Objects bên phải: đó là ID gốc. Trong `review.csv`, cột `track` ghi giá trị `ref`.
@@ -59,14 +60,6 @@ Track bạn vẽ mới để `ref` trống.
 
 ## 4. Lưu và nộp
 
-1. Bấm **Save** (`Ctrl` + `S`) thường xuyên.
-2. Khi xong: **Tasks** → từng task → **Actions → Backup Task**. Tải file ở trang **Requests**.
-3. Mở ZIP, chép **chỉ** `annotations.json`, đổi tên thành `tracks_w.json` (task W) hoặc `tracks.json` (task A-B) và đặt vào `submission/`, cùng với `review.csv`. Không đưa ZIP lên repo vì ZIP chứa dữ liệu. Nộp theo [SUBMISSION.md](../SUBMISSION.md).
-
-Bài chấm đọc Track từ hai tệp này và nội suy giữa các keyframe giống CVAT. Track hiện ra trong CVAT thế nào thì được chấm như thế.
-
-## Gỡ rối
-
-- **Create from backup báo lỗi:** kiểm tra CVAT có đúng 2.81.0 không. Tải lại file ZIP nếu file bị hỏng.
-- **Point cloud trống hoặc giật:** đóng tab thừa, giảm độ phân giải cửa sổ, chờ frame tải xong rồi mới chuyển frame.
-- **Lỡ làm hỏng:** `Ctrl` + `Z` để hoàn tác. Nếu hỏng nặng, tạo lại task từ backup (mất các chỉnh sửa chưa backup), nên backup giữa buổi.
+1. Bấm **Save** trong job.
+2. Trang **Tasks** → **Actions → Backup Task**, rồi tải ZIP ở trang **Requests**.
+3. Mở ZIP, chép `annotations.json`. Phase 1: đổi tên theo mã học viên và gửi Google Form. Phase 2: đặt thành `submission/tracks.json`. Xem [Nộp bài](../SUBMISSION.md).
