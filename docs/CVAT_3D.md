@@ -1,9 +1,9 @@
 # Làm Day 26 trên CVAT 3D (máy của bạn)
 
-Bài này dùng **CVAT 2.81.0 chạy bằng Docker trên laptop của bạn**, giống GĐ1 Day 08. Dữ liệu nằm trong hai tệp ở `cvat/`:
+Bài này dùng **CVAT 2.81.0 chạy bằng Docker trên laptop của bạn**, giống GĐ1 Day 08. Dữ liệu nằm trong ba tệp ở `cvat/`:
 point cloud, ảnh camera kèm theo và các Track có sẵn. Bạn sửa và vẽ Track trong CVAT, rồi nộp bản backup của task.
 
-## 0. Trước buổi học: CVAT chạy được
+## 0. Bật CVAT
 
 1. Đã cài từ Day 08: mở Docker Desktop, rồi trong thư mục `cvat`:
 

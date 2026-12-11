@@ -4,7 +4,7 @@ Bài cá nhân L2–L3. Thời lượng 240 phút, tổng 100 điểm, chia hai 
 
 | Phase | Phút | Làm gì | Điểm | Nộp ở đâu |
 |---|---|---|---|---|
-| Làm quen | 0–20 | Tập thao tác trên task nháp | 0 | Không nộp |
+| Làm quen | 0–20 | Fork, tạo task, tập thao tác trên task nháp | 0 | Không nộp |
 | **1**, tại lớp | 20–120 | Dọn nhãn của một tracker kém trên 40 frame đường phố | 40 | Google Form: một tệp `.json`. Có phần thưởng nhỏ giữa lab |
 | Nghỉ | 120–130 | | | |
 | **2** | 130–240 | Vẽ Track còn thiếu ở A, sửa A và B, QC, báo cáo | 60 | Push lên fork công khai, nộp link trên LMS |

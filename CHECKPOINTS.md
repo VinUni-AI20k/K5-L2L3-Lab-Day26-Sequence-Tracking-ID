@@ -1,10 +1,10 @@
 # Mốc tự kiểm
 
-Số phút tính từ lúc bắt đầu buổi học. CVAT phải chạy được và đã tạo ba task trước phút 0 (xem [CVAT 3D](docs/CVAT_3D.md), mục 0 và 1).
+Số phút tính từ lúc bắt đầu buổi học. Dùng CVAT đã cài trên máy. Không cần chuẩn bị gì trước buổi học.
 
 | Phút | Công việc | Điểm | Tự kiểm |
 |---|---|---|---|
-| 0–20 | Làm sáu việc làm quen trên task nháp | 0 | Biết sửa, hoàn tác, tách, gộp, vẽ Track |
+| 0–20 | Fork, clone, tạo ba task, làm sáu việc làm quen trên task nháp | 0 | Biết sửa, hoàn tác, tách, gộp, vẽ Track |
 | | **Phase 1, tại lớp** | | |
 | 20–35 | Xem ảnh camera cả 40 frame, lập danh sách xe | | Biết mỗi xe vào và ra ở frame nào |
 | 35–70 | Xóa Track thừa, gộp và tách cho đúng ID, vẽ xe còn thiếu | | Mỗi xe một màu từ đầu đến cuối |

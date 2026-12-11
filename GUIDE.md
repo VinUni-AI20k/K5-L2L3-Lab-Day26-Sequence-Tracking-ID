@@ -6,11 +6,11 @@ Buổi này không có giảng và demo. Làm theo thứ tự dưới đây và 
 
 Từ phút 220, dừng tìm thêm lỗi và ghi QC từ các vị trí đã xem. Từ phút 230, dừng chỉnh bài, lưu CVAT, tạo backup, hoàn tất báo cáo và nộp. Nếu không push được, xem [Nộp bài](SUBMISSION.md).
 
-## 1. Chuẩn bị
+## 1. Chuẩn bị (đầu phút 0)
 
 1. Mở repo lớp theo link trên LMS, bấm **Fork** để tạo bản sao trong tài khoản GitHub của bạn, giữ chế độ công khai. Clone **fork của bạn** về máy bằng `git clone`, với URL lấy ở nút **Code**. Máy chưa có Git: trên Windows cài Git for Windows từ trang chính thức, trên macOS chạy `xcode-select --install`.
 2. Bật CVAT và tạo ba task bằng **Create from backup** theo [CVAT 3D](docs/CVAT_3D.md), mục 0 và 1: `Nhap` (`d26_w_backup.zip`), `Day26-P1` (`d26_p1_backup.zip`) và `Day26-A-B` (`d26_task_backup.zip`).
-3. Tua hết frame của `Day26-P1` và `Day26-A-B` để chắc point cloud, ảnh camera và các khối đều hiện. Tệp P1 khoảng 40 MB, nên tạo task trước giờ học.
+3. Tua hết frame của `Day26-P1` và `Day26-A-B` để chắc point cloud, ảnh camera và các khối đều hiện.
 
 ## 2. Tự làm quen (phút 0–20)
 
