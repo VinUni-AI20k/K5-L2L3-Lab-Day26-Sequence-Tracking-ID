@@ -4,6 +4,14 @@
 
 **Nhánh làm việc hiện tại: `2A2-26`.** Lần đầu đẩy nhánh này lên GitHub dùng `git push -u origin 2A2-26`; những lần sau dùng `git push`.
 
+## Phase 1 đã khóa theo yêu cầu Quang
+
+- [x] Chốt snapshot **303 Shape**, đủ 25 frame, 11 JSON bằng commit `Phase 1` và tag **`phase-1`** trên nhánh `2A2-26`.
+- [x] Ghi [mốc khóa và hướng dẫn P2](PHASE1_LOCK.md), [manifest SHA-256](report/qc/phase1_lock.json); kiểm cấu trúc P1 đạt 0 lỗi.
+- **24 chênh lệch QC vẫn được ghi nhận**, chưa đánh dấu xử lý xong. Chưa xác nhận được mốc trước phút 130.
+- **Không chạy lại các lệnh ghi `nop_bai/p1/` ở các bước lịch sử bên dưới.** Mọi chỉnh sửa tiếp theo dùng task P2 và `nop_bai/p2/`.
+- **Làm ngay:** CVAT → Tasks → + → Create from backup → chọn `nhom_p1.zip` ở gốc repo → đổi tên **P2** → Quang nối Track/gán `gid` cho **frame 0–3**. Các Shape đã có sẵn.
+
 ## Tiến độ hiện tại
 
 - [x] Đã nhận đủ **10 JSON P1 của cả 5 người**, gồm bản làm việc và bản gốc; Giang/Thường đã cập nhật, không còn thiếu bài P1.
@@ -16,14 +24,14 @@
 
 ## Những việc thực sự còn phải làm
 
-- [ ] **Sửa QC trên CVAT:** Quang còn các nhận xét hình học của Thường ở frame 0/3; Khôi/Giang/Manh/Thường xử lý phần mình. CSV hiện còn **frame 3: 8, frame 7: 5, frame 11: 3, frame 16: 8**. 24 dòng gồm 19 lệch kích thước, 4 chỉ một bên gán, 1 lệch hướng; xem tọa độ trong CSV/biên bản.
-- [ ] **Mở bản Quang đã sửa lớp để chỉnh tiếp:** Tasks → + → Create from backup → chọn `/tmp/day26/Quang_P1_da_sua_class.zip` → đặt tên `P1_Quang_QC`. Sau khi chỉnh, lưu/backup, chỉ thay `p1/1.json`; giữ `goc/1.json`. Nếu ZIP tạm không còn, tạo lại bằng hàm `cvat_zip` ở bước 4.
-- [ ] **Nhóm chốt hiệu chỉnh 0/12 và kích thước Van:** Khôi cập nhật quyết định thực tế; sổ hiện đã ghi quyết định phối hợp và đổi lớp theo review, chưa thay cho đồng thuận hiệu chỉnh.
-- [ ] **Ghép lại sau sửa → rà đủ 25 frame → chốt commit `Phase 1`.** Bản ghép hiện tại chỉ để QC; 0 lỗi cấu trúc chưa có nghĩa xử lý hết hình học. Chưa khóa P1.
+- [ ] **Theo dõi QC của snapshot đã khóa khi làm P2:** Quang còn các nhận xét hình học của Thường ở frame 0/3; các chủ khúc xử lý trên P2, không ghi lại vào P1. CSV hiện còn **frame 3: 8, frame 7: 5, frame 11: 3, frame 16: 8**. 24 dòng gồm 19 lệch kích thước, 4 chỉ một bên gán, 1 lệch hướng; xem tọa độ trong CSV/biên bản.
+- [ ] **Tạo task P2 từ bản P1 đã khóa:** Tasks → + → Create from backup → chọn `nhom_p1.zip` → đặt tên `P2`. Quang chỉnh/nối Track trong frame 0–3, lưu kết quả vào `p2/1.json` và giữ bản gốc P2 riêng.
+- [ ] **Bổ sung xác nhận còn thiếu về hiệu chỉnh 0/12 và Van:** ghi đúng việc nhóm thực sự đã làm/chốt; không sửa dữ liệu P1 đã khóa hoặc ghi rằng đã đồng thuận khi chưa có bằng chứng.
+- [x] **Đã khóa snapshot P1 hiện tại theo yêu cầu Quang.** Bản ghép 303 Shape được giữ nguyên; 24 chênh lệch và các nhận xét trực quan còn mở được lưu cùng mốc khóa, chưa coi là đã xử lý xong.
 - [ ] **Thực hiện toàn bộ P2:** tạo P2 từ P1 đã chốt, Quang cấp/bàn giao `gid`, Merge từng vật, xử lý Occluded/Outside, xuất bản làm việc/gốc, ghép `--track` và tự kiểm. Hiện chưa có JSON P2 hoặc dòng ID trong sổ.
 - [ ] **Hoàn tất hồ sơ và LMS:** từng người xác nhận báo cáo/đóng góp/tự đánh giá sau P2; hoàn thiện báo cáo nhóm, push bản cuối và mỗi người tự nộp LMS.
 
-**Làm ngay:** mở `P1_Quang_QC` để xử lý các dòng Quang đang phụ trách, rồi nhận JSON sửa của cả nhóm và chạy lại bước 5–6. Bản ghép mới nhất để kiểm cả chuỗi là `nhom_p1.zip` ở gốc repo → tạo task `QC_Nhom_P1`.
+**Làm ngay:** tạo task **P2** từ `nhom_p1.zip` và thực hiện bước 7–10. Bước 1–6 bên dưới là lịch sử P1; không chạy lệnh ghi đè P1 sau mốc khóa.
 
 | Người | Frame | Tệp ở mỗi phase | Quang cần làm gì với người này? |
 |---|---|---|---|
@@ -146,7 +154,7 @@ PY
 
   Sửa hết `[FAIL]`, đọc từng `[WARN]`, chạy lại đến **`ĐẠT Phase 1: 0 lỗi`**. Gửi Manh số dòng dữ liệu CSV **lần đầu** ở `/tmp/day26/khac_biet_p1_dau.csv` và **lần cuối** ở `khac_biet_p1.csv` để ghi báo cáo; không tính dòng tiêu đề.
 
-- [ ] **Push mốc P1:** chạy tuần tự, xem danh sách staged trước khi commit:
+- [x] **Đã push mốc khóa P1 theo yêu cầu Quang:** commit `Phase 1`, tag `phase-1`. Khối lệnh dưới là thao tác lịch sử; không tạo lại mốc này:
 
   ```bash
   git add nop_bai/p1 TEAM.md QUYET_DINH.md SO_ID.csv KIEM_CHEO.md
@@ -160,7 +168,7 @@ PY
 
 ## 7. Tạo P2, cấp ID và tracking của Quang — phút 140–200
 
-- [ ] **Tạo task P2:** cả nhóm đồng bộ bản P1 đã chốt từ `main` (trên nhánh cá nhân dùng `git fetch origin`, `git merge --no-edit origin/main`). Trên máy nào chưa có ZIP mới nhất, chạy lại **lệnh ghép P1 ở bước 5** để tạo `nhom_p1.zip`, không chép/sửa lại `nop_bai/p1/`. Đưa **`nhom_p1.zip`** vào CVAT, đổi tên task thành **P2**, mở job kiểm đủ 25 frame và cuboid.
+- [ ] **Tạo task P2:** cả nhóm đồng bộ bản P1 đã chốt từ `main` (trên nhánh cá nhân dùng `git fetch origin`, `git merge --no-edit origin/main`). Trên máy nào chưa có ZIP, lấy đúng mốc tag `phase-1` rồi chạy **lệnh ghép P1 ở bước 5** để tạo `nhom_p1.zip`; chỉ đọc P1, không chép/sửa lại `nop_bai/p1/`. Đưa **`nhom_p1.zip`** vào CVAT, đổi tên task thành **P2**, mở job kiểm đủ 25 frame và cuboid.
 - [ ] **Cấp `gid` trước cho đoạn 0–3:** Quang nhận diện từng vật, cấp `1`, `2`, `3`…; nhờ Giang ghi `SO_ID.csv` với **gid, lớp, mô tả phân biệt, frame đầu, frame cuối, người cấp=1**. Mở frame **3** cùng Khôi, chỉ từng vật và ID; Khôi giữ ID cũ rồi mới cấp số mới chưa dùng. Frame cuối trong sổ được cập nhật tiếp nếu vật đi sang các đoạn sau.
 
 **Cách nối một vật:**

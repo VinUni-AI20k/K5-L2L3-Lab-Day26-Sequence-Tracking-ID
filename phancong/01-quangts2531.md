@@ -24,7 +24,8 @@
 - [x] Kiểm tra các tệp Phase 1 của đủ 5 thành viên; chạy `tools/ghep.py` với 5 tệp theo đúng thứ tự và `--goc cvat/d26_nhom_backup.zip`.
 - [ ] Đọc toàn bộ `khac_biet_p1.csv`, phối hợp xử lý đến khi nhóm thống nhất; ghép lại và lưu kết quả thành `nop_bai/p1/nhom.json`.
 - [x] Chạy `python tools/kiem_tra.py --phase 1 --so-nguoi 5`; xử lý mọi lỗi trước commit `Phase 1`.
-- [ ] Push mốc `Phase 1` trước phút 130; sau đó không sửa `nop_bai/p1/`.
+- [x] Đã push mốc `Phase 1`/tag `phase-1` theo yêu cầu Quang; từ mốc này không sửa `nop_bai/p1/`.
+- [ ] Xác nhận mốc push trước phút 130; hiện chưa có bằng chứng giờ bắt đầu buổi. Các mục QC chưa xong vẫn giữ mở.
 
 ### Phase 2 — tracking
 

@@ -1,6 +1,6 @@
 # Kết quả tự kiểm Phase 1
 
-Bản ghép đang ở bước QC, chưa chốt commit `Phase 1`.
+Snapshot bản ghép đã khóa theo yêu cầu Quang tại commit `Phase 1`/tag `phase-1`, còn 24 dòng QC mở; không sửa dữ liệu P1 sau mốc này.
 
 - Đã đủ `1.json`–`5.json` và 5 bản gốc.
 - Bản ghép: `nop_bai/p1/nhom.json`, **303 Shape, đủ frame 0–24**, chưa có Track và chưa gán `gid`.
@@ -15,7 +15,7 @@ Bản ghép đang ở bước QC, chưa chốt commit `Phase 1`.
 1. Mở `http://localhost:8080` → **Tasks → + → Create from backup**.
 2. Chọn `nhom_p1.zip` ở gốc repo, đặt tên task **QC_Nhom_P1**.
 3. Mở job, tua đủ 0–24; ưu tiên các frame 3, 7, 11, 16 và các nhận xét trong biên bản.
-4. Chủ khúc sửa trên CVAT, xuất lại bản làm việc; giữ nguyên `goc/`.
-5. Chạy lại lệnh ghép đủ 5 người trong `plan.md`, cập nhật CSV hiện tại, tự kiểm rồi mới chốt Phase 1.
+4. Sau mốc khóa, chủ khúc sửa trên task P2, xuất vào `nop_bai/p2/`; giữ nguyên toàn bộ P1.
+5. Khi làm P2, ghép đủ 5 tệp P2 bằng `--track`, lưu báo cáo riêng; giữ số liệu P1 tại mốc khóa.
 
 ZIP là tệp cục bộ được Git bỏ qua; máy khác tạo lại bằng `tools/ghep.py`. Chỉ số 0 lỗi của công cụ kiểm cấu trúc không thay thế việc xử lý các chênh lệch và kiểm trực quan trên CVAT.
