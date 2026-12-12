@@ -28,4 +28,6 @@ Hai bên đều có 12 cuboid tại frame 7; phép so không còn báo thiếu/t
 
 Đã kiểm JSON, lớp hợp lệ, Shape, kích thước dương, đủ frame 3–7 và bảo toàn bản gốc. Phép so được tính bằng JavaScript theo quy tắc trong `tools/ghep.py`: ghép tâm XY gần nhất trong 2 m, kích thước theo mẫu số nhỏ hơn, chênh lệch yaw theo vòng 360°. Chưa chạy lệnh Python ghép toàn nhóm, chưa kiểm chất lượng hình học trên CVAT. Kết quả chỉ giúp tìm vị trí cần xem, không tự kết luận nhãn đúng/sai.
 
-Quang tiếp tục thống nhất với Dũng và Trại, tự sửa trên CVAT rồi xuất bản mới nếu cần. Chưa đánh dấu hết bất đồng hoặc hoàn thành P1.
+## Xác nhận tiếp theo của Quang
+
+Quang thông báo Dũng đã sửa, đồng thời xác nhận bản Quang v2 đã sửa theo Trại. Quang chốt giữ box hiện tại và chấp nhận chênh lệch kích thước còn lại, lấy Trại làm tham chiếu. Đây là quyết định do Quang cung cấp; các con số phía trên vẫn là kết quả so với main a6a5d1c, chưa phải kết quả ghép mới. Dũng xác nhận phương án này khi ghép lại. Chưa đánh dấu 0 khác biệt hoặc hoàn thành P1.

@@ -2,5 +2,5 @@
 
 | # | Frame, vật | Câu hỏi | Đã chốt | Người ghi |
 |---|---|---|---|---|
-| 1 | Frame 3, khúc Dũng – Quang | Sau bản sửa của Dũng và backup P1_Quang_v2.zip còn 18 khác biệt: 3 Pedestrian chỉ Dũng gán, 8 lệch kích thước >15%, 7 lệch hướng >15°. | Chưa chốt; Quang cần tiếp tục đối chiếu với Dũng trên camera/point cloud. Frame 3 của Quang chưa thay đổi trong v2. | Quang (cập nhật theo báo cáo kỹ thuật) |
-| 2 | Frame 7, khúc Quang – Trại | Quang xác nhận đã đối chiếu và tự sửa trên CVAT, xuất P1_Quang_v2.zip; cần kiểm tra lại sau sửa. | Đã nhận bản sửa v2; so với bản Trại đang có trên main vẫn còn 5 lệch kích thước >15%, chưa chốt hết. Xem docs/P1_QUANG_V2.md. Giữ nguyên bản gốc goc/2.json. | Quang (xác nhận thao tác; cập nhật kết quả so tệp) |
+| 1 | Frame 3, khúc Dũng – Quang | Lần so với main a6a5d1c còn 18 khác biệt; frame 3 của Quang chưa thay đổi trong v2. | Quang thông báo Dũng đã sửa. Giữ bản Quang v2 hiện tại để Dũng ghép lại với bản sửa mới nhất; chưa có kết quả ghép mới để xác nhận số khác biệt còn lại. | Quang (xác nhận; cập nhật trạng thái) |
+| 2 | Frame 7, khúc Quang – Trại | Quang xác nhận đã tự sửa trên CVAT theo Trại, xuất P1_Quang_v2.zip. Phép so với bản Trại tại main a6a5d1c còn 5 lệch kích thước >15%. | Quang chốt giữ box trong bản v2, lấy bản của Trại làm tham chiếu theo kết quả tự đối chiếu. Quang chấp nhận chênh lệch kích thước còn lại, đề nghị Dũng xác nhận khi ghép; không ghi nhận là 0 khác biệt. Giữ nguyên goc/2.json. | Quang (xác nhận quyết định) |
