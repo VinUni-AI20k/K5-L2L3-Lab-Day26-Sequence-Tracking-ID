@@ -8,6 +8,7 @@
 | 4 | Mốc P1 | Có khóa snapshot hiện tại không? | Quang yêu cầu khóa bản hiện tại bằng commit `Phase 1`/tag `phase-1`: 303 Shape, kiểm cấu trúc 0 lỗi, còn 24 chênh lệch QC. Giữ P1 nguyên trạng, tiếp tục sửa/làm Track ở P2; không ghi rằng QC đã xử lý hết. | Quang — yêu cầu trực tiếp trong trao đổi |
 | 5 | Frame 03, xe buýt (bus) | Guideline chưa nêu cụ thể cách phân loại xe buýt. | Nhóm thống nhất gán xe buýt vào lớp `Van`. | Lê Tuấn Khôi |
 | 6 | Cyclist `gid=6`, frame 3–11 | Chiều dài Track là 1,269 m hay 2,351 m? | Khôi chọn dùng 2,351 m. P2 của Khôi và Giang đã dùng chiều dài này; phần Giang giữ kích thước theo box frame 7 Khôi đã xác nhận. P2 của Quang còn 1,269 m và cần Quang đối chiếu. | Lê Tuấn Khôi |
+| 7 | P2 STT5, `gid=1, 7–12`, frame 16–24 | Có giữ các Track bổ sung của Khôi khi phạm vi cũ trong sổ ID kết thúc trước frame 16 không? | Khôi chọn giữ nguyên 7 Track. Sổ ID ghi phạm vi đến frame 24 theo dữ liệu STT5 và đánh dấu cần nhóm đối chiếu ảnh camera, danh tính và khoảng trống giữa các khúc; chưa coi đây là xác nhận của nhóm. | Lê Tuấn Khôi — xác nhận trong trao đổi |
 
 ## Còn chờ nhóm xác nhận
 

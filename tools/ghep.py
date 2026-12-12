@@ -50,7 +50,7 @@ def khoi(document, stop_frame=24):
     for s in document.get("shapes", []):
         if s["type"] == "cuboid":
             out.append(dict(frame=s["frame"], label=s["label"], p=s["points"], gid=thuoc_tinh(s).get("gid", "").strip(),
-                            track=None, shape=s))
+                            track=None, shape=s, source=s.get("source", "manual")))
     for t, track in enumerate(document.get("tracks", [])):
         keys = sorted(track["shapes"], key=lambda s: s["frame"])
         for i, s in enumerate(keys):
@@ -67,7 +67,8 @@ def khoi(document, stop_frame=24):
                     p = [a + k * (b - a) for a, b in zip(p, q)]
                     p[5] = s["points"][5] + k * math.remainder(q[5] - s["points"][5], 2 * math.pi)
                 out.append(dict(frame=frame, label=track["label"], p=p,
-                                gid=thuoc_tinh(track, s).get("gid", "").strip(), track=t, shape=s))
+                                gid=thuoc_tinh(track, s).get("gid", "").strip(), track=t, shape=s,
+                                source=track.get("source", "manual")))
     return out
 
 
@@ -126,6 +127,16 @@ def _tao_track_shapes(frames, stop_frame):
     return shapes
 
 
+def _nguon_track(rows):
+    """Giữ nguồn gán nhãn; kết hợp nguồn khác nhau không được ghi thành thủ công."""
+    sources = {r.get("source", "manual") for r in rows}
+    if len(sources) == 1:
+        return next(iter(sources))
+    if "file" in sources:
+        return "file"
+    return "semi-auto"
+
+
 def ghep(docs, chia, track):
     stop_frame = chia[-1][1]
     rows = [[dict(r, nguoi=k + 1) for r in khoi(d, stop_frame) if chia[k][0] <= r["frame"] <= chia[k][1]]
@@ -172,10 +183,10 @@ def ghep(docs, chia, track):
                             lop=rs[0]["label"], gid=gid, x="", y=""))
         attrs = [{"name": "gid", "value": gid}] if has_gid else []
         first = frames[min(frames)]
-        ket["tracks"].append(dict(label=first["label"], frame=min(frames), group=0, source="manual",
+        ket["tracks"].append(dict(label=first["label"], frame=min(frames), group=0, source=_nguon_track(rs),
                                   shapes=_tao_track_shapes(frames, stop_frame), elements=[], attributes=attrs))
         for dup in dups:
-            ket["tracks"].append(dict(label=dup["label"], frame=dup["frame"], group=0, source="manual",
+            ket["tracks"].append(dict(label=dup["label"], frame=dup["frame"], group=0, source=_nguon_track([dup]),
                                       shapes=_tao_track_shapes({dup["frame"]: dup}, stop_frame),
                                       elements=[], attributes=attrs))
     return ket, loi

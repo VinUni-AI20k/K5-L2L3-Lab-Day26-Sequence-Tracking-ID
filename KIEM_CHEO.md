@@ -123,3 +123,7 @@ Manh xác nhận đã chỉnh sửa phần frame 11–16 trên CVAT theo các g�
 Bản sửa: [report/qc/manh_task49_sau_kiem_cheo.json](report/qc/manh_task49_sau_kiem_cheo.json), có **66 Shape, 0 Track**, SHA-256 `b0cebac76284d41f88e208337351729b632673c1f4ec853ebf12c66961eaba5f`. JSON được giữ nguyên nội dung xuất từ CVAT. ZIP backup `Manh_task49_sau_kiem_cheo_20261212_223023.zip` được lưu cục bộ, không đưa lên Git.
 
 Snapshot P1 đã khóa và các bản `goc/` được giữ nguyên. Bản JSON sửa sau kiểm chéo này là dữ liệu tham khảo để chuyển các chỉnh sửa sang P2; chưa phải bài tracking P2 hoàn chỉnh. Các nhận xét Giang ghi trước đó vẫn giữ lịch sử và chờ xác nhận lại.
+
+## Sàng lọc dữ liệu P2 Quang cho lượt kiểm chéo STT5
+
+Theo yêu cầu Khôi, trợ lý đã rà dữ liệu P2 của Quang và ghi kết quả tại `report/qc/kiem_cheo_p2_thuong_quang.md`. Cần Quang xác nhận lớp của `gid=4` ở frame 0–2 và cùng Khôi đối chiếu 11 chênh lệch kích thước ở frame gối 3. Chưa có xác nhận đã thông báo hoặc đã sửa; lượt rà dữ liệu không thay thế kiểm trực quan của thành viên.

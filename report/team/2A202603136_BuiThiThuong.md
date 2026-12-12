@@ -21,7 +21,9 @@ Thực hiện Phase 1 cho các frame 16–24 trên CVAT và rà soát khúc củ
   - Frame 0, Car gần Truck nhất: đáy box ước tính thấp hơn nhẹ so với các điểm LiDAR mặt đường gần đó; do điểm thưa, đề nghị chủ khúc xác nhận trên Side view.
   - Frame 3, Car: box ngắn, thiếu phần đuôi xe.
   - Frame 3, box tại x≈38.4 m, y≈3.7 m: đang gán Truck nhưng cần đổi class thành Car.
-- **Phase 2 (tracking & `gid`):** Chưa có `nop_bai/p2/5.json` trong repo tại thời điểm lập báo cáo; chưa ghi nhận Phase 2 hoàn thành.
+- **Phase 2 (tracking & `gid`):** Task CVAT 67 đã được xuất thành `nop_bai/p2/5.json` và bản gốc `nop_bai/p2/goc/5.json`; dữ liệu còn cần rà và chốt với nhóm trước khi coi là hoàn chỉnh.
+- **Chuẩn bị tiếp Phase 2:** Theo yêu cầu Khôi, trợ lý nhập bản QC do Manh sửa vào task CVAT local `67`, tạo 10 Track nháp từ 67 Shape và rà dữ liệu P2 của Quang tại `report/qc/kiem_cheo_p2_thuong_quang.md`. Bản tracking được ghi nguồn tự động, chỉ để rà soát và không thay thế gán tay theo quy định bài; chi tiết tại `report/qc/p2_5_nhap_tu_dong.md`. Chưa có xác nhận kiểm chéo trực quan của Thường.
+- **Cập nhật task 67:** Sau khi Khôi báo hoàn thành Phase 2, task có 17 Track; 7 Track mới ban đầu chưa điền `gid` (bản trước khi điền tại `report/qc/p2_5_task67_sau_khoi_hoan_thanh.json`). Khôi xác nhận bảy vật còn trong vùng gán; trợ lý điền `gid` 1 và 7–12 theo vị trí/thứ tự trong các khúc trước. Danh tính, phạm vi ghi trong sổ và các Track nháp cũ cần được xác nhận trước khi coi là hoàn chỉnh.
 
 ## 4. Bằng chứng
 
