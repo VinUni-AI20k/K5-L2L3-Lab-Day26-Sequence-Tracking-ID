@@ -21,15 +21,15 @@ Ghi số dòng trong `khac_biet_p1.csv` và `khac_biet_p2.csv` ở lần ghép �
 | Phase 1 (`khac_biet_p1.csv`) | Chưa có: thiếu `p1/2.json` | Chưa có | Chưa thể kết luận |
 | Phase 2 (`khac_biet_p2.csv`) | Chưa có dữ liệu Phase 2 | Chưa có | Chưa thể kết luận |
 
-Kiểm riêng hai frame gối đang có dữ liệu: tại frame 11, cặp người 3–4 còn 10 dòng khác biệt (một Truck thiếu, bảy chỗ lệch kích thước Pedestrian và hai chỗ lệch hướng); tại frame 16, cặp người 4–5 còn hai Pedestrian ở x≈50 cần chốt. Đây chưa phải số liệu của `khac_biet_p1.csv` toàn nhóm.
+Kiểm riêng hai frame gối đang có dữ liệu: tại frame 11, cặp người 3–4 còn 10 dòng khác biệt (một chỗ lệch kích thước Truck, bảy chỗ lệch kích thước Pedestrian và hai chỗ lệch hướng); tại frame 16, công cụ ghép báo hai Pedestrian ở x≈50 chưa có trong file Hân. Ngoài các dòng công cụ báo, tâm Truck tại frame 16 cũng đang được hai người đồng bộ theo LiDAR. Đây chưa phải số liệu của `khac_biet_p1.csv` toàn nhóm.
 
 ## 4. Ba ca khó nhất
 
 Nêu 3 trường hợp khó nhất nhóm gặp phải (ghi rõ frame, vật / `gid`, các ý kiến khác nhau, cách nhóm chốt và lý do):
 
-1. **Frame 16, hai Pedestrian xa x≈50:** Hân bỏ, Phong giữ. Mỗi cuboid trong file Phong có 21–25 điểm LiDAR; ảnh có hai người ở xa, khoảng cách từ xe ghi hình ước 36–37 m nhưng chưa có calibration để đo chính xác. Chờ Việt Anh chốt rồi đồng bộ hai file ở frame gối và rà các frame tiếp theo.
-2. **Frame 11–16, Truck giữa đường và kích thước người đi bộ:** `QUYET_DINH.md` chốt xe trắng/đỏ là Truck xuyên suốt; file Hân hiện mới có Truck ở frame 16, còn thiếu frame 11–15. Tại frame gối 11 còn bảy chỗ lệch kích thước Pedestrian >15% và hai chỗ lệch hướng 23–25° giữa Phú và Hân; hai người cần kiểm hình chiếu 3D và thống nhất.
-3. **Frame 0–3, vật ngoài ảnh và Van ngược chiều:** Phong kiểm chéo file Việt Anh; biên bản ghi 32 box có x<0 đã được bỏ sau khi đối chiếu ảnh, hai xe frame 2–3 được đổi từ Car sang Van, và đáy một Pedestrian frame 3 được hạ. Thuộc tính `truncated` của người sát mép phải frame 3 vẫn cần kiểm lại. Cần đối chiếu kết quả khi ghép cả nhóm.
+1. **Frame 16, hai Pedestrian xa x≈50:** Hân bỏ, Phong giữ. Mỗi cuboid trong file Phong có 21–25 điểm LiDAR; ảnh có hai người ở xa, khoảng cách từ xe ghi hình ước 36–37 m nhưng chưa có calibration để đo chính xác. Việt Anh đã chốt giữ theo ngưỡng của nhóm; Hân đang bổ sung lại vào file frame gối.
+2. **Frame 11–16, Truck giữa đường và kích thước người đi bộ:** `QUYET_DINH.md` chốt xe trắng/đỏ là Truck xuyên suốt. Hân đã bổ sung Truck frame 11–15; kích thước Truck ở frame 11 giữa Phú và Hân vẫn lệch >15%. Phong đã căn lại tâm Truck f16–24 theo vị trí mặt sau đo trên LiDAR, còn chờ Hân chỉnh frame 16. Tại frame gối 11 còn bảy chỗ lệch kích thước Pedestrian >15% và hai chỗ lệch hướng 23–25° giữa Phú và Hân; hai người cần thống nhất.
+3. **Frame 0–3, vật ngoài ảnh và Van ngược chiều:** Phong kiểm chéo file Việt Anh; biên bản ghi 32 box có x<0 đã được bỏ sau khi đối chiếu ảnh, hai xe frame 2–3 được đổi từ Car sang Van, đáy và thuộc tính `truncated` của Pedestrian sát mép phải frame 3 đã được sửa. Cần đối chiếu kết quả khi ghép cả nhóm.
 
 ## 5. Tổng hợp đóng góp
 
