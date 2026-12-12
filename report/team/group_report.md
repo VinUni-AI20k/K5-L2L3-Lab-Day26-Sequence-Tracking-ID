@@ -3,7 +3,7 @@
 ## 1. Thông tin nhóm
 
 - Tên nhóm: N36 (K5 · L2)
-- Số thành viên: 3 (khúc 0–6, 6–12, 12–24; gối tại frame 6 và 12)
+- Số thành viên: 5 (khúc 0–3, 3–7, 7–11, 11–16, 16–24; gối tại frame 3, 7, 11, 16)
 - Thành viên, MSSV, khúc frame và vai trò: xem [TEAM.md](../../TEAM.md)
 
 ## 2. Quy trình phối hợp và hiệu chỉnh

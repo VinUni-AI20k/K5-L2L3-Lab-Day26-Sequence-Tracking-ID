@@ -5,48 +5,62 @@
 - Tên nhóm: N36
 - Lớp / Level: K5 · L2
 - Repo nhóm: `K5-L2-DAY26-N36-SequenceTrackingID` — https://github.com/vietanhngx/K5-L2-DAY26-N36-SequenceTrackingID
-- **Số thành viên: 3 người** (ít hơn mức 4–6 trong đề). Nhóm dùng bảng chia khúc 3 người bên dưới; `tools/ghep.py` đã bổ sung `CHIA[3] = (0–6), (6–12), (12–24)` và `tools/kiem_tra.py` chấp nhận `--so-nguoi 3`.
+- Số thành viên: **5 người** (theo bảng chia khúc nhóm 5 trong `PHOI_HOP.md`).
 
 ## Thành viên
 
-Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nhân `1.json`, `2.json`, `3.json` và khúc frame theo [PHOI_HOP.md](PHOI_HOP.md) (mục chia khúc nhóm 3).
+Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nhân `1.json` … `5.json` và khúc frame theo [PHOI_HOP.md](PHOI_HOP.md).
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | Việt Anh | 2A202603095 | — | 0–6          | Trưởng nhóm (TEAM.md, quản lý repo, chạy ghép `tools/ghep.py`, nộp form Phase 1) + Viết báo cáo nhóm (`group_report.md`) |
-|   2 | Trần Anh Tùng | 2A202603280 | — | 6–12         | Giữ guideline (`QUYET_DINH.md`) + QC (`KIEM_CHEO.md`) |
-|   3 | Chu Thiên Phú | 2A202603114 | — | 12–24        | Giữ sổ ID (`SO_ID.csv`) + Kiểm hướng & kích thước (frame gối, `khac_biet*.csv`) |
+|   1 | Nguyễn Việt Anh | 2A202603095 | — | 0–3 | Trưởng nhóm |
+|   2 | Trần Anh Tùng | 2A202603280 | — | 3–7 | Giữ guideline |
+|   3 | Chu Thiên Phú | 2A202603114 | — | 7–11 | Giữ sổ ID |
+|   4 | ... | ... | ... | 11–16 | QC |
+|   5 | ... | ... | ... | 16–24 | Kiểm hướng & kích thước + Viết báo cáo |
 
-### Quy ước chung cho nhóm 3 người
+### Quy ước chung
 
-- **Frame gối:** 6 (người 1 ↔ 2) và 12 (người 2 ↔ 3). Cả hai người kề nhau đều gán frame gối; khi ghép, frame gối lấy theo người trước.
-- **Hiệu chỉnh (phút 20–40):** cả 3 người gán độc lập frame 0 và frame 12, người 2 ghi kết quả chốt vào `QUYET_DINH.md`.
-- **Kiểm chéo vòng tròn:** người 1 → kiểm khúc người 2; người 2 → kiểm người 3; người 3 → kiểm người 1. Người 2 (QC) tổng hợp vào `KIEM_CHEO.md`, chủ khúc tự sửa.
-- **Cấp `gid` (Phase 2):** người 1 cấp trước cho khúc 0–6 → người 2 nhận `gid` ở frame 6 rồi mới cấp số mới → người 3 nhận `gid` ở frame 12 rồi cấp tiếp. Mọi số mới báo người 3 ghi vào `SO_ID.csv`.
-- **Lệnh ghép (3 tệp):**
-  - Phase 1: `python tools/ghep.py nop_bai/p1/1.json nop_bai/p1/2.json nop_bai/p1/3.json --goc cvat/d26_nhom_backup.zip --ra nhom_p1.zip --bao-cao khac_biet_p1.csv`
-  - Phase 2: `python tools/ghep.py nop_bai/p2/1.json nop_bai/p2/2.json nop_bai/p2/3.json --goc cvat/d26_nhom_backup.zip --ra nhom_p2.zip --bao-cao khac_biet_p2.csv --track`
-  - Tự kiểm: `python tools/kiem_tra.py --phase 1 --so-nguoi 3` và `python tools/kiem_tra.py --phase 2 --so-nguoi 3`
-- **Form nộp Phase 1 (trưởng nhóm nộp 1 lần):** điền họ tên + MSHV trưởng nhóm, MSHV **đủ 3 thành viên** (để trống ô 4–6), ghi rõ "Nhóm 3 người" ở phần ghi chú (nếu có), link repo, 7 ký tự đầu commit `Phase 1`, tải lên `nop_bai/p1/nhom.json`.
+- **Frame gối:** 3 (1↔2), 7 (2↔3), 11 (3↔4), 16 (4↔5). Cả hai người kề nhau đều gán frame gối.
+- **Hiệu chỉnh (phút 20–40):** cả 5 người gán độc lập frame 0 và 12; người 2 ghi kết quả chốt vào `QUYET_DINH.md`.
+- **Kiểm chéo vòng tròn:** 1 → 2, 2 → 3, 3 → 4, 4 → 5, 5 → 1. Người 4 (QC) tổng hợp vào `KIEM_CHEO.md`, chủ khúc tự sửa.
+- **Cấp `gid`:** người 1 cấp trước → người 2 nhận ở frame 3 → người 3 nhận ở frame 7 → người 4 nhận ở frame 11 → người 5 nhận ở frame 16, sau đó mới cấp số mới; người 3 ghi mọi số vào `SO_ID.csv`.
+- **Lệnh:** `python tools/ghep.py nop_bai/p1/1.json nop_bai/p1/2.json nop_bai/p1/3.json nop_bai/p1/4.json nop_bai/p1/5.json --goc cvat/d26_nhom_backup.zip --ra nhom_p1.zip --bao-cao khac_biet_p1.csv` (Phase 2 đổi `p1`→`p2` và thêm `--track`); tự kiểm `python tools/kiem_tra.py --phase <1|2> --so-nguoi 5`.
+- **Form Phase 1 (trưởng nhóm nộp 1 lần):** họ tên + MSHV trưởng nhóm, MSHV đủ 5 thành viên, link repo, 7 ký tự đầu commit `Phase 1`, tải `nop_bai/p1/nhom.json`.
 
 ## Cá nhân
 
-Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng `report/team/MSSV_HoTen.md` (không dấu, không khoảng trắng), ví dụ `report/team/20241234_NguyenVanAn.md`.
+Mỗi thành viên có báo cáo riêng `report/team/<MSSV>_<HoTen>.md` (không dấu, không khoảng trắng).
 
 ### VietAnh-2A202603095
 
-- **STT & khúc phụ trách:** 1 — frame 0–6
-- **Vai trò & phần việc cụ thể:** Trưởng nhóm + viết báo cáo nhóm. Fork/quản lý repo, điền `TEAM.md`, gán cuboid & Track khúc 0–6, cấp `gid` đầu tiên, chạy `ghep.py` Phase 1/2, nộp form Phase 1, kiểm chéo khúc người 2, tổng hợp `report/team/group_report.md`.
-- **Bằng chứng:** `nop_bai/p1/goc/1.json`, `nop_bai/p2/goc/1.json`, các dòng trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+- **STT & khúc phụ trách:** 1 — frame 0–3
+- **Vai trò & phần việc cụ thể:** Trưởng nhóm: quản lý repo, `TEAM.md`, chạy `ghep.py` Phase 1/2, nộp form Phase 1; gán khúc 0–3, cấp `gid` đầu tiên; kiểm chéo khúc người 2.
+- **Bằng chứng:** `nop_bai/p1/goc/1.json`, `nop_bai/p2/goc/1.json`, `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
 
 ### TranAnhTung-2A202603280
 
-- **STT & khúc phụ trách:** 2 — frame 6–12
-- **Vai trò & phần việc cụ thể:** Giữ guideline + QC. Ghi mọi ca khó & quyết định vào `QUYET_DINH.md`, tổng hợp biên bản `KIEM_CHEO.md`, gán cuboid & Track khúc 6–12, nhận `gid` ở frame 6, kiểm chéo khúc người 3.
-- **Bằng chứng:** `nop_bai/p1/goc/2.json`, `nop_bai/p2/goc/2.json`, các dòng trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+- **STT & khúc phụ trách:** 2 — frame 3–7
+- **Vai trò & phần việc cụ thể:** Giữ guideline: ghi ca khó, cách chốt, frame ví dụ vào `QUYET_DINH.md`; gán khúc 3–7, nhận `gid` ở frame 3; kiểm chéo khúc người 3.
+- **Bằng chứng:** `nop_bai/p1/goc/2.json`, `nop_bai/p2/goc/2.json`, `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
 
 ### ChuThienPhu-2A202603114
 
-- **STT & khúc phụ trách:** 3 — frame 12–24
-- **Vai trò & phần việc cụ thể:** Giữ sổ ID + kiểm hướng/kích thước. Quản lý `SO_ID.csv`, rà lệch kích thước/hướng ở frame gối 6 và 12 và trong `khac_biet_p1.csv` / `khac_biet_p2.csv`, gán cuboid & Track khúc 12–24, nhận `gid` ở frame 12, kiểm chéo khúc người 1.
-- **Bằng chứng:** `nop_bai/p1/goc/3.json`, `nop_bai/p2/goc/3.json`, các dòng trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+- **STT & khúc phụ trách:** 3 — frame 7–11
+- **Vai trò & phần việc cụ thể:** Giữ sổ ID: quản lý `SO_ID.csv`; gán khúc 7–11, nhận `gid` ở frame 7; kiểm chéo khúc người 4.
+- **Bằng chứng:** `nop_bai/p1/goc/3.json`, `nop_bai/p2/goc/3.json`, `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+
+### Thành viên 4 (điền HoVaTen-MSSV)
+
+- **STT & khúc phụ trách:** 4 — frame 11–16
+- **Vai trò & phần việc cụ thể:** QC: tổng hợp biên bản `KIEM_CHEO.md`; gán khúc 11–16, nhận `gid` ở frame 11; kiểm chéo khúc người 5.
+- **Bằng chứng:** `nop_bai/p1/goc/4.json`, `nop_bai/p2/goc/4.json`, `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+
+### Thành viên 5 (điền HoVaTen-MSSV)
+
+- **STT & khúc phụ trách:** 5 — frame 16–24
+- **Vai trò & phần việc cụ thể:** Kiểm hướng & kích thước + viết báo cáo: rà lệch kích thước/hướng ở frame gối và trong khac_biet*.csv, tổng hợp 
+eport/team/group_report.md; gán khúc 16–24, nhận gid ở frame 16; kiểm chéo khúc người 1.
+- **Bằng chứng:** 
+op_bai/p1/goc/5.json, 
+op_bai/p2/goc/5.json, QUYET_DINH.md / KIEM_CHEO.md / SO_ID.csv.

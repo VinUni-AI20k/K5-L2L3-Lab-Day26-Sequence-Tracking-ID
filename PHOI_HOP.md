@@ -24,16 +24,14 @@ Mỗi chỗ khác nhau ghi một dòng vào `QUYET_DINH.md`. Chốt xong mới c
 
 Khúc kề nhau gối **1 frame**. Khúc chia theo số khối nên số frame mỗi người khác nhau (đầu đoạn đông vật hơn).
 
-| Người (`STT`) | Nhóm 3 (N36) | Nhóm 4 | Nhóm 5 | Nhóm 6 |
-|---|---|---|---|---|
-| 1 | 0–6 | 0–4 | 0–3 | 0–3 |
-| 2 | 6–12 | 4–9 | 3–7 | 3–6 |
-| 3 | 12–24 | 9–15 | 7–11 | 6–9 |
-| 4 | | 15–24 | 11–16 | 9–12 |
-| 5 | | | 16–24 | 12–17 |
-| 6 | | | | 17–24 |
-
-> Nhóm N36 có 3 người: mỗi người kiêm 2 vai (1: Trưởng nhóm + Viết báo cáo · 2: Giữ guideline + QC · 3: Giữ sổ ID + Kiểm hướng/kích thước). Chi tiết ở [TEAM.md](TEAM.md).
+| Người (`STT`) | Nhóm 4 | Nhóm 5 | Nhóm 6 |
+|---|---|---|---|
+| 1 | 0–4 | 0–3 | 0–3 |
+| 2 | 4–9 | 3–7 | 3–6 |
+| 3 | 9–15 | 7–11 | 6–9 |
+| 4 | 15–24 | 11–16 | 9–12 |
+| 5 | | 16–24 | 12–17 |
+| 6 | | | 17–24 |
 
 ## 4. Đồng thuận sau khi gán
 

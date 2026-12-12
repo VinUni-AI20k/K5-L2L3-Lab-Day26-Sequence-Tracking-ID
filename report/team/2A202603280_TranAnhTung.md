@@ -6,8 +6,8 @@
 - MSSV: 2A202603280
 - Email: —
 - STT trong nhóm (khớp `2.json`): 2
-- Khúc phụ trách (frame): 6–12
-- Vai trò trong nhóm: Giữ guideline (QUYET_DINH.md) + QC (KIEM_CHEO.md)
+- Khúc phụ trách (frame): 3–7
+- Vai trò trong nhóm: Giữ guideline (QUYET_DINH.md)
 
 ## 2. Phần việc phụ trách
 

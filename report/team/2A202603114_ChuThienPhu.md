@@ -6,8 +6,8 @@
 - MSSV: 2A202603114
 - Email: —
 - STT trong nhóm (khớp `3.json`): 3
-- Khúc phụ trách (frame): 12–24
-- Vai trò trong nhóm: Giữ sổ ID (SO_ID.csv) + Kiểm hướng & kích thước
+- Khúc phụ trách (frame): 7–11
+- Vai trò trong nhóm: Giữ sổ ID (SO_ID.csv)
 
 ## 2. Phần việc phụ trách
 
