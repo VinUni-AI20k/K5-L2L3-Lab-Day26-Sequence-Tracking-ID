@@ -18,10 +18,11 @@
 
 ### Phase 1 — cuboid
 
-- [ ] Gán các vật đủ điều kiện trong frame 3–7 theo guideline; đúng lớp, khối ôm thân, đáy chạm đường, hướng mũi đúng và không co khối theo phần bị che.
-- [ ] Ghi thuộc tính `occlusion`, `truncated`, `uncertain` đúng nghĩa; không gán `gid` trong Phase 1.
+- [x] Gán các vật đủ điều kiện trong frame 3–7 theo guideline; đúng lớp, khối ôm thân, đáy chạm đường, hướng mũi đúng và không co khối theo phần bị che.
+- [x] Ghi thuộc tính `occlusion`, `truncated`, `uncertain` đúng nghĩa; không gán `gid` trong Phase 1.
+- [x] Tự rà frame 3–7; không phát hiện vấn đề hoặc ca khó theo xác nhận của thành viên.
 - [ ] Đối chiếu frame 3 với STT 1 và frame 7 với STT 3; báo rõ các điểm lệch vật/lớp/kích thước/hướng.
-- [ ] Lưu và xuất thành `nop_bai/p1/2.json`; chép bản nguyên trạng sang `nop_bai/p1/goc/2.json` trước khi nhận sửa kiểm chéo.
+- [x] Lưu và xuất thành `nop_bai/p1/2.json`; chép bản nguyên trạng sang `nop_bai/p1/goc/2.json` trước khi nhận sửa kiểm chéo.
 - [ ] Kiểm khúc STT 3, ghi lỗi cụ thể (frame, vật, vấn đề) để STT 3 sửa; báo QC để cập nhật `KIEM_CHEO.md`.
 - [ ] Xác nhận quyết định phát sinh trong Phase 1 được ghi vào `QUYET_DINH.md` và có ví dụ frame/vật để nhóm áp dụng nhất quán.
 
