@@ -30,15 +30,17 @@
 ### Phase 2 — tracking
 
 - [ ] Tạo task P2 từ backup ghép Phase 1 mới nhất; xác nhận đủ 25 frame trước khi gán.
-- [ ] Với khúc 0–3, nối cuboid cùng vật thành Track khi vật có từ 2 frame trở lên; vật chỉ có một frame thì giữ Shape và vẫn điền `gid`.
+- [x] Với khúc 0–3, nối cuboid cùng vật thành Track khi vật có từ 2 frame trở lên; vật chỉ có một frame thì giữ Shape và vẫn điền `gid`.
 - [ ] Dùng `gid` nguyên dương trong `SO_ID.csv`, thống nhất qua frame gối; giữ đúng lớp/kích thước và đánh dấu `Occluded`/`Outside` đúng trường hợp.
-- [ ] Bật `Color by → Instance`, rà khúc và biên frame 3 với STT 2; lưu `nop_bai/p2/1.json` cùng bản gốc nguyên trạng `nop_bai/p2/goc/1.json`.
+- [x] Đã xuất và push `nop_bai/p2/1.json`, giữ nguyên bản gốc `nop_bai/p2/goc/1.json` (commit `99cd6ab`); 17 Track có đủ `gid`.
+- [x] Sửa Cyclist gid 6 thành 2,351 × 0,573 × 1,926 m trên toàn Track; giữ đáy, xuất lại bản làm việc và giữ gốc. Đối chiếu JSON frame 3 với Khôi khớp 17/17 gid/lớp; cảnh báo kích thước giảm 11 → 10.
+- [ ] Bật `Color by → Instance`, rà danh tính/hình học và biên frame 3 với STT 2; nhận/xử lý QC từ STT 5.
 - [ ] Ghép đủ 5 tệp Phase 2 bằng `tools/ghep.py ... --track`; rà toàn bộ `khac_biet_p2.csv`, sửa cùng nhóm và lưu `nop_bai/p2/nhom.json`.
 - [ ] Mở kết quả ghép trong CVAT, rà đủ frame 0–24 và các chỗ nối; chạy `python tools/kiem_tra.py --phase 2 --so-nguoi 5`.
 
 ### Hoàn tất cá nhân
 
-- [ ] Tạo báo cáo cá nhân theo đường dẫn ở đầu phiếu, nêu phần việc và dẫn chứng đúng với đóng góp thực tế.
+- [x] Viết báo cáo cá nhân: có P1/P2, sửa Cyclist theo QC, số liệu trước/sau, bằng chứng và tự đánh giá theo phần đã làm.
 - [ ] Kiểm tra các file do mình phụ trách đã được push và checklist này chỉ được tick khi có bằng chứng tương ứng.
 
 **Hoàn thành khi:** toàn bộ ô trong phiếu đã tick, tệp cá nhân và bản gốc đúng đường dẫn, phần ghép/tự kiểm nhóm đạt yêu cầu.

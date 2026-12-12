@@ -1,62 +1,57 @@
 # Báo cáo nhóm — Day 26 — T12
 
-**Trạng thái:** snapshot P1 đã khóa theo yêu cầu Quang tại commit `Phase 1`/tag `phase-1`, vẫn còn 24 chênh lệch QC; P2 chưa thực hiện, chưa phải báo cáo cuối. Các số liệu dưới lấy từ JSON và CSV hiện có; Manh và các thành viên xác nhận/bổ sung phần kết luận sau khi xử lý QC.
+## 1. Nhóm và phạm vi
 
-## 1. Thông tin nhóm
+Nhóm T12, lớp L2, 5 thành viên; repo công khai `rifujin123/K5-L2-DAY26-T12-SequenceTrackingID`. Thông tin, MSSV và vai trò ở [TEAM.md](../../TEAM.md). Số liệu dưới đọc từ tệp thực tế sau đồng bộ main `bcc5be6` và bản P2 Quang sửa Cyclist; trạng thái chưa hoàn tất toàn nhóm được giữ rõ.
 
-- Tên nhóm: T12, lớp/level L2, 5 thành viên.
-- Repo: `K5-L2-DAY26-T12-SequenceTrackingID`.
-- Thành viên, MSSV, khúc frame và vai trò: [TEAM.md](../../TEAM.md).
-
-| STT | Thành viên | Khúc P1 | Shape trong tệp cá nhân | Bản gốc |
+| STT | Thành viên | Khúc frame | P1 cá nhân | P2 hiện có |
 |---|---|---|---:|---|
-| 1 | Nguyễn Viết Quang | 0–3 | 68 | Có |
-| 2 | Lê Tuấn Khôi | 3–7 | 80 | Có |
-| 3 | Nguyễn Trường Giang | 7–11 | 72 | Có |
-| 4 | Phạm Đức Manh | 11–16 | 66 | Có |
-| 5 | Bùi Thị Thường | 16–24 | 69 | Có |
+| 1 | Nguyễn Viết Quang | 0–3 | 68 Shape, có gốc | 17 Track, 0 Shape, có gốc; đã sửa Cyclist gid 6 |
+| 2 | Lê Tuấn Khôi | 3–7 | 80 Shape, có gốc | 17 Track, có gốc; bản xuất còn 222 Shape ngoài đoạn 3–7 |
+| 3 | Nguyễn Trường Giang | 7–11 | 72 Shape, có gốc | 16 Track + 2 Shape một-frame, có gốc |
+| 4 | Phạm Đức Manh | 11–16 | 66 Shape, có gốc | `4.json` có 66 Shape chưa có gid/Track; thiếu gốc P2 |
+| 5 | Bùi Thị Thường | 16–24 | 69 Shape, có gốc | Chưa có tệp P2 trên origin đã fetch |
 
-Các tệp cá nhân có frame gối nên tổng Shape cá nhân không bằng số Shape bản ghép. Khi giữ frame gối cho người đứng trước, bản ghép hiện có **303 Shape, đủ frame 0–24**.
+## 2. Quy trình và Phase 1
 
-## 2. Quy trình phối hợp và hiệu chỉnh
+Chia khúc có frame gối 3/7/11/16, kiểm chéo theo vòng 1→2→3→4→5→1. Quang xác nhận đã kiểm với Khôi; Thường ghi review Quang; Giang ghi review Manh; Manh ghi review Thường và xuất bản sửa trên task QC. Các nhận xét và trạng thái cụ thể ở [KIEM_CHEO.md](../../KIEM_CHEO.md).
 
-- Chia khúc và kiểm chéo theo [PHOI_HOP.md](../../PHOI_HOP.md); giữ bản gốc cá nhân, sửa bản làm việc.
-- Quang xác nhận đã kiểm chéo với Khôi; STT5 đã ghi review khúc Quang; Giang đã ghi review khúc Manh và các biên 7/11 trong [KIEM_CHEO.md](../../KIEM_CHEO.md).
-- Đã ghi quyết định phối hợp và thay đổi lớp theo review tại [QUYET_DINH.md](../../QUYET_DINH.md).
-- **Chưa có biên bản đồng thuận hiệu chỉnh frame 0/12 đầy đủ.** Khôi cần bổ sung quyết định thực tế; chưa khẳng định cả nhóm hoàn tất bước này.
+Đã thu đủ 5 bản làm việc và 5 bản gốc P1. Giữ frame gối cho người đứng trước, bản ghép có **303 Shape, đủ 25 frame 0–24**. Sau đổi lớp Truck→Car theo review Thường, CSV giảm **25 → 24 dòng**: 19 lệch kích thước, 4 chỉ một phía gán, 1 lệch hướng. Theo frame: 3 có 8 dòng, 7 có 5, 11 có 3, 16 có 8.
 
-## 3. Số liệu bất đồng trước và sau xử lý
+P1 đã khóa tại commit `7266d3a`/tag `phase-1`, vẫn còn 24 cảnh báo; kiểm cấu trúc đạt 0 lỗi không thay cho QC hình học. Không sửa `nop_bai/p1/` sau khóa. Các bản sửa Manh và bản QC Thường được lưu riêng làm tham khảo, chưa ghi đè snapshot. Chưa xác nhận thời gian bắt đầu để chứng minh push trước phút 130.
 
-| Phase | Số dòng lần ghép đầu | Số dòng hiện tại | Trạng thái |
-|---|---:|---:|---|
-| P1 | 25 | 24 | Đã sửa một khác biệt lớp theo review; khóa snapshot với 24 dòng còn mở |
-| P2 | Chưa thực hiện | Chưa thực hiện | P1 đã khóa; chưa làm P2 |
+Theo phiếu Khôi cập nhật, nhóm chọn không gán thử frame 0/12; không ghi nhận đã hoàn thành bước hiệu chỉnh này. Đã có quyết định bus thuộc lớp Van và chọn Cyclist dài 2,351 m trong [QUYET_DINH.md](../../QUYET_DINH.md).
 
-P1 hiện còn 19 dòng lệch kích thước >15%, 4 dòng chỉ một bên gán vật và 1 dòng lệch hướng >15°. Phân bố theo frame gối: frame 3 còn 8 dòng, frame 7 có 5 dòng, frame 11 có 3 dòng, frame 16 có 8 dòng.
+## 3. Phase 2 và số liệu kiểm chéo
 
-Nguồn số liệu: [CSV P1 lần đầu](../qc/khac_biet_p1_lan_dau.csv), [CSV P1 hiện tại](../qc/khac_biet_p1_hien_tai.csv). Đây là số dòng cảnh báo, không phải số vật sai đã được con người xác nhận.
+| Phần đối chiếu | Kết quả hiện tại |
+|---|---|
+| Quang–Khôi, frame 3 | 17/17 gid và lớp khớp; cặp lệch kích thước >15% giảm 11 → 10 sau sửa Cyclist Quang |
+| Cyclist gid 6 | Quang 2,351 × 0,573 × 1,926 m; Khôi/Giang dùng số đầy đủ tương ứng, sai khác Quang do làm tròn dưới 0,1% |
+| Khôi–Giang, frame 7 | 16 gid chung khớp lớp; gid 16 còn lệch kích thước, Car gid 3 chỉ hiện trong Khôi |
+| P2 nhóm | Chưa ghép đủ 5 thành viên; chưa có `nop_bai/p2/nhom.json` |
+| Tự kiểm P2 toàn nhóm | 4 lỗi thiếu tệp: gốc Manh, working/gốc Thường, bản ghép nhóm |
 
-## 4. Ba trường hợp cần đối chiếu
+Bản Giang đã đồng bộ Cyclist gid 6; các Track khác vẫn còn biến thiên kích thước cần chủ khúc kiểm lại. Khôi còn các cảnh báo gid 3/frame 7 và gid 12/frame 4 về số điểm thô, cùng các nhận xét trong [kiểm chéo Khôi–Giang](../qc/kiem_cheo_p2_khoi_giang.md). Điểm trong hộp có thể thuộc nền/vật khác, nên số đếm không đủ để tự thêm/xóa vật.
 
-1. **Frame 3, x≈38.4/y≈3.7 m — khác lớp Truck/Car:** STT5 đã ghi review xác định Car. Đã áp dụng đổi lớp ở bản làm việc Quang theo đúng nhận xét; bản gốc giữ nguyên, cảnh báo khác lớp đã hết trong lần ghép lại.
-2. **Frame 16 — Van có chiều dài không thống nhất:** biên bản Giang ghi chiều dài ở các tệp đang chênh đáng kể do vật chỉ thấy mặt sau. Nhóm chưa chốt kích thước chuẩn; cần camera, point cloud và frame thấy rõ để thống nhất rồi ghi quyết định.
-3. **Frame 16 — Pedestrian lệch vị trí/hướng và Car có thể thiếu:** Giang đã ghi vị trí cụ thể và nhận xét trong biên bản; chủ khúc STT4/STT5 còn cần xác nhận, chỉnh trên CVAT và xuất lại. Chưa ghi nhận xử lý xong.
+Bản P2 Manh hiện có toàn Shape chưa gid; cần xuất bài tracking thật và giữ bản trước kiểm chéo. Không lấy tệp Shape hoặc bản P1 thay cho P2 còn thiếu để làm đủ hồ sơ.
 
-Các trường hợp trên là hiện trạng có bằng chứng; phần lý do chốt và kết quả cuối được bổ sung sau xác nhận của thành viên liên quan.
+## 4. Ba trường hợp và cách xử lý
 
-## 5. Tổng hợp đóng góp
+1. **Nhầm lớp Truck/Car tại frame 3:** Thường xác định vật là Car; Quang đổi lớp ở bản làm việc P1 trước khóa và Track gid 4 ở P2. Bản gốc giữ nguyên; chênh lớp đã hết, hình học Car vẫn cần chốt.
+2. **Cyclist gid 6 dài không thống nhất:** Khôi chọn dài 2,351 m. Khôi/Giang cập nhật theo frame 7; Quang áp dụng bộ 2,351 × 0,573 × 1,926 m cho toàn Track, giữ đáy. Đối chiếu lại frame 3 cho sai khác kích thước khoảng 0,078%; chưa dùng kết quả này để tự đóng nhận xét cao độ.
+3. **Vật chỉ thấy một phần hoặc số điểm chưa đủ rõ:** Car gid 3 tại frame 7 có trong Khôi, chưa có trong Giang; phép đếm hộp cho 8–9 điểm thô khác xác nhận của Khôi. Giữ nhận xét mở, cần hai chủ khúc cùng xác định cụm điểm và trạng thái theo guideline.
 
-- Quang: P1 đoạn 0–3, giữ bản gốc, nhận/kiểm chéo, thu đủ bài và ghép/tự kiểm nhóm.
-- Khôi: P1 đoạn 3–7; giữ guideline/sổ quyết định theo phân công. Chờ hoàn thiện hồ sơ cá nhân và quyết định hiệu chỉnh.
-- Giang: P1 đoạn 7–11; đã có báo cáo và review khúc STT4, đề nghị chốt chiều dài Van.
-- Manh: P1 đoạn 11–16; giữ QC/báo cáo nhóm theo phân công. Các review đang mở cần được tổng hợp và xác nhận kết quả sửa.
-- Thường: P1 đoạn 16–24; đã có báo cáo và review khúc Quang.
+Van còn khác chiều dài giữa các đoạn; Car gid 4 và các Pedestrian ở biên cũng cần nhóm chốt trực quan trước khi đóng QC.
 
-Chi tiết và trạng thái cuối của từng người theo [TEAM.md](../../TEAM.md), phiếu phân công và báo cáo cá nhân. Đã có đủ 5 tệp báo cáo cá nhân ở mức tiến độ; bản Khôi/Manh mới điền thông tin và số liệu từ repo, cần chủ nhân xác nhận/bổ sung đóng góp và tự đánh giá trước khi nộp cuối.
+## 5. Đóng góp, bằng chứng và phần còn lại
 
-## 6. Việc cần hoàn tất và đề xuất quy trình
+- Quang: P1 0–3, giữ gốc, thu/ghép P1 và tự kiểm; tạo 17 Track P2, điền gid, sửa Cyclist theo QC và cập nhật hồ sơ.
+- Khôi: P1/P2 3–7, ghi quyết định bus/Cyclist, đối chiếu Quang/Giang, lưu kết quả và giữ gốc.
+- Giang: P1/P2 7–11, sổ chung 18 ID, review Manh; đã đồng bộ Cyclist ở P2.
+- Manh: P1 11–16, sửa theo Giang trên task riêng, kiểm Thường và xuất bản QC; P2 tracking/gốc còn thiếu.
+- Thường: P1 16–24, review Quang; chờ bài P2.
 
-- Xử lý 24 chênh lệch biên và các nhận xét hình học/thuộc tính trong biên bản; rà đủ 25 frame trên CVAT.
-- Bổ sung đồng thuận frame 0/12 và kích thước Van; ghi người xác nhận, frame/vật và lý do chốt.
-- Xuất lại JSON sau sửa trước khi ghép lại; lưu CSV lần đầu và lần cuối riêng để tránh mất số liệu.
-- P1 đã khóa theo yêu cầu; tiếp tục tracking/gán `gid`, ghép và kiểm P2; hoàn thiện báo cáo cá nhân, báo cáo nhóm và nộp LMS.
+Có đủ 5 báo cáo cá nhân trong `report/team/`; các báo cáo khác giữ nội dung do thành viên phụ trách, không tự xác nhận trải nghiệm hoặc đóng QC thay họ. Bằng chứng số liệu: [CSV P1 đầu](../qc/khac_biet_p1_lan_dau.csv), [CSV P1 mốc khóa](../qc/khac_biet_p1_hien_tai.csv), [đối chiếu Quang–Khôi mới](../qc/khoi_preview/RA_SOAT_P2_KHOI.md), [trạng thái hồ sơ P2](../qc/TRANG_THAI_P2.md).
+
+Còn cần hoàn tất P2 Manh/Thường, nhận đủ bản gốc, ghép và rà 25 frame, xử lý CSV biên, tự kiểm 0 lỗi và từng thành viên nộp link repo trên LMS. Báo cáo chưa xác nhận toàn nhóm hoàn tất hoặc nộp LMS thành công.

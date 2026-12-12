@@ -38,8 +38,8 @@ Bảng này phản ánh dữ liệu hiện có, chưa xác nhận hoàn tất to
 
 | STT | Hiện vật P1 | Kiểm chéo / phối hợp đã ghi nhận | P2 |
 |---|---|---|---|
-| 1 | 68 Shape, có bản gốc; thu và ghép 5 người thành 303 Shape, tự kiểm cấu trúc đạt 0 lỗi | Xác nhận đã kiểm với Khôi; nhận review STT5, đã đổi 1 lớp theo review, hình học còn mở | Chưa thực hiện |
-| 2 | 80 Shape, có bản gốc | Đã đối chiếu với Quang; các cảnh báo tại frame 3/7 còn chờ xử lý | Chưa thực hiện |
-| 3 | 72 Shape, có bản gốc và báo cáo | Đã ghi review khúc STT4 và các frame gối 7/11 vào biên bản | Chưa thực hiện |
-| 4 | 66 Shape, có bản gốc | Đã nhận review từ STT3; cần xác nhận xử lý và phần QC theo phân công | Chưa thực hiện |
-| 5 | 69 Shape, có bản gốc và báo cáo | Đã ghi review khúc Quang ở frame 0/3 | Chưa thực hiện |
+| 1 | 68 Shape, có bản gốc; thu và ghép 5 người thành 303 Shape, kiểm cấu trúc 0 lỗi | Đã sửa Cyclist gid 6 theo Khôi ở P2; frame 3 khớp 17/17 gid/lớp, còn 10 cặp lệch kích thước >15% | 17 Track đủ gid, có gốc; bản làm việc đã xuất sau sửa |
+| 2 | 80 Shape, có bản gốc | Đã đối chiếu P2 Quang/Giang và ghi quyết định Cyclist; còn QC cần chốt | Có working/goc, 17 Track; còn 222 Shape ngoài đoạn 3–7 |
+| 3 | 72 Shape, có bản gốc và báo cáo | Đã ghi review khúc STT4 và các frame gối 7/11 vào biên bản | 16 Track + 2 Shape một-frame, đủ gid, có bản gốc |
+| 4 | 66 Shape, có bản gốc | Đã nhận review STT3, xuất bản sửa riêng và kiểm Thường | Có `p2/4.json` nhưng 66 Shape chưa gid/Track; thiếu `p2/goc/4.json` |
+| 5 | 69 Shape, có bản gốc và báo cáo | Đã ghi review khúc Quang ở frame 0/3 | Chưa có tệp P2 trên origin đã fetch |

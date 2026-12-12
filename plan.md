@@ -4,6 +4,48 @@
 
 **Nhánh làm việc hiện tại: `2A2-26`.** Lần đầu đẩy nhánh này lên GitHub dùng `git push -u origin 2A2-26`; những lần sau dùng `git push`.
 
+## Hồ sơ Quang sau sửa Cyclist — chuẩn bị nộp
+
+- [x] P2 Quang có 17 Track, gid 1–17 duy nhất, đúng lớp theo sổ, đủ 68 box hiện ở frame 0–3.
+- [x] Đã sửa Cyclist gid 6 thành **2,351 × 0,573 × 1,926 m** trên task 15/job 15 và xuất `Quang_P2_sua_khoi_20261212_231032_751283.zip`. Chỉ kích thước/tâm z Track này thay đổi, đáy giữ nguyên.
+- [x] Kiểm lại bản xuất khớp `nop_bai/p2/1.json`; giữ nguyên `p2/goc/1.json` và toàn bộ P1 đã khóa tại tag `phase-1`.
+- [x] Đồng bộ main `bcc5be6`: đã có P2 Khôi, Giang và tệp Shape Manh. Frame 3 Quang–Khôi khớp 17/17 gid/lớp, cảnh báo kích thước giảm **11 → 10**; gid 6 còn lệch khoảng 0,078% do làm tròn.
+- [x] Viết báo cáo cá nhân Quang: kết quả, sửa QC, bằng chứng và tự đánh giá; cập nhật báo cáo nhóm, TEAM và phiếu việc theo dữ liệu thật.
+- [x] Công cụ sửa có 9 kiểm thử đạt; lưu bảng đối chiếu và hình PCD. Chi tiết: [hướng dẫn](report/qc/HUONG_DAN_SUA_KHOI_P2.md).
+- [ ] Commit/push bản P2 sau sửa và báo cáo lên repo nhóm; kiểm hash remote sau đẩy.
+- [ ] Nộp link repo lên đúng bài Day 26 trên LMS và xác nhận trạng thái thành công. Chưa có link LMS/phiên đăng nhập để thực hiện trong phiên này.
+
+## Phần nhóm còn thiếu — không đánh dấu xong khi chỉ có bài Quang
+
+| Người | P2 làm việc/gốc | Việc tiếp theo |
+|---|---|---|
+| Quang (1) | Đủ, 17 Track | Cùng Khôi chốt 10 cặp kích thước còn lệch; nhận xác nhận QC hình học |
+| Khôi (2) | Đủ, 17 Track; còn 222 Shape ngoài khúc | Rà 3–7, trạng thái gid 3/12, chốt biên 3 và 7 |
+| Giang (3) | Đủ, 16 Track + 2 Shape một-frame | Cyclist đã đồng bộ; rà các Track còn biến thiên kích thước |
+| Manh (4) | `4.json` chỉ có 66 Shape chưa gid; thiếu gốc P2 | Hoàn tất tracking/điền gid trên CVAT, xuất P2 thật và giữ gốc trước QC |
+| Thường (5) | Chưa có | Xuất `p2/5.json`, `p2/goc/5.json`; kiểm Quang 0–3 |
+
+- [ ] Nhận đủ P2 thật và bản gốc còn thiếu. **Không chép tệp Shape Manh làm bản tracking hoặc tạo hộ bản gốc đã mất.**
+- [ ] Cùng Khôi chốt gid **4,7,8,9,10,11,13,14,15,17** tại frame 3, nhất là đáy Car gid 4. Đọc [bảng đối chiếu hiện tại](report/qc/khoi_preview/RA_SOAT_P2_KHOI.md), xem camera/point cloud rồi chủ khúc sửa trên CVAT.
+- [ ] Ghép đủ 5 bài bằng lệnh bước 9 dưới đây, lưu `nop_bai/p2/nhom.json`, rà CSV và đủ frame 0–24 trên CVAT.
+- [ ] Chạy `python3 tools/kiem_tra.py --phase 2 --so-nguoi 5` đạt 0 lỗi; lần kiểm hiện tại còn **4 lỗi**: `goc/4.json`, `5.json`, `goc/5.json`, `nhom.json`.
+- [ ] Chủ báo cáo còn lại xác nhận phần của mình; từng người nộp link LMS bằng tài khoản cá nhân.
+
+Hướng dẫn ID đã dùng: [bảng 17 Track](report/qc/bang_gid_quang_p2.md), [công cụ ID](report/qc/SUA_GID_TREN_CVAT.md). ID hiện đủ; không chạy lại công cụ điền ID cũ sau khi hình học đã thay đổi. ZIP sinh thêm chỉ lưu cục bộ, không commit.
+
+**Các bước P1/P2 bên dưới lưu cách làm trước đây; lấy trạng thái và việc còn lại theo hai mục trên. P1 đã khóa, không chạy lại các lệnh ghi P1.**
+
+## Bắt đầu P2 riêng của Quang khi backup ghép chưa hiển thị box
+
+Quang báo `nhom_p1.zip` và `P2_T12_303_BOX.zip` mở trên CVAT không có box. Việc đếm 303 Shape trong JSON chỉ xác nhận nội dung tệp, chưa kiểm chứng khôi phục trên giao diện; chưa xác định nguyên nhân. Dùng backup cá nhân Quang đã xuất để tiếp tục phần 0–3:
+
+1. **Tasks → + → Create from backup** → chọn **`Quang_P1.zip`** → đặt tên task mới **`P2_Quang`**.
+2. Mở job → frame 0–3: dùng lại 68 Shape đã gán, không vẽ lại. Mỗi vật được nối thành một Track riêng và nhận `gid`; vật một-frame giữ Shape có `gid`.
+3. `Quang_P1.zip` là bản cá nhân trước sửa QC; áp dụng các sửa đổi đã được nhóm xác nhận trên task P2, thống nhất lớp/ID tại frame 3 với Khôi.
+4. Xuất bản P2 thành `nop_bai/p2/1.json` và bản gốc P2 riêng. Giữ nguyên toàn bộ `nop_bai/p1/` đã khóa.
+
+Cách này phục vụ phần cá nhân 0–3; bản ghép toàn nhóm vẫn nằm trong snapshot P1 và sẽ dùng để đối chiếu khi ghép P2 của đủ 5 người.
+
 ## Phase 1 đã khóa theo yêu cầu Quang
 
 - [x] Chốt snapshot **303 Shape**, đủ 25 frame, 11 JSON bằng commit `Phase 1` và tag **`phase-1`** trên nhánh `2A2-26`.
@@ -25,13 +67,13 @@
 ## Những việc thực sự còn phải làm
 
 - [ ] **Theo dõi QC của snapshot đã khóa khi làm P2:** Quang còn các nhận xét hình học của Thường ở frame 0/3; các chủ khúc xử lý trên P2, không ghi lại vào P1. CSV hiện còn **frame 3: 8, frame 7: 5, frame 11: 3, frame 16: 8**. 24 dòng gồm 19 lệch kích thước, 4 chỉ một bên gán, 1 lệch hướng; xem tọa độ trong CSV/biên bản.
-- [ ] **Tạo task P2 từ bản P1 đã khóa:** Tasks → + → Create from backup → chọn `nhom_p1.zip` → đặt tên `P2`. Quang chỉnh/nối Track trong frame 0–3, lưu kết quả vào `p2/1.json` và giữ bản gốc P2 riêng.
+- [x] **Đã tạo và hoàn tất xuất P2 riêng của Quang:** dùng backup cá nhân sau khi bản ghép chưa hiển thị trên CVAT; task `p2`, task/job 15, đã lưu bản làm việc/gốc và push.
 - [ ] **Bổ sung xác nhận còn thiếu về hiệu chỉnh 0/12 và Van:** ghi đúng việc nhóm thực sự đã làm/chốt; không sửa dữ liệu P1 đã khóa hoặc ghi rằng đã đồng thuận khi chưa có bằng chứng.
 - [x] **Đã khóa snapshot P1 hiện tại theo yêu cầu Quang.** Bản ghép 303 Shape được giữ nguyên; 24 chênh lệch và các nhận xét trực quan còn mở được lưu cùng mốc khóa, chưa coi là đã xử lý xong.
-- [ ] **Thực hiện toàn bộ P2:** tạo P2 từ P1 đã chốt, Quang cấp/bàn giao `gid`, Merge từng vật, xử lý Occluded/Outside, xuất bản làm việc/gốc, ghép `--track` và tự kiểm. Hiện chưa có JSON P2 hoặc dòng ID trong sổ.
+- [ ] **Thực hiện toàn bộ P2:** tạo P2 từ P1 đã chốt, Quang cấp/bàn giao `gid`, Merge từng vật, xử lý Occluded/Outside, xuất bản làm việc/gốc, ghép `--track` và tự kiểm. Hiện Quang/Khôi/Giang đã có P2; Manh mới có Shape chưa gid và thiếu gốc P2, Thường chưa có P2, nên chưa ghép nhóm.
 - [ ] **Hoàn tất hồ sơ và LMS:** từng người xác nhận báo cáo/đóng góp/tự đánh giá sau P2; hoàn thiện báo cáo nhóm, push bản cuối và mỗi người tự nộp LMS.
 
-**Làm ngay:** tạo task **P2** từ `nhom_p1.zip` và thực hiện bước 7–10. Bước 1–6 bên dưới là lịch sử P1; không chạy lệnh ghi đè P1 sau mốc khóa.
+**Làm ngay:** kiểm chéo P2 với Khôi/Thường, thu đủ tệp để thực hiện bước 9–10; Quang không cần tạo task/nhập lại ID. Bước 1–6 bên dưới là lịch sử P1; không chạy lệnh ghi đè P1 sau mốc khóa.
 
 | Người | Frame | Tệp ở mỗi phase | Quang cần làm gì với người này? |
 |---|---|---|---|
@@ -169,7 +211,7 @@ PY
 ## 7. Tạo P2, cấp ID và tracking của Quang — phút 140–200
 
 - [ ] **Tạo task P2:** cả nhóm đồng bộ bản P1 đã chốt từ `main` (trên nhánh cá nhân dùng `git fetch origin`, `git merge --no-edit origin/main`). Trên máy nào chưa có ZIP, lấy đúng mốc tag `phase-1` rồi chạy **lệnh ghép P1 ở bước 5** để tạo `nhom_p1.zip`; chỉ đọc P1, không chép/sửa lại `nop_bai/p1/`. Đưa **`nhom_p1.zip`** vào CVAT, đổi tên task thành **P2**, mở job kiểm đủ 25 frame và cuboid.
-- [ ] **Cấp `gid` trước cho đoạn 0–3:** Quang nhận diện từng vật, cấp `1`, `2`, `3`…; nhờ Giang ghi `SO_ID.csv` với **gid, lớp, mô tả phân biệt, frame đầu, frame cuối, người cấp=1**. Mở frame **3** cùng Khôi, chỉ từng vật và ID; Khôi giữ ID cũ rồi mới cấp số mới chưa dùng. Frame cuối trong sổ được cập nhật tiếp nếu vật đi sang các đoạn sau.
+- [ ] **Nhận ID chung cho đoạn 0–3:** sổ nhóm hiện đã có **18 ID** do Giang cập nhật. Dùng đúng vật/mô tả trong `SO_ID.csv`: **1–4 là Car, 5 là Van, 6 là Cyclist, 7–17 là Pedestrian, 18 là Car xuất hiện sau**. Không cấp lại theo thứ tự Merge. Mở frame **3** cùng Khôi, chỉ từng vật và ID; chỉ cấp số mới khi chắc chắn là vật chưa có trong sổ và đã thống nhất với người giữ sổ.
 
 **Cách nối một vật:**
 
@@ -233,7 +275,7 @@ PY
 
 ## 10. Báo cáo, push cuối và nộp LMS — phút 225–240
 
-- [x] **Đã cập nhật báo cáo tiến độ Quang:** thông tin, số liệu P1, kiểm chéo/sửa lớp, kết quả ghép và bằng chứng đã ghi từ dữ liệu có thật. Quang còn xác nhận/bổ sung phần tự đánh giá sau khi hoàn tất P2. Lệnh dưới chỉ dùng nếu cần khởi tạo trên máy khác:
+- [x] **Đã viết báo cáo Quang:** có kết quả P1/P2, sửa Cyclist theo QC, đối chiếu 11 → 10 cặp, bằng chứng và tự đánh giá theo phần đã làm; các QC còn mở được nêu rõ. Lệnh dưới chỉ dùng nếu cần khởi tạo trên máy khác:
 
   ```bash
   cp -n report/team/MSSV_HoTen.md report/team/2A202603056_NguyenVietQuang.md

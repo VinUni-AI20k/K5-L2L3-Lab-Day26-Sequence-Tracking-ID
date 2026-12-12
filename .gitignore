@@ -9,3 +9,6 @@ task.json
 data/manifest.jsonl
 data/pointcloud/
 data/related_images/
+/report/qc/cvat_job_*_truoc_*.json
+/report/qc/khoi_preview/quang_p2_de_xuat.json
+/report/qc/khoi_preview/quang_thay_doi_kich_thuoc.csv
