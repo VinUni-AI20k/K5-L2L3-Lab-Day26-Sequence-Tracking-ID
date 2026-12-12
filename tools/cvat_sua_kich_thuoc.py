@@ -219,7 +219,7 @@ def write_audit(source, profile, output_dir):
             text += f"\nGiang `gid=12`, keyframe 9: `occluded={bool(key9 and key9.get('occluded'))}`. Cờ đã có, chưa xác nhận che khuất chỉ từ cờ.\n"
         gid3 = indexed_tracks(load_document(giang_path)).get("3")
         if gid3:
-            text += "\nCar `gid=3` của Giang bắt đầu ở frame " + str(min(s["frame"] for s in gid3["shapes"] if not s.get("outside"))) + "; đối chiếu Khôi–Giang còn cảnh báo phép đếm 8–9 điểm thô ở frame 7 (xem biên bản). Không tự thêm/xóa box.\n"
+            text += "\nCar `gid=3` của Giang bắt đầu ở frame " + str(min(s["frame"] for s in gid3["shapes"] if not s.get("outside"))) + "; xem phản hồi cập nhật của Giang trong biên bản về keyframe 7/Occluded và lịch sử phép đếm 8–9 điểm thô. Công cụ Quang không tự thêm/xóa box hoặc đổi cờ của Giang.\n"
     text += "\n## Đề xuất và phạm vi công cụ\n\n"
     text += "- Mặc định chỉ xem trước Cyclist `gid=6` theo bộ Khôi đã chọn: `2.351 × 0.573 × 1.926 m`, áp dụng cùng kích thước cho mọi keyframe để Track ổn định.\n"
     text += "- Anchor `bottom` giữ nguyên đáy mỗi keyframe khi đổi chiều cao; không tự tìm mặt đường. Muốn sửa đáy phải chốt `bottom_z_by_frame` trong profile từ Side view.\n"

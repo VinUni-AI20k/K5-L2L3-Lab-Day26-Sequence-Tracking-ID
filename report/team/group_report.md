@@ -2,7 +2,7 @@
 
 ## 1. Nhóm và phạm vi
 
-Nhóm T12, lớp L2, 5 thành viên; repo công khai `rifujin123/K5-L2-DAY26-T12-SequenceTrackingID`. Thông tin, MSSV và vai trò ở [TEAM.md](../../TEAM.md). Số liệu dưới đọc từ tệp thực tế sau đồng bộ main `bcc5be6` và bản P2 Quang sửa Cyclist; trạng thái chưa hoàn tất toàn nhóm được giữ rõ.
+Nhóm T12, lớp L2, 5 thành viên; repo công khai `rifujin123/K5-L2-DAY26-T12-SequenceTrackingID`. Thông tin, MSSV và vai trò ở [TEAM.md](../../TEAM.md). Số liệu dưới đọc từ tệp thực tế sau đồng bộ main `77f4008` và bản P2 Quang sửa Cyclist; trạng thái chưa hoàn tất toàn nhóm được giữ rõ.
 
 | STT | Thành viên | Khúc frame | P1 cá nhân | P2 hiện có |
 |---|---|---|---:|---|
@@ -28,11 +28,11 @@ Theo phiếu Khôi cập nhật, nhóm chọn không gán thử frame 0/12; khô
 |---|---|
 | Quang–Khôi, frame 3 | 17/17 gid và lớp khớp; cặp lệch kích thước >15% giảm 11 → 10 sau sửa Cyclist Quang |
 | Cyclist gid 6 | Quang 2,351 × 0,573 × 1,926 m; Khôi/Giang dùng số đầy đủ tương ứng, sai khác Quang do làm tròn dưới 0,1% |
-| Khôi–Giang, frame 7 | 16 gid chung khớp lớp; gid 16 còn lệch kích thước, Car gid 3 chỉ hiện trong Khôi |
+| Khôi–Giang, frame 7 | 17 gid chung khớp lớp; gid 16 đã hết cảnh báo, còn gid 15 lệch kích thước khoảng 33,5% |
 | P2 nhóm | Chưa ghép đủ 5 thành viên; chưa có `nop_bai/p2/nhom.json` |
 | Tự kiểm P2 toàn nhóm | 4 lỗi thiếu tệp: gốc Manh, working/gốc Thường, bản ghép nhóm |
 
-Bản Giang đã đồng bộ Cyclist gid 6; các Track khác vẫn còn biến thiên kích thước cần chủ khúc kiểm lại. Khôi còn các cảnh báo gid 3/frame 7 và gid 12/frame 4 về số điểm thô, cùng các nhận xét trong [kiểm chéo Khôi–Giang](../qc/kiem_cheo_p2_khoi_giang.md). Điểm trong hộp có thể thuộc nền/vật khác, nên số đếm không đủ để tự thêm/xóa vật.
+Bản Giang mới (`cd81d0d`, đã merge vào main `77f4008`) có kích thước Track trong giới hạn guideline khi kiểm JSON: xe không đổi kích thước, Pedestrian giữ chiều cao và dài/rộng dao động ≤0,2 m. Giang đã bổ sung Car gid 3 tại frame 7 với Occluded, chỉnh gid 16 và xác nhận gid 12/frame 9 trong biên bản. Lần đối chiếu hiện tại frame 7 khớp 17 gid/lớp, còn kích thước gid 15 lệch khoảng 33,5%. [Tài liệu Khôi–Giang](../qc/kiem_cheo_p2_khoi_giang.md) giữ lịch sử trước cập nhật; phản hồi mới ở KIEM_CHEO.md. Điểm trong hộp có thể thuộc nền/vật khác, nên số đếm không đủ để tự thêm/xóa vật.
 
 Bản P2 Manh hiện có toàn Shape chưa gid; cần xuất bài tracking thật và giữ bản trước kiểm chéo. Không lấy tệp Shape hoặc bản P1 thay cho P2 còn thiếu để làm đủ hồ sơ.
 
@@ -40,7 +40,7 @@ Bản P2 Manh hiện có toàn Shape chưa gid; cần xuất bài tracking thậ
 
 1. **Nhầm lớp Truck/Car tại frame 3:** Thường xác định vật là Car; Quang đổi lớp ở bản làm việc P1 trước khóa và Track gid 4 ở P2. Bản gốc giữ nguyên; chênh lớp đã hết, hình học Car vẫn cần chốt.
 2. **Cyclist gid 6 dài không thống nhất:** Khôi chọn dài 2,351 m. Khôi/Giang cập nhật theo frame 7; Quang áp dụng bộ 2,351 × 0,573 × 1,926 m cho toàn Track, giữ đáy. Đối chiếu lại frame 3 cho sai khác kích thước khoảng 0,078%; chưa dùng kết quả này để tự đóng nhận xét cao độ.
-3. **Vật chỉ thấy một phần hoặc số điểm chưa đủ rõ:** Car gid 3 tại frame 7 có trong Khôi, chưa có trong Giang; phép đếm hộp cho 8–9 điểm thô khác xác nhận của Khôi. Giữ nhận xét mở, cần hai chủ khúc cùng xác định cụm điểm và trạng thái theo guideline.
+3. **Xe bị che tạm:** Car gid 3 ở frame 7 ban đầu chỉ có trong Khôi, phép đếm hộp cho 8–9 điểm thô. Sau rà camera/point cloud, Giang bổ sung keyframe với Occluded theo điều kiện che tạm trong guideline; biên hiện có cùng gid/lớp. Phần xử lý và số điểm do Giang xác nhận được lưu trong KIEM_CHEO.md, không dùng số đếm thô thay cho kiểm hình học.
 
 Van còn khác chiều dài giữa các đoạn; Car gid 4 và các Pedestrian ở biên cũng cần nhóm chốt trực quan trước khi đóng QC.
 
@@ -48,7 +48,7 @@ Van còn khác chiều dài giữa các đoạn; Car gid 4 và các Pedestrian �
 
 - Quang: P1 0–3, giữ gốc, thu/ghép P1 và tự kiểm; tạo 17 Track P2, điền gid, sửa Cyclist theo QC và cập nhật hồ sơ.
 - Khôi: P1/P2 3–7, ghi quyết định bus/Cyclist, đối chiếu Quang/Giang, lưu kết quả và giữ gốc.
-- Giang: P1/P2 7–11, sổ chung 18 ID, review Manh; đã đồng bộ Cyclist ở P2.
+- Giang: P1/P2 7–11, sổ chung 18 ID, review Manh; đã xử lý phản hồi P2 Khôi, giữ kích thước trong giới hạn và cập nhật trường hợp xe che tạm.
 - Manh: P1 11–16, sửa theo Giang trên task riêng, kiểm Thường và xuất bản QC; P2 tracking/gốc còn thiếu.
 - Thường: P1 16–24, review Quang; chờ bài P2.
 

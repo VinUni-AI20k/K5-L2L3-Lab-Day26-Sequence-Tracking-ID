@@ -24,26 +24,26 @@ Tỷ lệ dùng cùng cách kiểm trong `ghep.py`: chênh tuyệt đối chia c
 
 | gid | Lớp | Dao động dài/rộng/cao (m) | Vượt guideline |
 |---|---|---|---|
-| 1 | Car | 0.050 / 0.044 / 0.002 | Có |
-| 2 | Car | 0.087 / 0.036 / 0.016 | Có |
+| 1 | Car | 0.000 / 0.000 / 0.000 | Không |
+| 2 | Car | 0.000 / 0.000 / 0.000 | Không |
 | 3 | Car | 0.000 / 0.000 / 0.000 | Không |
-| 4 | Car | 0.022 / 0.013 / 0.155 | Có |
-| 5 | Van | 0.462 / 0.103 / 0.028 | Có |
+| 4 | Car | 0.000 / 0.000 / 0.000 | Không |
+| 5 | Van | 0.000 / 0.000 / 0.000 | Không |
 | 6 | Cyclist | 0.000 / 0.000 / 0.000 | Không |
-| 7 | Pedestrian | 0.502 / 0.220 / 0.053 | Có |
-| 8 | Pedestrian | 0.149 / 0.070 / 0.013 | Có |
-| 9 | Pedestrian | 0.246 / 0.018 / 0.033 | Có |
-| 12 | Pedestrian | 0.087 / 0.060 / 0.197 | Có |
-| 13 | Pedestrian | 0.140 / 0.055 / 0.071 | Có |
-| 14 | Pedestrian | 0.113 / 0.026 / 0.011 | Có |
-| 15 | Pedestrian | 0.233 / 0.170 / 0.437 | Có |
-| 16 | Pedestrian | 0.220 / 0.103 / 0.407 | Có |
-| 17 | Pedestrian | 0.338 / 0.090 / 0.048 | Có |
+| 7 | Pedestrian | 0.180 / 0.000 / 0.000 | Không |
+| 8 | Pedestrian | 0.100 / 0.040 / 0.000 | Không |
+| 9 | Pedestrian | 0.140 / 0.000 / 0.000 | Không |
+| 12 | Pedestrian | 0.000 / 0.000 / 0.000 | Không |
+| 13 | Pedestrian | 0.140 / 0.000 / 0.000 | Không |
+| 14 | Pedestrian | 0.080 / 0.000 / 0.000 | Không |
+| 15 | Pedestrian | 0.020 / 0.000 / 0.000 | Không |
+| 16 | Pedestrian | 0.090 / 0.000 / 0.000 | Không |
+| 17 | Pedestrian | 0.198 / 0.000 / 0.000 | Không |
 | 18 | Car | 0.000 / 0.000 / 0.000 | Không |
 
 Giang `gid=12`, keyframe 9: `occluded=True`. Cờ đã có, chưa xác nhận che khuất chỉ từ cờ.
 
-Car `gid=3` của Giang bắt đầu ở frame 8; đối chiếu Khôi–Giang còn cảnh báo phép đếm 8–9 điểm thô ở frame 7 (xem biên bản). Không tự thêm/xóa box.
+Car `gid=3` của Giang bắt đầu ở frame 7; xem phản hồi cập nhật của Giang trong biên bản về keyframe 7/Occluded và lịch sử phép đếm 8–9 điểm thô. Công cụ Quang không tự thêm/xóa box hoặc đổi cờ của Giang.
 
 ## Đề xuất và phạm vi công cụ
 

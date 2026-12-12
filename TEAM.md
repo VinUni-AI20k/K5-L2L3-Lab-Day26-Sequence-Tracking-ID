@@ -40,6 +40,6 @@ Bảng này phản ánh dữ liệu hiện có, chưa xác nhận hoàn tất to
 |---|---|---|---|
 | 1 | 68 Shape, có bản gốc; thu và ghép 5 người thành 303 Shape, kiểm cấu trúc 0 lỗi | Đã sửa Cyclist gid 6 theo Khôi ở P2; frame 3 khớp 17/17 gid/lớp, còn 10 cặp lệch kích thước >15% | 17 Track đủ gid, có gốc; bản làm việc đã xuất sau sửa |
 | 2 | 80 Shape, có bản gốc | Đã đối chiếu P2 Quang/Giang và ghi quyết định Cyclist; còn QC cần chốt | Có working/goc, 17 Track; còn 222 Shape ngoài đoạn 3–7 |
-| 3 | 72 Shape, có bản gốc và báo cáo | Đã ghi review khúc STT4 và các frame gối 7/11 vào biên bản | 16 Track + 2 Shape một-frame, đủ gid, có bản gốc |
+| 3 | 72 Shape, có bản gốc và báo cáo | Đã phản hồi QC Khôi, sửa kích thước và Car gid 3/frame 7; còn gid 15 khác Khôi | 16 Track + 2 Shape một-frame, đủ gid, có gốc; kích thước trong giới hạn guideline |
 | 4 | 66 Shape, có bản gốc | Đã nhận review STT3, xuất bản sửa riêng và kiểm Thường | Có `p2/4.json` nhưng 66 Shape chưa gid/Track; thiếu `p2/goc/4.json` |
 | 5 | 69 Shape, có bản gốc và báo cáo | Đã ghi review khúc Quang ở frame 0/3 | Chưa có tệp P2 trên origin đã fetch |

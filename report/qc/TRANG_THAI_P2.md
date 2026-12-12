@@ -1,10 +1,10 @@
 # Trạng thái P2 tại lần chuẩn bị nộp báo cáo Quang
 
-Sau đồng bộ origin/main `bcc5be6` và bản Quang đã sửa Cyclist:
+Sau đồng bộ origin/main `77f4008` và bản Quang đã sửa Cyclist:
 
 - Quang: 17 Track, gid duy nhất 1–17 đúng lớp, 68 box hiện frame 0–3. Gid 6 đã đổi thành 2,351 × 0,573 × 1,926 m; bản xuất khớp working, bản gốc giữ nguyên. Frame 3 khớp 17/17 gid/lớp với Khôi; cảnh báo kích thước giảm 11 → 10.
 - Khôi: có working/goc, 17 Track; tệp xuất còn 222 Shape ngoài khúc 3–7. Các Shape ngoài khúc không được coi là bài tracking của người khác.
-- Giang: có working/goc, 16 Track + 2 Shape một-frame; Cyclist đã đồng bộ, các Track khác cần rà kích thước.
+- Giang: có working/goc, 16 Track + 2 Shape một-frame; đã xử lý QC, kích thước trong giới hạn guideline; Car gid 3 có thêm keyframe 7 Occluded, gid 16 đã sửa. Frame 7 khớp 17 gid/lớp với Khôi, còn gid 15 lệch kích thước khoảng 33,5%.
 - Manh: có `p2/4.json` nhưng 66 Shape chưa gid, 0 Track; thiếu `p2/goc/4.json`. Chưa phải P2 tracking hoàn chỉnh.
 - Thường: chưa có `p2/5.json`, `p2/goc/5.json` trên origin đã fetch.
 - Chưa có `p2/nhom.json`; không ghép giả hoặc tạo bản gốc hộ thành viên để lấp chỗ trống.

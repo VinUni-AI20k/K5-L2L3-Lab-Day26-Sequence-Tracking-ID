@@ -8,13 +8,26 @@
 
 ## Kiểm chéo dữ liệu Phase 2 — Khôi → Giang
 
-Đã đối chiếu `nop_bai/p2/2.json` và `nop_bai/p2/3.json` theo `gid`, lớp, frame và kích thước. Tại frame 7–11, bản Giang không có `gid` trống hoặc trùng trong cùng frame. Sau khi cập nhật kích thước theo P1 frame 7 và trả hai Track về bản gốc do giảm số điểm trong hộp, 16 `gid` chung ở frame 7 khớp lớp, còn `gid=16` lệch kích thước quá 15%. Bản Khôi còn hiển thị thêm xe `gid=3`; Khôi xác nhận xe vẫn nhìn thấy một phần và có ít nhất 10 điểm thuộc xe, nhưng phép đếm thô trong các hộp hiện có cho kết quả khác; cần đối chiếu trực tiếp.
+Trước cập nhật Giang `cd81d0d`, đã đối chiếu `nop_bai/p2/2.json` và `nop_bai/p2/3.json` theo `gid`, lớp, frame và kích thước. Tại frame 7–11, bản Giang không có `gid` trống hoặc trùng trong cùng frame. Sau khi cập nhật kích thước theo P1 frame 7 và trả hai Track về bản gốc do giảm số điểm trong hộp, 16 `gid` chung ở frame 7 khớp lớp, còn `gid=16` lệch kích thước quá 15%. Bản Khôi còn hiển thị thêm xe `gid=3`; Khôi xác nhận xe vẫn nhìn thấy một phần và có ít nhất 10 điểm thuộc xe, nhưng phép đếm thô trong các hộp hiện có cho kết quả khác; cần đối chiếu trực tiếp.
 
 Chi tiết từng `gid`, frame và kích thước cùng hash nguồn nằm ở [kiểm chéo P2 Khôi – Giang](report/qc/kiem_cheo_p2_khoi_giang.md). Đây là kết quả rà JSON; cần xác nhận bằng hình ảnh/point cloud và trao đổi với Giang, QC trước khi kết luận hoặc đóng lỗi. Chưa ghi nhận chủ khúc đã sửa.
 
 Sau khi nhận P2 của Quang, đã đối chiếu frame 3 với Khôi: 17/17 cặp cùng lớp và `gid`; trước sửa Cyclist Quang có 11 cặp lệch kích thước quá 15%, sau sửa còn 10. Số liệu mới ở phần cập nhật Quang cuối biên bản; tài liệu Khôi giữ lịch sử trước lần sửa này.
 
 Khôi chọn chiều dài cyclist `gid=6` là 2,351 m. Bản làm việc P2 của Giang đã đồng bộ kích thước theo frame 7 tại frame 8–12, giữ nguyên bản gốc; Quang đã cập nhật Cyclist thành 2,351 × 0,573 × 1,926 m trên toàn Track và xuất lại bản làm việc; bản gốc giữ nguyên.
+
+### Phản hồi & cập nhật sau kiểm chéo P2 — Giang (STT 3) và rà soát sổ ID (`SO_ID.csv`)
+
+Đã rà trực tiếp trên point cloud `.pcd`, ảnh camera `frame_07.jpg`–`frame_11.jpg` của `cvat/d26_nhom_backup.zip` và đối chiếu tự động bằng `tools/ghep.py --track` giữa `nop_bai/p2/1.json`, `nop_bai/p2/2.json`, `nop_bai/p2/3.json`. Giữ nguyên bản gốc `nop_bai/p2/goc/3.json` (SHA-256 `76909cbc2a73882f2d54a350a14669c7a5994654f5b39f816a4444cbf82b2763`); bản làm việc sau xử lý kiểm chéo `nop_bai/p2/3.json` có SHA-256 `4fa24362450b7c15c9ac58c17441b0a76e7c36cd1816d250dd198e7cbac4558f`.
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| 2 | 2 → 3 (phản hồi kiểm chéo Khôi) | 7–11 | Toàn bộ 16 Track trong `p2/3.json` | Dao động kích thước giữa frame 7 và 8–11 (`gid=5` lệch dài 0,462 m; `gid=7,9,15,16,17` lệch dài >0,2 m; `gid=12,15,16` lệch cao 0,197–0,437 m). | Đã chuẩn hóa toàn bộ 7 Track xe (`gid=1–6, 18`) đạt dao động 0,000 × 0,000 × 0,000 m; 9 Track `Pedestrian` đạt dao động cao 0,000 m và dài/rộng ≤ 0,198 m đúng `GUIDELINE.md`, không làm giảm điểm LiDAR; giữ nguyên `p2/goc/3.json`. |
+| 2 | 2 → 3 (phản hồi kiểm chéo Khôi) | 7 | Car `gid=3` (SLK tại x≈31.65, y≈6.30 m) | Chỉ Khôi hiển thị tại frame 7; kiểm point cloud xác nhận F4–F6 có 12, 18, 11 điểm; F7 có 9 điểm LiDAR (<10 điểm) và thấy một phần đầu xe sau cyclist trên RGB; F8 có 28 điểm. | Đã bổ sung keyframe frame 7 vào Track `gid=3` với `occluded=true` (đúng `GUIDELINE.md` §4 cho vật bị che tạm dưới 10 điểm) và cập nhật mô tả `SO_ID.csv`; hết lỗi `chỉ người 2 gán` tại frame 7. |
+| 2 | 2 → 3 (phản hồi kiểm chéo Khôi) | 7 | Pedestrian `gid=16` tại x≈33.96, y≈−4.64 m | Lệch kích thước >15% với Khôi ở frame 7 do bản P1 frame 7 chỉ cao 1,313 m (nổi đáy). | Đã chỉnh `gid=16` về chiều cao ổn định 1,730 m (0,690 × 0,580 × 1,730 m tại F7, đáy chạm vỉa hè z=−1,75 m, 19 điểm LiDAR); lệch so với Khôi (0,786 × 0,644 × 1,777 m) còn ≤ 13,9% → hết cảnh báo frame 7. |
+| 2 | 2 → 3 (phản hồi kiểm chéo Khôi) | 7–11 | Cyclist `gid=6` và Pedestrian `gid=12` | Cần xác nhận độ ôm khối `gid=6` (2,351 × 0,573 × 1,926 m theo `QUYET_DINH.md` #6) và trạng thái `Occluded` của `gid=12` ở frame 9. | Đã kiểm LiDAR: giữ đúng kích thước `2,351 × 0,573 × 1,926 m` cho `gid=6`, chỉnh đáy frame 7 từ z=−1,928 m lên mặt đường z=−1,800 m (giữ nguyên 108 điểm); xác nhận `gid=12` có 11, 11, 3 (`occluded=true` sau thân cây), 105, 98 điểm ở F7–11 với kích thước ổn định 0,660 × 0,560 × 1,840 m. |
+| 2 | 3 → 2 (đối chiếu frame gối 7 & rà `gid`) | 7 | Pedestrian `gid=15` tại x≈33.63, y≈−3.81 m | Bản Giang đã chuẩn hóa về chiều cao thực 1,740 m chạm vỉa hè (z=−1,75 m, khớp Quang 1,777 m), nhưng `p2/2.json` của Khôi vẫn giữ chiều cao 1,303 m (đáy nổi z=−1,392 m), gây cảnh báo >15% ở cả frame 3 (với Quang) và frame 7 (với Giang). | Đề nghị Khôi khôi phục `gid=15` trong `p2/2.json` về 0,786 × 0,644 × 1,777 m tương tự cách đã xử lý `gid=16`. |
+| 2 | 3 (Giữ sổ ID) → nhóm | 0–11 | Rà soát nhất quán `gid` trên `p2/1.json`, `p2/2.json`, `p2/3.json` | Kiểm khớp toàn bộ `gid` và lớp với `SO_ID.csv` (18 vật thể). | `p2/1.json` (Quang, F0–3): 17/17 `gid` và lớp khớp `SO_ID.csv` (đã xác nhận `gid=4` đổi xong sang `Car` cả F0–3; chỉ còn `gid=6` dài 1,269 m cần đồng bộ). `p2/2.json` (Khôi, F3–7): 17/17 `gid` và lớp trong F3–7 khớp `SO_ID.csv`; lưu ý còn 222 Shape P1 rỗng `gid` nằm ngoài khúc (F0–2, F8–24), các Track chưa có keyframe `Outside` tại F8 và `gid=12` tại F4 chỉ có 3 điểm thô (xem xét đặt `occluded=true`). Chờ `p2/4.json` và `p2/5.json` để rà đủ 5 thành viên và thực hiện kiểm chéo `3 → 4`. |
 
 ## Đối chiếu tệp P1 Quang – Khôi
 
@@ -131,8 +144,10 @@ Khôi gửi kết quả 17 cặp khớp lớp/gid, 11 cặp lệch kích thướ
 
 Car gid=4: đáy Quang frame 3 tính từ dữ liệu là −1,569841 m; Khôi báo −1,751 m. Không tự dùng số phía Khôi làm mặt đường. Cyclist gid=6 đã dùng bộ 2,351 × 0,573 × 1,926 m trong bản làm việc, giữ đáy từng keyframe. Sai khác kích thước lớn nhất so với số đầy đủ của Khôi khoảng 0,078%; chưa coi là đã sửa đúng cao độ.
 
-Chi tiết: [rà soát](report/qc/HUONG_DAN_SUA_KHOI_P2.md), [so sánh số liệu](report/qc/khoi_preview/RA_SOAT_P2_KHOI.md). Bản Giang trên repo đã đồng bộ Cyclist gid=6, các Track khác còn biến thiên kích thước; lần cập nhật Quang không sửa dữ liệu Giang/goc hoặc cờ Occluded.
+Chi tiết: [rà soát](report/qc/HUONG_DAN_SUA_KHOI_P2.md), [so sánh số liệu](report/qc/khoi_preview/RA_SOAT_P2_KHOI.md). Bản Giang mới `cd81d0d` đã xử lý biến thiên kích thước và bổ sung Car gid 3/frame 7 Occluded; lần cập nhật Quang không sửa dữ liệu Giang/goc hoặc cờ Occluded.
 
 ## Xác minh bản xuất Quang sau sửa kích thước
 
 Backup cục bộ `Quang_P2_sua_khoi_20261212_231032_751283.zip` khớp từng byte với `nop_bai/p2/1.json`, SHA-256 `978eff35fcfb51c608d36c167c18c6efa6d947697da14ad003f55a6d9c046ef2`. So với gốc chỉ đổi kích thước/tâm z của gid 6 tại keyframe 0–4, gồm Outside frame 4; các Track khác và trạng thái giữ nguyên. P1 và toàn bộ goc giữ nguyên. Chưa đóng 10 chênh lệch hình học còn lại hoặc xác nhận nộp LMS.
+
+Sau đồng bộ main `77f4008`, kiểm lại JSON Khôi–Giang tại frame 7 có 17 gid chung, cùng lớp; gid 16 đã hết cảnh báo >15%, còn gid 15 lệch kích thước khoảng 33,5%. Các thông tin Quang còn dùng Cyclist dài 1,269 m trong nhận xét Giang ở trên là lịch sử trước commit `8e9abaa`; bản Quang sau sửa đã dài 2,351 m.

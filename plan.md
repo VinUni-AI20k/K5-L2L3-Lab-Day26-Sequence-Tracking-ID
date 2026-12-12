@@ -9,10 +9,10 @@
 - [x] P2 Quang có 17 Track, gid 1–17 duy nhất, đúng lớp theo sổ, đủ 68 box hiện ở frame 0–3.
 - [x] Đã sửa Cyclist gid 6 thành **2,351 × 0,573 × 1,926 m** trên task 15/job 15 và xuất `Quang_P2_sua_khoi_20261212_231032_751283.zip`. Chỉ kích thước/tâm z Track này thay đổi, đáy giữ nguyên.
 - [x] Kiểm lại bản xuất khớp `nop_bai/p2/1.json`; giữ nguyên `p2/goc/1.json` và toàn bộ P1 đã khóa tại tag `phase-1`.
-- [x] Đồng bộ main `bcc5be6`: đã có P2 Khôi, Giang và tệp Shape Manh. Frame 3 Quang–Khôi khớp 17/17 gid/lớp, cảnh báo kích thước giảm **11 → 10**; gid 6 còn lệch khoảng 0,078% do làm tròn.
+- [x] Đồng bộ main `77f4008`: đã có P2 Khôi, Giang và tệp Shape Manh. Frame 3 Quang–Khôi khớp 17/17 gid/lớp, cảnh báo kích thước giảm **11 → 10**; gid 6 còn lệch khoảng 0,078% do làm tròn. Frame 7 Khôi–Giang mới khớp 17 gid/lớp, còn một cảnh báo kích thước gid 15.
 - [x] Viết báo cáo cá nhân Quang: kết quả, sửa QC, bằng chứng và tự đánh giá; cập nhật báo cáo nhóm, TEAM và phiếu việc theo dữ liệu thật.
 - [x] Công cụ sửa có 9 kiểm thử đạt; lưu bảng đối chiếu và hình PCD. Chi tiết: [hướng dẫn](report/qc/HUONG_DAN_SUA_KHOI_P2.md).
-- [ ] Commit/push bản P2 sau sửa và báo cáo lên repo nhóm; kiểm hash remote sau đẩy.
+- [x] Tạo commit `8e9abaa` cho P2 Quang sau sửa và báo cáo; gộp thêm bản Giang mới để gửi cùng hồ sơ nhóm.
 - [ ] Nộp link repo lên đúng bài Day 26 trên LMS và xác nhận trạng thái thành công. Chưa có link LMS/phiên đăng nhập để thực hiện trong phiên này.
 
 ## Phần nhóm còn thiếu — không đánh dấu xong khi chỉ có bài Quang
@@ -21,7 +21,7 @@
 |---|---|---|
 | Quang (1) | Đủ, 17 Track | Cùng Khôi chốt 10 cặp kích thước còn lệch; nhận xác nhận QC hình học |
 | Khôi (2) | Đủ, 17 Track; còn 222 Shape ngoài khúc | Rà 3–7, trạng thái gid 3/12, chốt biên 3 và 7 |
-| Giang (3) | Đủ, 16 Track + 2 Shape một-frame | Cyclist đã đồng bộ; rà các Track còn biến thiên kích thước |
+| Giang (3) | Đủ, 16 Track + 2 Shape một-frame | Đã sửa kích thước trong giới hạn guideline, thêm Car gid 3/frame 7 Occluded; chốt gid 15 với Khôi |
 | Manh (4) | `4.json` chỉ có 66 Shape chưa gid; thiếu gốc P2 | Hoàn tất tracking/điền gid trên CVAT, xuất P2 thật và giữ gốc trước QC |
 | Thường (5) | Chưa có | Xuất `p2/5.json`, `p2/goc/5.json`; kiểm Quang 0–3 |
 

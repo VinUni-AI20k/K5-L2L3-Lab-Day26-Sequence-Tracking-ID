@@ -3,10 +3,10 @@
 ## Kết quả đã xác minh
 
 - Đã sửa Cyclist gid 6 trên CVAT và xuất `Quang_P2_sua_khoi_20261212_231032_751283.zip`; backup khớp từng byte với `nop_bai/p2/1.json`, bản gốc giữ nguyên. Chạy lại công cụ với gid 6 hiện báo **0 keyframe thay đổi**.
-- Cột kích thước Quang **trước sửa** trong 11 dòng Khôi gửi khớp `goc/1.json` khi làm tròn 0,001 m. Sau đồng bộ main `bcc5be6`, đã đối chiếu trực tiếp JSON Khôi: 17/17 gid/lớp tại frame 3 khớp; số cặp vượt 15% giảm **11 → 10**. Gid 6 còn lệch khoảng 0,078% do số làm tròn.
+- Cột kích thước Quang **trước sửa** trong 11 dòng Khôi gửi khớp `goc/1.json` khi làm tròn 0,001 m. Sau đồng bộ main `77f4008`, đã đối chiếu trực tiếp JSON Khôi: 17/17 gid/lớp tại frame 3 khớp; số cặp vượt 15% giảm **11 → 10**. Gid 6 còn lệch khoảng 0,078% do số làm tròn.
 - Đáy Car `gid=4` của Quang frame 3 là **−1,569841 m**; JSON Khôi xác nhận khoảng −1,751 m. Chênh lệch này chưa tự xác định được mặt đường đúng.
-- Quang giữ kích thước cố định trong các Track 0–3. Cyclist của Giang đã đồng bộ và không còn biến thiên; các Track khác vẫn có các biến thiên trong bảng rà soát.
-- Giang `gid=12` tại frame 9 đã có `occluded=true`. Car `gid=3` của Giang bắt đầu từ frame 8. Chưa có box Khôi frame 7 để độc lập kiểm phép đếm 8–9 điểm, nên không tự thêm/xóa vật hoặc đổi cờ che khuất.
+- Quang giữ kích thước cố định trong các Track 0–3. Giang đã sửa theo QC ở commit `cd81d0d`: kích thước các Track hiện trong giới hạn guideline khi kiểm JSON; bảng rà soát đã được tạo lại từ bản mới.
+- Giang `gid=12` tại frame 9 đã có `occluded=true`. Car `gid=3` của Giang đã có keyframe 7 với `occluded=true` sau khi Giang rà camera/point cloud. Lịch sử phép đếm 8–9 điểm và phản hồi Giang được giữ trong biên bản; không tự thêm/xóa hoặc đổi cờ thay chủ khúc.
 - Đã xem ảnh RGB frame 3/7 và point cloud. Trong footprint hiện tại của Car gid=4 ở frame 3 có 3 điểm thô thấp hơn đáy trong khoảng 0,30 m; điểm thấp nhất khoảng −1,73 m. Điểm thô có thể thuộc mặt đường/vật khác, không đủ để tự chốt đáy hay lấy box lớn hơn làm chuẩn.
 - Ảnh người dùng gửi là trang danh sách task; không phải Side view của box. Hình bên dưới được dựng từ dữ liệu PCD của bài để hỗ trợ rà soát.
 
