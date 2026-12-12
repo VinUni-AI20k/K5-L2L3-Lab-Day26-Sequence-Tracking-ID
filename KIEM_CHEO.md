@@ -75,3 +75,13 @@ Chi tiết tại [CSV hiện tại](report/qc/khac_biet_p1_hien_tai.csv), số l
 ## Khóa snapshot P1 theo yêu cầu Quang
 
 Mốc `Phase 1`/tag `phase-1` giữ nguyên bản ghép 303 Shape và **24 dòng CSV còn mở**. Các dòng đang chờ xác nhận phía trên không được tự đóng khi khóa. Từ đây giữ nguyên `nop_bai/p1/`; nếu tiếp tục chỉnh khi làm P2, ghi nhận ở Phase 2 và lưu `nop_bai/p2/`. Chưa xác nhận được mốc push trước phút 130.
+
+## Kiểm chéo P1 Manh (STT4) → Thường (STT5)
+
+Theo xác nhận của Phạm Đức Manh, đã kiểm tra task P1 của Thường trong frame 16–24, phát hiện nhiều cuboid bị lệch so với cụm điểm LiDAR và đã chỉnh sửa trên task QC riêng.
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| 1 | 4 → 5 (Manh → Thường; review CVAT) | 16–24 | Nhiều cuboid trong bài của Thường | Nhiều cuboid bị lệch so với cụm điểm LiDAR. | Manh đã sửa trên task `QC_Thuong_P1` (task 50/job 53) và xuất ZIP sau kiểm chéo; chờ Thường xác nhận bản sửa. |
+
+Bằng chứng: bản backup `QC_Thuong_P1_da_sua.zip` đã xuất và đối chiếu khớp dữ liệu đang lưu trên task 50/job 53, có 67 Shape tại frame 16–24, SHA-256 `e5142f421484b7c018b7c167024435bfb3b8b755bb395998eb8b30fbd604e5d5`. Bản sửa nằm trong ZIP QC; snapshot `nop_bai/p1/` đã khóa của nhóm được giữ nguyên.
