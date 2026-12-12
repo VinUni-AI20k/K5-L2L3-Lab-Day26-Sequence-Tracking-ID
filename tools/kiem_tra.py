@@ -64,7 +64,7 @@ def kiem_tra(phase: int, so_nguoi: int):
     def warn(msg):
         warns.append(msg)
 
-    if so_nguoi not in (4, 5, 6):
+    if so_nguoi not in (3, 4, 5, 6):
         fail(f"--so-nguoi phải là 4, 5 hoặc 6 (đang nhận {so_nguoi})")
         return fails, warns
 
@@ -216,7 +216,7 @@ def kiem_tra(phase: int, so_nguoi: int):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--phase", type=int, choices=(1, 2), required=True, help="1: trước push Phase 1; 2: trước nộp cuối")
-    ap.add_argument("--so-nguoi", type=int, choices=(4, 5, 6), required=True, help="số thành viên trong nhóm (4, 5 hoặc 6)")
+    ap.add_argument("--so-nguoi", type=int, choices=(3, 4, 5, 6), required=True, help="số thành viên trong nhóm (4, 5 hoặc 6)")
     a = ap.parse_args()
     fails, warns = kiem_tra(a.phase, a.so_nguoi)
     for w in warns:

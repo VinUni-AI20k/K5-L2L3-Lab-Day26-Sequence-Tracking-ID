@@ -18,7 +18,8 @@ import zipfile
 from pathlib import Path
 
 # Chia theo số khối (không theo số frame) để mỗi người gán lượng gần bằng nhau; khúc kề nhau gối 1 frame.
-CHIA = {4: [(0, 4), (4, 9), (9, 15), (15, 24)],
+CHIA = {3: [(0, 6), (6, 12), (12, 24)],  # nhóm 3 người (N36)
+        4: [(0, 4), (4, 9), (9, 15), (15, 24)],
         5: [(0, 3), (3, 7), (7, 11), (11, 16), (16, 24)],
         6: [(0, 3), (3, 6), (6, 9), (9, 12), (12, 17), (17, 24)]}
 
