@@ -1,5 +1,7 @@
 # P1 Quang v2 — tình trạng sau sửa
 
+> Lịch sử bản v2 đầu tiên. Bản gửi lại mới nhất và số liệu hiện tại xem [P1_QUANG_GUI_LAI.md](P1_QUANG_GUI_LAI.md).
+
 - Nguồn: `P1_Quang_v2.zip` do Quang gửi; tệp của Dũng và Trại tại main commit `a6a5d1c`.
 - Lấy nguyên byte `annotations.json` từ backup để cập nhật `nop_bai/p1/2.json`.
 - Giữ nguyên `nop_bai/p1/goc/2.json`.
