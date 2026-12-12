@@ -13,14 +13,14 @@
 
 - [ ] Cùng nhóm xác nhận task P1 có đủ 25 frame (0–24), point cloud, ảnh camera và 5 lớp theo guideline.
 - [ ] Tự gán thử frame 0 và 12; tham gia đối chiếu, chốt cách làm và bảo đảm quyết định đã được ghi trong `QUYET_DINH.md`.
-- [ ] Xác nhận tên repo nhóm `K5-L2-DAY26-T12-SequenceTrackingID` và thông tin nhóm trong `TEAM.md`.
+- [x] Xác nhận tên repo nhóm `K5-L2-DAY26-T12-SequenceTrackingID` và thông tin nhóm trong `TEAM.md`.
 
 ### Phase 1 — cuboid
 
 - [ ] Gán các vật đủ điều kiện trong frame 0–3 theo `GUIDELINE.md`: thấy trong ảnh camera, trong phạm vi 40 m, có ít nhất 10 điểm LiDAR; đúng lớp, đáy chạm mặt đường, kích thước và hướng hợp lý.
 - [ ] Đặt thuộc tính `occlusion`, `truncated`, `uncertain` phù hợp; để trống `gid` ở Phase 1.
 - [ ] So frame 3 với STT 2, thống nhất vật/lớp/kích thước/hướng; ghi vấn đề cần sửa cho QC.
-- [ ] Lưu task, xuất `annotations.json` thành `nop_bai/p1/1.json`, chép nguyên trạng sang `nop_bai/p1/goc/1.json` trước khi sửa theo kiểm chéo.
+- [x] Lưu task, xuất `annotations.json` thành `nop_bai/p1/1.json`, chép nguyên trạng sang `nop_bai/p1/goc/1.json` trước khi sửa theo kiểm chéo.
 - [ ] Kiểm tra các tệp Phase 1 của đủ 5 thành viên; chạy `tools/ghep.py` với 5 tệp theo đúng thứ tự và `--goc cvat/d26_nhom_backup.zip`.
 - [ ] Đọc toàn bộ `khac_biet_p1.csv`, phối hợp xử lý đến khi nhóm thống nhất; ghép lại và lưu kết quả thành `nop_bai/p1/nhom.json`.
 - [ ] Chạy `python tools/kiem_tra.py --phase 1 --so-nguoi 5`; xử lý mọi lỗi trước commit `Phase 1`.
