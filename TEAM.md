@@ -2,35 +2,32 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Tên nhóm: T12
+- Lớp / Level: L2
+- Tên repo nhóm: `K5-L2-DAY26-T12-SequenceTrackingID`
 
-## Thành viên
+## Thành viên và phân công
 
-Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nhân `1.json`, `2.json`... và khúc frame theo [PHOI_HOP.md](PHOI_HOP.md).
+STT khớp với tên tệp JSON cá nhân (`1.json` đến `5.json`). Khúc frame có gối một frame ở mỗi ranh giới; cả hai người cùng gán và đối chiếu frame gối.
 
-| STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
-| --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | ...    | ...  | ...   | 0–4          | Trưởng nhóm |
-|   2 | ...    | ...  | ...   | 4–9          | Giữ guideline |
-|   3 | ...    | ...  | ...   | 9–15         | Giữ sổ ID |
-|   4 | ...    | ...  | ...   | 15–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
+| STT | Tài khoản | Họ tên | MSSV | Email | Khúc (frame) | Vai trò | Phiếu việc |
+| --: | --------- | ------ | ---- | ----- | ------------ | ------- | ---------- |
+| 1 | quangts2531 | Nguyễn Viết Quang | 2A202603056 | Chưa cung cấp | 0–3 | Trưởng nhóm, ghép và tự kiểm | [01-quangts2531.md](phancong/01-quangts2531.md) |
+| 2 | rifujin123 | Lê Tuấn Khôi | 2A202603024 | Chưa cung cấp | 3–7 | Giữ guideline, ghi sổ quyết định | [02-rifujin123.md](phancong/02-rifujin123.md) |
+| 3 | Derr | Nguyễn Trường Giang | 2A202603073 | Chưa cung cấp | 7–11 | Giữ sổ ID, rà `gid` | [03-Derr.md](phancong/03-Derr.md) |
+| 4 | PDManh23 (Payjack123) | Phạm Đức Manh | 2A202603079 | Chưa cung cấp | 11–16 | QC, biên bản kiểm chéo, báo cáo nhóm | [04-PDManh23.md](phancong/04-PDManh23.md) |
+| 5 | viewer1102 (viewer) | Bùi Thị Trường | 2A20260313 | Chưa cung cấp | 16–24 | Kiểm hướng và kích thước | [05-viewer1102.md](phancong/05-viewer1102.md) |
 
-*(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
+Lịch kiểm chéo theo vòng: STT 1 kiểm STT 2; 2 kiểm 3; 3 kiểm 4; 4 kiểm 5; 5 kiểm 1. Người kiểm ghi phát hiện vào `KIEM_CHEO.md`; người phụ trách khúc tự sửa bản sau kiểm chéo, giữ nguyên bản trong `goc/`.
 
-## Cá nhân
+## Báo cáo cá nhân
 
-Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng:
+Mỗi thành viên tạo báo cáo riêng trong `report/team/` theo mẫu ở [SUBMISSION.md](SUBMISSION.md), ghi rõ phần việc và bằng chứng của mình. MSSV và tên không dấu dùng trong tên tệp:
 
-```text
-report/team/<MSSV>_<HoTen>.md
-```
+- `report/team/2A202603056_NguyenVietQuang.md`
+- `report/team/2A202603024_LeTuanKhoi.md`
+- `report/team/2A202603073_NguyenTruongGiang.md`
+- `report/team/2A202603079_PhamDucManh.md`
+- `report/team/2A20260313_BuiThiTruong.md`
 
-Ví dụ: `report/team/20241234_NguyenVanAn.md`.
-
-### <HoVaTen>-<MSSV>
-
-- **STT & khúc phụ trách:** ...
-- **Vai trò & phần việc cụ thể:** ...
-- **Bằng chứng:** `nop_bai/p1/goc/<số>.json`, `nop_bai/p2/goc/<số>.json`, các dòng đã ghi trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+Email chưa được cung cấp; nhóm không yêu cầu điền email.

@@ -1,0 +1,255 @@
+# Checklist của Quang — làm theo thứ tự
+
+**Quang = STT 1, làm frame 0–3, tệp cá nhân `1.json`, phụ trách ghép và tự kiểm cả nhóm.** Lệnh dùng Bash/Linux, Python 3.9+, chạy ở gốc repo; chỉ lệnh Docker chạy trong thư mục cài CVAT. Xong việc nào tick việc đó.
+
+**Nhánh làm việc hiện tại: `2A2-26`.** Lần đầu đẩy nhánh này lên GitHub dùng `git push -u origin 2A2-26`; những lần sau dùng `git push`.
+
+## Tiến độ sau khi rà repo
+
+- [x] P1 Quang đã xuất/push: **68 Shape, 17 khối/frame 0–3**, `gid` trống, bản `goc/1.json` giữ nguyên. Commit bản gốc: `d623c86`.
+- [x] Quang xác nhận đã kiểm chéo P1 với Khôi. Hai tệp hiện có vẫn cần rà lại **9 cảnh báo frame 3** bên dưới; chưa chốt đã sửa xong.
+- [x] Đã fetch và ghép `origin/main` (`bba0bed`) vào `2A2-26`; nhận đủ bản làm việc/bản gốc của **Khôi và Manh**. Commit đồng bộ: `24674f6`.
+- [x] Đã ghi 9 cảnh báo vào [KIEM_CHEO.md](KIEM_CHEO.md), tạo ZIP kiểm tra Khôi/Manh trong `/tmp/day26/` và tạo [khung báo cáo Quang](report/team/2A202603056_NguyenVietQuang.md). Nội dung đóng góp/bài học trong báo cáo chờ Quang tự viết.
+
+| Còn thiếu | Cần ai làm / làm thế nào |
+|---|---|
+| Bài Giang | Giang đẩy `nop_bai/p1/3.json` và `nop_bai/p1/goc/3.json` lên repo nhóm. Đã kiểm cả nhánh `2A202603073`, hiện chưa có bài. |
+| Bài Trường | Trường đẩy `nop_bai/p1/5.json` và `nop_bai/p1/goc/5.json`; xác nhận kết quả kiểm đoạn Quang 0–3. |
+| 9 cảnh báo biên Quang/Khôi | Mở frame **3** trên hai task: **1 Car chỉ Quang gán**, **7 Pedestrian lệch kích thước >15%**, **1 cặp khác lớp Truck/Car**. Xem tọa độ trong `KIEM_CHEO.md`; hai người xác nhận, tự sửa trên CVAT rồi xuất bản làm việc mới nếu cần. |
+| Quyết định hiệu chỉnh | Khôi ghi kết quả nhóm thực sự chốt ở frame 0/12 vào `QUYET_DINH.md`; hiện sổ chỉ có tiêu đề. |
+| Bản ghép nhóm P1 | Chờ đủ bài 5 người và xử lý biên rồi chạy bước 5–6; **không truyền 3 tệp để ghép thay nhóm 5 người**. |
+
+**Kết quả tự kiểm hiện tại: P1 còn 5 lỗi** — thiếu `3.json`, `goc/3.json`, `5.json`, `goc/5.json`, `nhom.json`; 2 cảnh báo: sổ quyết định trống và ZIP `Quang_P1.zip` ở gốc (đã xác nhận Git bỏ qua ZIP). Chưa có commit khóa `Phase 1`, chưa bắt đầu P2.
+
+**Làm ngay:** Quang/Khôi rà 9 cảnh báo frame 3; song song thu bài Giang/Trường. Có đủ tệp mới ghép P1 và tạo P2. Các bước đã tick bên dưới đã có bằng chứng; không cần chạy lại để tạo bản gốc lần nữa.
+
+| Người | Frame | Tệp ở mỗi phase | Quang cần làm gì với người này? |
+|---|---|---|---|
+| Quang | 0–3 | `1.json` | Tự gán và tự sửa |
+| Khôi | 3–7 | `2.json` | **Kiểm chéo cả đoạn 3–7 ở P1 và P2; cùng so frame 3** |
+| Giang | 7–11 | `3.json` | Nhận tệp để ghép; phối hợp cập nhật `SO_ID.csv` |
+| Manh | 11–16 | `4.json` | Nhận tệp để ghép; gửi lỗi QC và số liệu cho báo cáo nhóm |
+| Trường | 16–24 | `5.json` | Nhận tệp để ghép; **Trường kiểm lại frame 0–3 của Quang** |
+
+**Đưa bài vào CVAT:** tạo ZIP bằng lệnh bên dưới → mở `http://localhost:8080` → **Tasks → + → Create from backup → chọn ZIP → chờ tạo task → mở task → mở job**. Dùng cách này cho mọi ZIP trong plan. `git push` dùng để đưa tệp lên GitHub.
+
+## 1. Chuẩn bị — phút 0–20
+
+- [x] **Kiểm repo nhóm:** trên GitHub xác nhận đúng fork `K5-L2-DAY26-T12-SequenceTrackingID`, public, đủ 5 collaborator; `TEAM.md` đúng người/frame như bảng trên.
+- [x] **Tạo sổ và thư mục tạm trên máy.** Chạy một lần; `cp -n` giữ tệp cũ nếu đã có:
+
+  ```bash
+  mkdir -p /tmp/day26
+  cp -n mau/QUYET_DINH.md QUYET_DINH.md
+  cp -n mau/SO_ID.csv SO_ID.csv
+  cp -n mau/KIEM_CHEO.md KIEM_CHEO.md
+  ```
+
+  `mkdir` tạo thư mục chứa ZIP tạm; ba lệnh `cp` chép mẫu sổ ra gốc repo để điền dần. Khôi ghi quyết định sau khi nhóm đối chiếu, Giang ghi ID khi tracking, Manh ghi lỗi sau kiểm chéo. **Bước này chưa cần commit/push.** Lần push bài cá nhân ở bước 3 là sau khi đã gán và xuất được JSON; bộ sổ được commit cùng mốc P1 ở bước 6.
+
+- [x] **CVAT đã mở được:** Quang đã gán và xuất backup P1. Khi cần bật lại: trong thư mục cài CVAT chạy `docker compose up -d`, mở `http://localhost:8080`.
+- [ ] **Xác nhận phiên bản:** tài khoản → **About** → phải là 2.81.0; hiện chưa có xác nhận phiên bản trong trao đổi.
+- [x] **Đã tạo task gán P1:** backup Quang có frame 0–24, 5 lớp và Shape ở 0–3. Tên task trong backup vẫn là `d26v2-nhom-25`; nếu trên CVAT chưa đổi tên, bấm tên task → đổi thành **P1**.
+- [ ] **Xác nhận môi trường cả nhóm:** cả 5 người thấy được point cloud/ảnh camera và đủ 25 frame; chưa có xác nhận đầy đủ trong repo.
+
+## 2. Gán P1 của Quang — phút 20–110
+
+- [ ] **Gán thử frame 0 và 12:** tự gán trước, sau đó cùng cả 5 người so số vật, lớp, kích thước, hướng. Chỗ khác nhau xem lại ảnh/point cloud; nhờ Khôi ghi cách đã thống nhất vào `QUYET_DINH.md`. Frame 12 chỉ dùng hiệu chỉnh, có thể xóa khỏi task Quang sau khi chốt.
+
+**Cách gán mỗi vật:** chọn **Cuboid → lớp → Shape**, vẽ/chỉnh trên **Top, Side, Front**, đối chiếu camera. Chỉ gán vật thấy trong camera, cách xe ghi hình **≤ 40 m**, có **≥ 10 điểm LiDAR**. Khối ôm thân, đáy chạm đường, mũi hướng đầu xe/mặt người; phần bị che vẫn vẽ theo kích thước thật.
+
+**Thuộc tính:** `occlusion=0` thấy gần đủ / `1` che dưới nửa / `2` che quá nửa; `truncated=có` nếu cắt mép ảnh; `uncertain=có` nếu chưa chắc lớp/kích thước. **P1 để trống `gid`, chưa dùng Track.** Người dắt xe đạp = Pedestrian; người ngồi trên xe đạp = Cyclist, một khối cả người và xe. Chi tiết lớp xem [GUIDELINE.md](GUIDELINE.md).
+
+- [x] **Frame 0:** đã gán và xuất **17 Shape** trong `nop_bai/p1/1.json`; chất lượng sau kiểm chéo theo dõi ở `KIEM_CHEO.md`.
+- [x] **Frame 1:** đã gán và xuất **17 Shape** trong `nop_bai/p1/1.json`; chất lượng sau kiểm chéo theo dõi ở `KIEM_CHEO.md`.
+- [x] **Frame 2:** đã gán và xuất **17 Shape** trong `nop_bai/p1/1.json`; chất lượng sau kiểm chéo theo dõi ở `KIEM_CHEO.md`.
+- [x] **Frame 3:** đã gán và xuất **17 Shape** trong `nop_bai/p1/1.json`; chất lượng sau kiểm chéo theo dõi ở `KIEM_CHEO.md`.
+
+## 3. Xuất P1 của Quang, giữ bản gốc
+
+- [x] **Tải bài từ CVAT — đã xong, giữ nguyên bản gốc:** lưu job → về **Tasks → menu task P1 → Backup Task → Requests → tải ZIP**. Dùng trình quản lý tệp chuyển/đổi tên ZIP thành `/tmp/day26/Quang_P1.zip`, rồi chạy:
+
+  ```bash
+  python3 -m zipfile -e /tmp/day26/Quang_P1.zip /tmp/day26/quang-p1
+  cp /tmp/day26/quang-p1/annotations.json nop_bai/p1/1.json
+  cp -n nop_bai/p1/1.json nop_bai/p1/goc/1.json
+  cmp nop_bai/p1/1.json nop_bai/p1/goc/1.json
+  git add nop_bai/p1/1.json nop_bai/p1/goc/1.json
+  git commit -m "Quang P1 ban goc"
+  git push
+  ```
+
+  Lần xuất đầu, `cmp` không báo khác biệt là đúng. **Từ đây không chép đè `goc/1.json`.** Khi sửa theo QC, chỉ cập nhật `p1/1.json`. Các thành viên cũng phải giữ bản gốc trước khi nhận sửa.
+
+## 4. Kiểm P1 của ai, mở bài họ trên CVAT thế nào? — phút 110–130
+
+- [x] **Lấy bài Khôi:** đã nhận từ `origin/main`: `nop_bai/p1/2.json` và `nop_bai/p1/goc/2.json`, **80 Shape trong frame 3–7**. Đã nhận tương tự bài Manh `4.json`/`goc/4.json`, **66 Shape trong frame 11–16**.
+
+**Tạo lệnh đóng một JSON thành ZIP mở được trên CVAT:** dán nguyên khối này vào terminal **một lần**. Mở terminal mới thì dán lại. Hàm chỉ bọc JSON vào backup dữ liệu, không thay nội dung nhãn.
+
+```bash
+cvat_zip() {
+  python3 - "$1" "$2" <<'PY'
+import sys, zipfile
+from pathlib import Path
+annotation = Path(sys.argv[1]).read_bytes()
+with zipfile.ZipFile('cvat/d26_nhom_backup.zip') as src:
+    with zipfile.ZipFile(sys.argv[2], 'w', zipfile.ZIP_DEFLATED) as dst:
+        for name in src.namelist():
+            dst.writestr(name, annotation if name == 'annotations.json' else src.read(name))
+print('Da tao:', sys.argv[2])
+PY
+}
+```
+
+- [ ] **Rà lại tệp hiện tại của Khôi:** đã chuẩn bị sẵn `/tmp/day26/Khoi_P1_tu_main_bba0bed.zip`. Nếu muốn tạo lại ZIP từ JSON mới nhất, chạy:
+
+  ```bash
+  cvat_zip nop_bai/p1/2.json /tmp/day26/Khoi_P1.zip
+  ```
+
+  Đưa **`/tmp/day26/Khoi_P1_tu_main_bba0bed.zip`** đã tạo sẵn (hoặc `Khoi_P1.zip` vừa tạo lại) vào CVAT bằng **Create from backup**, đổi tên task thành **QC_Khoi_P1**, mở job. Kiểm từng frame **3, 4, 5, 6, 7**: thiếu/thừa vật, sai lớp, đáy nổi/chìm, khối quá to/nhỏ, sai hướng, thuộc tính. Kích thước lệch quá **15%** hoặc hướng quá **15°** cần xem lại.
+
+- [ ] **Chốt lại 9 cảnh báo frame 3 với Khôi:** mở task **P1 của Quang** và **QC_Khoi_P1** ở hai tab, cùng đến frame 3, đối chiếu từng vật. Ghi lỗi vào `KIEM_CHEO.md` theo cột **Phase=1, người kiểm→chủ khúc=1→2, frame, vật, vấn đề, đã sửa**; gửi Manh cập nhật QC và Khôi tự sửa task của Khôi.
+- [ ] **Nhận lỗi từ Trường:** nhờ Trường kiểm **frame 0–3 của Quang**. Có lỗi thì Quang sửa trên task **P1**, lưu, backup/tải lại; chạy lại hai lệnh giải nén và chép vào `p1/1.json` ở bước 3, **bỏ lệnh chép vào `goc/`**. Commit/push bản sửa, nhờ Trường xác nhận; báo Manh đóng lỗi. Khôi làm tương tự với bài Khôi.
+
+## 5. Ghép P1 cả nhóm và xem trên CVAT
+
+- [ ] **Thu đủ bài 5 người:** đang có Quang/Khôi/Manh, chờ Giang/Trường đẩy bài vào `main` của repo nhóm. Trên nhánh `2A2-26`, lấy bài từ `main` bằng các lệnh dưới rồi kiểm đủ:
+
+  ```bash
+  git fetch origin
+  git merge --no-edit origin/main
+  ls nop_bai/p1/{1,2,3,4,5}.json nop_bai/p1/goc/{1,2,3,4,5}.json
+  ```
+
+  Đủ **10 tệp** rồi ghép đúng thứ tự **Quang, Khôi, Giang, Manh, Trường**:
+
+  ```bash
+  python3 tools/ghep.py nop_bai/p1/1.json nop_bai/p1/2.json nop_bai/p1/3.json nop_bai/p1/4.json nop_bai/p1/5.json --goc cvat/d26_nhom_backup.zip --ra nhom_p1.zip --bao-cao khac_biet_p1.csv
+  cp -n khac_biet_p1.csv /tmp/day26/khac_biet_p1_dau.csv
+  ```
+
+- [ ] **Xử lý `khac_biet_p1.csv`:** mở bằng Excel/LibreOffice. Cột `nguoi=1-2` → Quang/Khôi sửa tại frame 3; `2-3` → Khôi/Giang tại 7; `3-4` → Giang/Manh tại 11; `4-5` → Manh/Trường tại 16. Đọc từng dòng, nhờ chủ khúc sửa CVAT → xuất/push JSON bản làm việc → Quang fetch/merge `origin/main` → chạy lại lệnh ghép đến khi đã xử lý hết. Giữ nguyên mọi tệp `goc/`.
+- [ ] **Xem bản ghép:** đưa **`nhom_p1.zip` ở gốc repo** vào CVAT, đặt tên **QC_Nhom_P1**. Tua **0–24**, đặc biệt frame **3, 7, 11, 16**; so đủ vật, đúng lớp, khối/hướng hợp lý. Khi ghép, frame gối lấy người đứng trước: frame 3 lấy Quang, 7 lấy Khôi, 11 lấy Giang, 16 lấy Manh.
+
+## 6. Chốt và push P1 trước phút 130
+
+- [ ] **Lưu bản nhóm và tự kiểm:**
+
+  ```bash
+  cp nhom_p1.json nop_bai/p1/nhom.json
+  python3 tools/kiem_tra.py --phase 1 --so-nguoi 5
+  ```
+
+  Sửa hết `[FAIL]`, đọc từng `[WARN]`, chạy lại đến **`ĐẠT Phase 1: 0 lỗi`**. Gửi Manh số dòng dữ liệu CSV **lần đầu** ở `/tmp/day26/khac_biet_p1_dau.csv` và **lần cuối** ở `khac_biet_p1.csv` để ghi báo cáo; không tính dòng tiêu đề.
+
+- [ ] **Push mốc P1:** chạy tuần tự, xem danh sách staged trước khi commit:
+
+  ```bash
+  git add nop_bai/p1 TEAM.md QUYET_DINH.md SO_ID.csv KIEM_CHEO.md
+  git diff --cached --name-only
+  git commit -m "Phase 1"
+  git push
+  git log -1 --oneline
+  ```
+
+  Kiểm commit đã có trên GitHub, ghi lại hash. **Sau mốc này không sửa toàn bộ `nop_bai/p1/`.** ZIP ghép ở gốc repo không đưa lên GitHub.
+
+## 7. Tạo P2, cấp ID và tracking của Quang — phút 140–200
+
+- [ ] **Tạo task P2:** cả nhóm đồng bộ bản P1 đã chốt từ `main` (trên nhánh cá nhân dùng `git fetch origin`, `git merge --no-edit origin/main`). Trên máy nào chưa có ZIP mới nhất, chạy lại **lệnh ghép P1 ở bước 5** để tạo `nhom_p1.zip`, không chép/sửa lại `nop_bai/p1/`. Đưa **`nhom_p1.zip`** vào CVAT, đổi tên task thành **P2**, mở job kiểm đủ 25 frame và cuboid.
+- [ ] **Cấp `gid` trước cho đoạn 0–3:** Quang nhận diện từng vật, cấp `1`, `2`, `3`…; nhờ Giang ghi `SO_ID.csv` với **gid, lớp, mô tả phân biệt, frame đầu, frame cuối, người cấp=1**. Mở frame **3** cùng Khôi, chỉ từng vật và ID; Khôi giữ ID cũ rồi mới cấp số mới chưa dùng. Frame cuối trong sổ được cập nhật tiếp nếu vật đi sang các đoạn sau.
+
+**Cách nối một vật:**
+
+1. Bấm **`M`** → chọn khối vật ở frame đầu → **`F`** sang frame sau và chọn tiếp khối **cùng vật** → chọn đủ mọi frame vật xuất hiện trong đoạn 0–3 → **`M`** chốt.
+2. Bảng Objects phải hiện **CUBOID TRACK** → mở **DETAILS → gid**, điền số trong sổ. Vật chỉ có một frame: giữ **CUBOID SHAPE**, vẫn điền `gid`.
+3. Che hoàn toàn rồi hiện lại: cùng Track/ID, bật **Occluded `Q`** tại frame bị che. Ra khỏi vùng: **Outside `O`** tại frame đầu không còn trong vùng. **Không bật Outside chỉ vì hết đoạn ở frame 3.** Nếu ra rồi quay lại mà không chắc vật cũ, thống nhất ID mới và nhờ Khôi ghi quyết định.
+4. Giữ nguyên lớp/kích thước; Pedestrian được lệch dài/rộng theo bước chân tối đa 0,2 m. Merge nhầm: `Ctrl+Z` hoặc **Split `Alt+M`**, rồi kiểm lại. Dùng `gid` chung, không lấy số ID tự sinh trên thẻ CVAT.
+
+- [ ] **Track xong frame 0:** mọi vật đúng ID, kể cả vật một-frame.
+- [ ] **Track xong frame 1:** đúng vật qua frame trước/sau, không ghép nhầm.
+- [ ] **Track xong frame 2:** kiểm vật che/ra vùng, khối nội suy.
+- [ ] **Track xong frame 3:** đối chiếu `gid` trực tiếp với Khôi. Bật **Color by → Instance**, tua 0–3 kiểm đổi Track bất thường, rồi `Ctrl+S`.
+
+## 8. Xuất P2 và kiểm Khôi lần nữa
+
+- [ ] **Xuất bản gốc P2:** task **P2 → Backup Task → Requests**, tải ZIP, chuyển/đổi tên thành `/tmp/day26/Quang_P2.zip`, chạy:
+
+  ```bash
+  python3 -m zipfile -e /tmp/day26/Quang_P2.zip /tmp/day26/quang-p2
+  cp /tmp/day26/quang-p2/annotations.json nop_bai/p2/1.json
+  cp -n nop_bai/p2/1.json nop_bai/p2/goc/1.json
+  cmp nop_bai/p2/1.json nop_bai/p2/goc/1.json
+  git add nop_bai/p2/1.json nop_bai/p2/goc/1.json
+  git commit -m "Quang P2 ban goc"
+  git push
+  ```
+
+- [ ] **Kiểm P2 của Khôi:** nhờ Khôi đưa P2 vào `main`, Quang đồng bộ rồi chạy hàm đã tạo ở bước 4:
+
+  ```bash
+  git fetch origin
+  git merge --no-edit origin/main
+  cvat_zip nop_bai/p2/2.json /tmp/day26/Khoi_P2.zip
+  ```
+
+  Đưa **`/tmp/day26/Khoi_P2.zip`** vào CVAT, tên **QC_Khoi_P2**. Kiểm **3–7**, bật **Color by → Instance**: cùng vật có giữ ID không, hai vật có trùng ID không, Merge thiếu frame không, Shape một-frame có `gid` không, Occluded/Outside đúng không. So biên 3 với Quang, biên 7 nhờ Khôi/Giang xác nhận. Ghi QC **Phase=2, 1→2**, để Khôi sửa.
+
+- [ ] **Nhận QC P2 từ Trường:** Trường kiểm 0–3; Quang tự sửa trên task **P2** → lưu/backup → chạy lại hai lệnh giải nén và chép vào `p2/1.json` ở trên, **không chép vào `p2/goc/`** → commit/push bản sửa, báo Trường/Manh xác nhận.
+
+## 9. Ghép P2 và rà toàn bộ chuỗi — phút 200–225
+
+- [ ] **Thu đủ bản sửa P2 của 5 người rồi ghép:**
+
+  ```bash
+  git fetch origin
+  git merge --no-edit origin/main
+  ls nop_bai/p2/{1,2,3,4,5}.json nop_bai/p2/goc/{1,2,3,4,5}.json
+  python3 tools/ghep.py nop_bai/p2/1.json nop_bai/p2/2.json nop_bai/p2/3.json nop_bai/p2/4.json nop_bai/p2/5.json --goc cvat/d26_nhom_backup.zip --ra nhom_p2.zip --bao-cao khac_biet_p2.csv --track
+  cp -n khac_biet_p2.csv /tmp/day26/khac_biet_p2_dau.csv
+  ```
+
+- [ ] **Sửa hết lỗi CSV P2:** mở `khac_biet_p2.csv`; các cặp/người sửa như bước 5. Bắt buộc xử lý **thiếu gid, khác gid, một gid cho hai khối, một gid có nhiều lớp**; nhờ Giang đối chiếu sổ. Chủ khúc sửa task → xuất/push bản làm việc → Quang fetch/merge `origin/main` rồi ghép lại, không thay bản gốc.
+- [ ] **Kiểm bản cuối trên CVAT:** đưa **`nhom_p2.zip`** vào CVAT, tên **QC_Nhom_P2**, bật **Color by → Instance**, tua **đủ 0–24**. Xem kỹ chuyển frame **3→4, 7→8, 11→12, 16→17**: một vật một Track/ID, không mất/nhân đôi, lớp/kích thước ổn định, che/ra vùng đúng. Sai thì nhờ chủ khúc sửa rồi ghép lại.
+- [ ] **Lưu bản nhóm:** cùng Giang so `gid`/lớp/frame đầu-cuối với `SO_ID.csv`, sau đó:
+
+  ```bash
+  cp nhom_p2.json nop_bai/p2/nhom.json
+  ```
+
+  Gửi Manh số dòng CSV P2 đầu/cuối như P1. Script báo ghép xong hoặc tự kiểm 0 lỗi vẫn cần kiểm trực quan ở trên.
+
+## 10. Báo cáo, push cuối và nộp LMS — phút 225–240
+
+- [ ] **Viết báo cáo Quang:** đã tạo khung đúng tên, điền thông tin định danh và đường dẫn. Quang tự viết phần việc thực tế, lỗi đã sửa và bài học; các mục `...` đang để nguyên để không nhầm báo cáo đã hoàn tất. Lệnh dưới chỉ dùng nếu cần khởi tạo trên máy khác:
+
+  ```bash
+  cp -n report/team/MSSV_HoTen.md report/team/2A202603056_NguyenVietQuang.md
+  ```
+
+- [ ] **Kiểm hồ sơ nhóm:** nhờ Manh hoàn tất `report/team/group_report.md` với số liệu CSV thật trước/sau, 3 ca khó; đủ 5 báo cáo cá nhân theo `TEAM.md`, không còn `...`. Xác nhận vòng QC **1→2→3→4→5→1** đã xong cả hai phase; cập nhật đóng góp trong `TEAM.md` và tick phiếu `phancong/01-quangts2531.md` theo việc thực sự xong.
+- [ ] **Tự kiểm cuối:** thay `HASH_P1` bằng hash đã ghi ở bước 6:
+
+  ```bash
+  git diff HASH_P1 -- nop_bai/p1/
+  python3 tools/kiem_tra.py --phase 2 --so-nguoi 5
+  git status --short
+  ```
+
+  Diff P1 phải trống; tự kiểm phải **`ĐẠT Phase 2: 0 lỗi`**; đọc/xử lý cảnh báo. Mỗi phase đủ **11 JSON**: 5 bản làm việc + 5 bản gốc + `nhom.json`.
+
+- [ ] **Push bản cuối:** xem danh sách staged; chỉ commit hồ sơ/JSON, giữ nguyên backup đề và `data/NOTICE.md`. Không đưa ZIP sinh thêm, dữ liệu giải nén, token/`.env` vào Git:
+
+  ```bash
+  git add nop_bai/p2 TEAM.md QUYET_DINH.md SO_ID.csv KIEM_CHEO.md report/team plan.md phancong/01-quangts2531.md
+  git diff --cached --name-only
+  git diff --cached --check
+  git commit -m "Hoan tat Phase 2 va bao cao"
+  git push
+  ```
+
+- [ ] **Tự nộp LMS:** mở link repo bằng cửa sổ ẩn danh để kiểm public/đủ tệp → đăng nhập LMS tài khoản **Quang** → dán link fork nhóm → gửi → kiểm trạng thái nộp thành công. Nhờ **từng người còn lại tự nộp** và xác nhận. Hạn mặc định: ca sáng 23:59 cùng ngày, ca chiều/tối 11:59 hôm sau, GMT+7; theo hạn Coach nếu có thay đổi.
+
+Nguồn: [phân công Quang](phancong/01-quangts2531.md), [thao tác CVAT](HUONG_DAN.md), [quy trình nhóm](PHOI_HOP.md), [quy định nộp](SUBMISSION.md).

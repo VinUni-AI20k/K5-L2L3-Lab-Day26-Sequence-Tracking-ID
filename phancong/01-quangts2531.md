@@ -1,0 +1,43 @@
+# Phiếu công việc — Nguyễn Viết Quang
+
+- **Tài khoản:** `quangts2531`
+- **MSSV:** `2A202603056`
+- **STT:** 1
+- **Khúc:** frame 0–3; phối hợp với STT 2 tại frame 3.
+- **Vai trò:** trưởng nhóm, ghép dữ liệu và tự kiểm.
+- **Báo cáo cá nhân:** `report/team/2A202603056_NguyenVietQuang.md`
+
+## Checklist
+
+### Chuẩn bị và hiệu chỉnh
+
+- [ ] Cùng nhóm xác nhận task P1 có đủ 25 frame (0–24), point cloud, ảnh camera và 5 lớp theo guideline.
+- [ ] Tự gán thử frame 0 và 12; tham gia đối chiếu, chốt cách làm và bảo đảm quyết định đã được ghi trong `QUYET_DINH.md`.
+- [x] Xác nhận tên repo nhóm `K5-L2-DAY26-T12-SequenceTrackingID` và thông tin nhóm trong `TEAM.md`.
+
+### Phase 1 — cuboid
+
+- [ ] Gán các vật đủ điều kiện trong frame 0–3 theo `GUIDELINE.md`: thấy trong ảnh camera, trong phạm vi 40 m, có ít nhất 10 điểm LiDAR; đúng lớp, đáy chạm mặt đường, kích thước và hướng hợp lý.
+- [ ] Đặt thuộc tính `occlusion`, `truncated`, `uncertain` phù hợp; để trống `gid` ở Phase 1.
+- [ ] So frame 3 với STT 2, thống nhất vật/lớp/kích thước/hướng; ghi vấn đề cần sửa cho QC.
+- [x] Lưu task, xuất `annotations.json` thành `nop_bai/p1/1.json`, chép nguyên trạng sang `nop_bai/p1/goc/1.json` trước khi sửa theo kiểm chéo.
+- [ ] Kiểm tra các tệp Phase 1 của đủ 5 thành viên; chạy `tools/ghep.py` với 5 tệp theo đúng thứ tự và `--goc cvat/d26_nhom_backup.zip`.
+- [ ] Đọc toàn bộ `khac_biet_p1.csv`, phối hợp xử lý đến khi nhóm thống nhất; ghép lại và lưu kết quả thành `nop_bai/p1/nhom.json`.
+- [ ] Chạy `python tools/kiem_tra.py --phase 1 --so-nguoi 5`; xử lý mọi lỗi trước commit `Phase 1`.
+- [ ] Push mốc `Phase 1` trước phút 130; sau đó không sửa `nop_bai/p1/`.
+
+### Phase 2 — tracking
+
+- [ ] Tạo task P2 từ backup ghép Phase 1 mới nhất; xác nhận đủ 25 frame trước khi gán.
+- [ ] Với khúc 0–3, nối cuboid cùng vật thành Track khi vật có từ 2 frame trở lên; vật chỉ có một frame thì giữ Shape và vẫn điền `gid`.
+- [ ] Dùng `gid` nguyên dương trong `SO_ID.csv`, thống nhất qua frame gối; giữ đúng lớp/kích thước và đánh dấu `Occluded`/`Outside` đúng trường hợp.
+- [ ] Bật `Color by → Instance`, rà khúc và biên frame 3 với STT 2; lưu `nop_bai/p2/1.json` cùng bản gốc nguyên trạng `nop_bai/p2/goc/1.json`.
+- [ ] Ghép đủ 5 tệp Phase 2 bằng `tools/ghep.py ... --track`; rà toàn bộ `khac_biet_p2.csv`, sửa cùng nhóm và lưu `nop_bai/p2/nhom.json`.
+- [ ] Mở kết quả ghép trong CVAT, rà đủ frame 0–24 và các chỗ nối; chạy `python tools/kiem_tra.py --phase 2 --so-nguoi 5`.
+
+### Hoàn tất cá nhân
+
+- [ ] Tạo báo cáo cá nhân theo đường dẫn ở đầu phiếu, nêu phần việc và dẫn chứng đúng với đóng góp thực tế.
+- [ ] Kiểm tra các file do mình phụ trách đã được push và checklist này chỉ được tick khi có bằng chứng tương ứng.
+
+**Hoàn thành khi:** toàn bộ ô trong phiếu đã tick, tệp cá nhân và bản gốc đúng đường dẫn, phần ghép/tự kiểm nhóm đạt yêu cầu.
