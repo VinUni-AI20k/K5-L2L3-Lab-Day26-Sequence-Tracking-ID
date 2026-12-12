@@ -22,22 +22,25 @@ Phụ trách gán nhãn cuboid 3D (Phase 1) và nối Track/gán `gid` (Phase 2)
 - **Kiểm chéo & sửa lỗi (kiểm khúc STT 4 frame 11–16; đối chiếu frame gối 7 và 11):**
   - Kiểm tra đủ 6 frame (11–16) của `nop_bai/p1/4.json` trên point cloud và RGB, ghi **9 phát hiện cụ thể** cho cặp `3 → 4` vào `KIEM_CHEO.md` (gồm: 2 khối `Pedestrian` ở frame 16 giữ nguyên tọa độ từ frame 11 chứa 0 điểm LiDAR; 1 `Pedestrian` ngược hướng 180° ở frame 16; 3 `Pedestrian` ở frame 11 nổi đáy ~22–24 cm; xe VW T4 rộng 2,14–2,22 m; lỗi `truncated`/`occlusion` ở frame 11–16; `Pedestrian` frame 15 ngắn còn 1,37 m; xe SLK còn 34 điểm ở frame 16 và chiều dài xe `Van`).
   - Đối chiếu frame gối 7 với `2.json` và frame gối 11 với `4.json` bằng `tools/ghep.py`, ghi rõ 3 mục cần xác nhận tại frame 7 vào `KIEM_CHEO.md`.
-- **Phase 2 (tracking frame 7–11 & quản lý `SO_ID.csv`):**
-  - Lập và điền đầy đủ sổ [SO_ID.csv](../../SO_ID.csv) gồm **18 vật thể thực (`gid` 1–18)** phủ toàn bộ chuỗi 0–24 từ `nop_bai/p1/nhom.json` đã khóa: 17 vật đầu từ frame 0 (`nguoi_cap=1`) và 1 vật mới ở khúc 3 (`gid=18`, xe hatchback tối màu đỗ thứ 4 lề trái sau SLK, `frame_dau=8, frame_cuoi=24, nguoi_cap=3`).
-  - Xây dựng bộ tracking Phase 2 từ đúng `nop_bai/p1/nhom.json` đã khóa cho khúc frame **7–11**, lưu tại `nop_bai/p2/3.json` và sao lưu nguyên trạng bản gốc tại `nop_bai/p2/goc/3.json` (SHA-256: `76909cbc2a73882f2d54a350a14669c7a5994654f5b39f816a4444cbf82b2763`):
-    - Gồm **16 `CUBOID TRACK`** (`gid` 1–9, 12–18) và **2 `CUBOID SHAPE` 1-frame** (`gid=10` và `gid=11` chỉ xuất hiện ở frame gối 7 trong khúc 7–11, giữ Shape kèm `gid` đúng hướng dẫn để `tools/ghep.py --track` tự nối với Track của STT 2).
-    - Xử lý đúng `Occluded` cho `gid=12` (người đi bộ giữa vỉa hè phải bị thân cây che tại frame 9, nội suy khít giữa frame 8 và 10 với `occluded=true`) và đặt `Outside` tại frame đầu tiên vật rời khỏi vùng/khúc (`gid=9` ở frame 9, `gid=8` ở frame 10, `gid=18` ở frame 11, các Track còn lại ngắt sạch sau frame 11).
-    - Kiểm thử ghép thử `--track` 5 thành viên bằng `tools/ghep.py` đạt **18 Track liên tục, 0 lỗi `gid` / lớp / trùng khối**.
-  - Kiểm chéo Phase 2 khúc STT 4 (`3 → 4`): chờ STT 4 đẩy `nop_bai/p2/4.json` lên repo để kiểm tra và ghi biên bản bổ sung vào `KIEM_CHEO.md`.
+- **Phase 2 (tracking frame 7–11, xử lý kiểm chéo `2 → 3` & quản lý `SO_ID.csv`):**
+  - Lập, cập nhật và duy trì sổ [SO_ID.csv](../../SO_ID.csv) gồm **18 vật thể thực (`gid` 1–18)** phủ toàn bộ chuỗi 0–24 từ `nop_bai/p1/nhom.json` đã khóa: 17 vật đầu từ frame 0 (`nguoi_cap=1`) và 1 vật mới ở khúc 3 (`gid=18`, xe hatchback tối màu đỗ thứ 4 lề trái sau SLK, `frame_dau=8, frame_cuoi=24, nguoi_cap=3`), cập nhật chi tiết trạng thái che khuất `gid=3` tại F4–7 sau đối chiếu LiDAR trực tiếp.
+  - Xuất bản gốc cá nhân bất biến `nop_bai/p2/goc/3.json` (SHA-256: `76909cbc2a73882f2d54a350a14669c7a5994654f5b39f816a4444cbf82b2763`) gồm **16 `CUBOID TRACK`** (`gid` 1–9, 12–18) và **2 `CUBOID SHAPE` 1-frame** (`gid=10`, `gid=11` tại frame gối 7).
+  - Xử lý đầy đủ các phát hiện kiểm chéo Phase 2 từ Khôi (`report/qc/kiem_cheo_p2_khoi_giang.md`) trên bản làm việc `nop_bai/p2/3.json` (SHA-256: `4fa24362450b7c15c9ac58c17441b0a76e7c36cd1816d250dd198e7cbac4558f`, giữ nguyên bản gốc `goc/3.json`):
+    - Chuẩn hóa kích thước toàn bộ 16 Track trong frame 7–11 đúng `GUIDELINE.md` §4: tất cả 7 Track xe (`gid=1–6, 18`) dao động **0,000 × 0,000 × 0,000 m** (giữ nguyên `gid=6` kích thước `2,351 × 0,573 × 1,926 m` theo `QUYET_DINH.md` #6 và nâng đáy F7 chạm mặt đường `z=−1,80 m`); tất cả 9 Track `Pedestrian` dao động chiều cao **0,000 m** và dài/rộng **≤ 0,198 m**, bảo toàn/tăng điểm LiDAR ở mọi hộp.
+    - Bổ sung keyframe frame 7 cho `gid=3` với `occluded=true` (xác nhận trực tiếp 9 điểm LiDAR `< 10` và thấy một phần đầu xe sau cyclist trên RGB `frame_07.jpg`), đóng lỗi `chỉ người 2 gán` tại frame gối 7.
+    - Chỉnh `gid=16` và `gid=15` ở frame 7 từ chiều cao nổi đáy (`1,313 m` / `1,303 m`) về chiều cao thực chạm vỉa hè (`1,730 m` / `1,740 m`), đóng lỗi `gid=16` với Khôi và đề nghị Khôi khôi phục `gid=15` tương tự để đóng đồng thời chênh lệch frame 3 và frame 7.
+    - Xác nhận xử lý `Occluded` cho `gid=12` tại frame 9 (3 điểm sau thân cây) và `Outside` tại frame rời vùng/khúc (`gid=9` F9, `gid=8` F10, `gid=18` F11, các Track còn lại F12).
+  - Thực hiện vai trò **Giữ sổ ID (`SO_ID.csv`)** rà soát `nop_bai/p2/1.json` (Quang: 17/17 `gid` và lớp khớp sổ, `gid=4` đã sửa xong sang `Car` cả F0–3) và `nop_bai/p2/2.json` (Khôi: 17/17 `gid` và lớp trong F3–7 khớp sổ; ghi nhận các mục tồn đọng gồm 222 Shape P1 rỗng `gid` ngoài khúc, thiếu `Outside` tại F8, `gid=15` cao 1,303 m và `gid=12` F4 chỉ có 3 điểm thô vào `KIEM_CHEO.md`).
+  - Kiểm chéo Phase 2 khúc STT 4 (`3 → 4`) và rà `gid` toàn bộ 5 thành viên: chờ STT 4 đẩy `nop_bai/p2/4.json` và STT 5 đẩy `nop_bai/p2/5.json` lên repo.
 
 ## 4. Bằng chứng
 
 - Bản gốc cá nhân Phase 1 (khóa tại tag `phase-1`): `nop_bai/p1/goc/3.json` (72 khối, frame 7–11)
 - Bản làm việc Phase 1 (khóa tại tag `phase-1`): `nop_bai/p1/3.json`
-- Bản gốc cá nhân Phase 2: `nop_bai/p2/goc/3.json` (16 Track + 2 Shape 1-frame, đủ `gid` 1–18 trong frame 7–11)
-- Bản làm việc Phase 2: `nop_bai/p2/3.json` (khớp byte-for-byte với `nop_bai/p2/goc/3.json` trước khi nhận sửa kiểm chéo)
+- Bản gốc cá nhân Phase 2 (bất biến trước kiểm chéo): `nop_bai/p2/goc/3.json` (SHA-256 `76909cbc2a73882f2d54a350a14669c7a5994654f5b39f816a4444cbf82b2763`, 16 Track + 2 Shape 1-frame)
+- Bản làm việc Phase 2 (sau xử lý kiểm chéo `2 → 3`): `nop_bai/p2/3.json` (SHA-256 `4fa24362450b7c15c9ac58c17441b0a76e7c36cd1816d250dd198e7cbac4558f`, 16 Track ổn định kích thước + `gid=3` F7 `occluded=true` + 2 Shape 1-frame)
 - Sổ ID toàn nhóm (18 dòng `gid` 1–18): `SO_ID.csv`
-- Biên bản kiểm chéo & đối chiếu: `KIEM_CHEO.md`
+- Biên bản kiểm chéo & phản hồi P2 / rà soát sổ ID: `KIEM_CHEO.md`
 - Phiếu công việc cá nhân: `phancong/03-Derr.md`
 
 ## 5. Tự đánh giá và bài học rút ra
