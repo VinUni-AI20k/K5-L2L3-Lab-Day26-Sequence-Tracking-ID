@@ -11,3 +11,4 @@
 | P1 | 5 → 1 | 0–3 | 32 box `x < 0` (24 Pedestrian, 8 Cyclist) | Các box nằm phía sau xe ghi hình, không hiện trong ảnh camera `rgb`; đã xóa toàn bộ box ngoài vùng camera. | Đã sửa |
 | P1 | 5 → 1 | 2–3 | Van ngược chiều `(39,15; 3,30)` & `(38,31; 3,43)` | Đang gán `Car`, đã đổi sang `Van` theo `QUYET_DINH.md` (frame 0–1 ngoài 40 m nên không gán). | Đã sửa |
 | P1 | 5 → 1 | 3 | Pedestrian `(12,08; -8,04)` | Đáy box cao hơn mặt đất ~0,77 m; đã hạ đáy sát mặt đường (`z_bot = -1,67`). Thuộc tính `truncated` giữ `không` (hoặc kiểm tra thêm nếu cắt mép ảnh). | Đã sửa |
+| P1 | 3 → 4 | 11–15 | Truck giữa đường `(35,3; 0,3)` (f=11) | `4.json` đang bỏ sót `Truck` ở các frame 11–15 (chỉ mới gán ở frame 16); cần bổ sung cho đủ theo Quyết định #1 trong `QUYET_DINH.md` và khớp frame gối 11. | Chưa |
