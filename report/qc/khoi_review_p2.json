@@ -1,0 +1,230 @@
+{
+  "source": "Bảng Khôi gửi trong hội thoại; bộ trước sửa Quang từ goc/1.json. Đã có P2 Khôi/Giang trên main bcc5be6 để đối chiếu trực tiếp.",
+  "member": 1,
+  "expected_task_name_contains": "p2",
+  "job_url": "http://localhost:8080/tasks/15/jobs/15",
+  "input": "nop_bai/p2/1.json",
+  "original": "nop_bai/p2/goc/1.json",
+  "source_sha256": "02d417934d78623ea7527e1cbc840654181db376bf0f30fb008fd4f4024a9056",
+  "default_gids": [
+    "6"
+  ],
+  "changes": [
+    {
+      "gid": "4",
+      "label": "Car",
+      "before_dimensions": [
+        4.20418846045485,
+        1.8376963344933994,
+        1.8586387434554794
+      ],
+      "dimensions": [
+        4.542,
+        1.867,
+        2.175
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": -1.751
+    },
+    {
+      "gid": "6",
+      "label": "Cyclist",
+      "before_dimensions": [
+        1.26945975685947,
+        0.6439790575916245,
+        1.814455603819535
+      ],
+      "dimensions": [
+        2.351,
+        0.573,
+        1.926
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": true,
+      "status": "candidate_from_khoi",
+      "reported_khoi_bottom_frame3": null
+    },
+    {
+      "gid": "7",
+      "label": "Pedestrian",
+      "before_dimensions": [
+        0.7856049291576552,
+        0.6439790575916245,
+        1.7772360016803632
+      ],
+      "dimensions": [
+        0.962,
+        0.761,
+        1.787
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": null
+    },
+    {
+      "gid": "8",
+      "label": "Pedestrian",
+      "before_dimensions": [
+        0.7856049291576552,
+        0.6439790575916245,
+        1.7772360016803632
+      ],
+      "dimensions": [
+        0.591,
+        0.618,
+        1.787
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": null
+    },
+    {
+      "gid": "9",
+      "label": "Pedestrian",
+      "before_dimensions": [
+        0.7856049291576552,
+        0.6439790575916245,
+        1.7772360016803632
+      ],
+      "dimensions": [
+        0.806,
+        0.552,
+        1.787
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": null
+    },
+    {
+      "gid": "10",
+      "label": "Pedestrian",
+      "before_dimensions": [
+        0.7856049291576552,
+        0.6439790575916245,
+        1.7772360016803632
+      ],
+      "dimensions": [
+        0.601,
+        0.63,
+        1.787
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": null
+    },
+    {
+      "gid": "11",
+      "label": "Pedestrian",
+      "before_dimensions": [
+        0.857051602592381,
+        0.6439790575916245,
+        1.7057893282539636
+      ],
+      "dimensions": [
+        0.522,
+        0.523,
+        1.874
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": null
+    },
+    {
+      "gid": "13",
+      "label": "Pedestrian",
+      "before_dimensions": [
+        0.7856049291576552,
+        0.6439790575916245,
+        1.7772360016803632
+      ],
+      "dimensions": [
+        0.491,
+        0.635,
+        1.669
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": null
+    },
+    {
+      "gid": "14",
+      "label": "Pedestrian",
+      "before_dimensions": [
+        0.7856049291576552,
+        0.6439790575916245,
+        1.7772360016803632
+      ],
+      "dimensions": [
+        0.573,
+        0.634,
+        1.669
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": null
+    },
+    {
+      "gid": "15",
+      "label": "Pedestrian",
+      "before_dimensions": [
+        0.7856049291576552,
+        0.6439790575916245,
+        1.7772360016803632
+      ],
+      "dimensions": [
+        0.843,
+        0.76,
+        1.303
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": null
+    },
+    {
+      "gid": "17",
+      "label": "Pedestrian",
+      "before_dimensions": [
+        0.7856049291576552,
+        0.6439790575916245,
+        1.7772360016803632
+      ],
+      "dimensions": [
+        0.472,
+        0.628,
+        1.648
+      ],
+      "anchor": "bottom",
+      "bottom_z_by_frame": {},
+      "default_selected": false,
+      "status": "pending_visual_consensus",
+      "reported_khoi_bottom_frame3": null
+    }
+  ],
+  "pending_notes": [
+    "Các kích thước Khôi là đề xuất để so sánh, không mặc định là ground truth.",
+    "Mặc định chỉ xem trước gid 6; --apply là áp dụng bộ kích thước đã chọn.",
+    "Các gid còn lại cần chốt với nhóm sau khi xem camera/point cloud.",
+    "Car gid 4: đáy Quang frame 3 ≈ -1.570 m, Khôi báo ≈ -1.751 m; chưa tự chọn mặt đường hoặc hạ box.",
+    "P2 Khôi/Giang đã có trên main bcc5be6; Cyclist của Giang đã đồng bộ."
+  ]
+}
