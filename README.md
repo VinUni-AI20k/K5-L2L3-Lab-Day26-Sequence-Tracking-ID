@@ -10,7 +10,7 @@ Mỗi người phụ trách một khúc frame, cả nhóm phải thống nhất 
 | 0–20 | Mở CVAT, fork repo theo mẫu, nhận vai, đọc guideline | `TEAM.md`, bộ sổ ở gốc |
 | 20–40 | Cả nhóm gán độc lập frame 0 và 12, so và chốt | `QUYET_DINH.md` |
 | 40–110 | **Phase 1 — cuboid:** gán khúc của mình | `nop_bai/p1/<số>.json` và `goc/` |
-| 110–130 | Kiểm chéo, ghép, tự kiểm và **push Phase 1** | Commit `Phase 1` |
+| 110–130 | Kiểm chéo, ghép, tự kiểm, **push Phase 1 và nộp form** | Commit `Phase 1`, `nhom.json` |
 | 130–140 | Nghỉ | |
 | 140–200 | **Phase 2 — tracking:** nối cuboid thành Track, gán `gid` | `nop_bai/p2/<số>.json` và `goc/` |
 | 200–225 | Ghép (`--track`), kiểm chỗ nối | `nop_bai/p2/nhom.json`, `SO_ID.csv` |

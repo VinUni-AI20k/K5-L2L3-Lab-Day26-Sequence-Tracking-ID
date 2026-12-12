@@ -50,6 +50,9 @@ Nhóm 5–6 người thêm `nop_bai/p1/5.json`, `nop_bai/p1/6.json` theo đúng 
 - Xử lý từng dòng trong `khac_biet_p1.csv`: hai người liên quan sửa trong CVAT, xuất lại, ghép lại.
 - Chép `nhom_p1.json` thành `nop_bai/p1/nhom.json` (đổi đúng tên thành `nhom.json`, không để tên `nhom_p1.json`).
 - **Tự kiểm và nộp Phase 1 trước phút 130:** chạy `python tools/kiem_tra.py --phase 1 --so-nguoi <4|5|6>` (macOS/Linux: `python3`), commit `nop_bai/p1/` (gồm `1.json`…, `nhom.json`, `goc/`), `TEAM.md`, `QUYET_DINH.md` với lời nhắn `Phase 1` rồi push lên repo nhóm. Sau mốc này không sửa thư mục `nop_bai/p1/` nữa.
+- **Nộp form:** trưởng nhóm điền [form nộp Phase 1](https://docs.google.com/forms/d/e/1FAIpQLSfvNA5SqNbL5TdMYUgxN8H1xjijw7CXsfwfcQts3Ve3J_xxMA/viewform) (đăng nhập Google): họ tên và MSHV trưởng nhóm,
+  MSHV các thành viên (tối đa 6 người), link repo, 7 ký tự đầu của mã commit `Phase 1`, và tải lên `nhom.json`.
+  Mỗi nhóm nộp một lần.
 
 ## 3. Phase 2 — tracking (phút 140–225)
 
