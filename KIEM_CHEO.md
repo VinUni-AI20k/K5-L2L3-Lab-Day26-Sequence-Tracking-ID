@@ -30,3 +30,9 @@
 | P1 | Hùng → Dũng | 3 | 6 Pedestrian lề phải và Cyclist @(26.5, 4.2) | Lệch hướng > 15 độ so với Quang (6 Pedestrian lệch ~17 độ, Cyclist lệch 23 độ) | Chờ xác minh |
 | P1 | Hùng → Dũng | 3 | Pedestrian @(35.2, -4.7), Cyclist, Car, Van | Lệch kích thước > 15% so với Quang tại frame gối 3 | Chờ xác minh |
 | P1 | Hùng → Dũng | 0–1 | Van | Chủ khúc đã kiểm tra lại phạm vi gán nhãn và xác nhận hai Van vẫn đủ điều kiện theo guideline | Giữ nguyên, không cần sửa |
+| P1 | Hùng → Dũng | 3 | Pedestrian, Cyclist, Car, Van | Đã đối chiếu kích thước và hướng với Quang. Hai bên thống nhất giữ nguyên kết quả hiện tại | Không cần sửa |
+| P1 | Dũng ↔ Quang | 3 | Các Cuboid có khác biệt hình học | Hai thành viên đã thống nhất chấp nhận sai lệch hình học còn lại | Đã thống nhất, giữ nguyên |
+| P1 | Dũng → Quang | 3–7 | Toàn bộ Cuboid | Đã hoàn thành kiểm tra trực quan và đối chiếu theo guideline; không phát hiện thêm lỗi cần sửa ngoài các khác biệt đã thảo luận | Hoàn thành |
+| P1 | Dũng ↔ Quang | 3 | Kích thước và hướng | Hai thành viên đã đối chiếu và thống nhất giữ nguyên nhãn hiện tại | Không cần sửa |
+| P1 | Hùng → Dũng | 0–1 | Van | Đã kiểm tra lại và xác nhận vật thể nằm trong phạm vi gán nhãn hợp lệ | Không cần sửa |
+| P1 | Hùng → Dũng | 3 | Pedestrian, Cyclist, Car, Van | Đã đối chiếu với Quang và thống nhất giữ nguyên hình học | Không cần sửa |
