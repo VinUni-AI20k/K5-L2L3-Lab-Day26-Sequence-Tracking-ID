@@ -4,24 +4,26 @@
 
 **Nhánh làm việc hiện tại: `2A2-26`.** Lần đầu đẩy nhánh này lên GitHub dùng `git push -u origin 2A2-26`; những lần sau dùng `git push`.
 
-## Tiến độ sau khi rà repo
+## Tiến độ hiện tại
 
-- [x] P1 Quang đã xuất/push: **68 Shape, 17 khối/frame 0–3**, `gid` trống, bản `goc/1.json` giữ nguyên. Commit bản gốc: `d623c86`.
-- [x] Quang xác nhận đã kiểm chéo P1 với Khôi. Hai tệp hiện có vẫn cần rà lại **9 cảnh báo frame 3** bên dưới; chưa chốt đã sửa xong.
-- [x] Đã fetch và ghép `origin/main` (`bba0bed`) vào `2A2-26`; nhận đủ bản làm việc/bản gốc của **Khôi và Manh**. Commit đồng bộ: `24674f6`.
-- [x] Đã ghi 9 cảnh báo vào [KIEM_CHEO.md](KIEM_CHEO.md), tạo ZIP kiểm tra Khôi/Manh trong `/tmp/day26/` và tạo [khung báo cáo Quang](report/team/2A202603056_NguyenVietQuang.md). Nội dung đóng góp/bài học trong báo cáo chờ Quang tự viết.
+- [x] Đã nhận đủ **10 JSON P1 của cả 5 người**, gồm bản làm việc và bản gốc; Giang/Thường đã cập nhật, không còn thiếu bài P1.
+- [x] Đã áp dụng đúng review STT5: frame 3, x≈38.4/y≈3.7 m đổi **Truck → Car** trong `p1/1.json`; các trường hình học và `goc/1.json` giữ nguyên.
+- [x] Đã ghép đúng thứ tự 1–5 thành **303 Shape, đủ frame 0–24**, lưu `nop_bai/p1/nhom.json` và `nhom_p1.zip` để QC.
+- [x] Đã lưu [CSV lần đầu](report/qc/khac_biet_p1_lan_dau.csv) **25 dòng** và [CSV hiện tại](report/qc/khac_biet_p1_hien_tai.csv) **24 dòng**; [biên bản](KIEM_CHEO.md) đã có review Quang/Khôi, Thường/Quang, Giang/Manh.
+- [x] Tự kiểm **P1 đạt 0 lỗi**. Cảnh báo còn lại là ZIP `Quang_P1.zip` được Git bỏ qua; không đưa ZIP này vào commit.
+- [x] Đã cập nhật báo cáo tiến độ nhóm/Quang, chuẩn bị báo cáo Khôi/Manh từ dữ liệu có thật; đủ 5 tệp báo cáo cá nhân, các thành viên còn cần xác nhận nội dung cuối.
+- [x] Đã kiểm phiên bản CVAT qua API: **2.83.0**. API task trả 401 khi chưa đăng nhập; chưa tự mở/đổi task bằng API. Hướng dẫn lab dùng 2.81.0; hiện backup đã gán/xuất được, chưa thay phiên bản khi đang làm bài.
 
-| Còn thiếu | Cần ai làm / làm thế nào |
-|---|---|
-| Bài Giang | Giang đẩy `nop_bai/p1/3.json` và `nop_bai/p1/goc/3.json` lên repo nhóm. Đã kiểm cả nhánh `2A202603073`, hiện chưa có bài. |
-| Bài Trường | Trường đẩy `nop_bai/p1/5.json` và `nop_bai/p1/goc/5.json`; xác nhận kết quả kiểm đoạn Quang 0–3. |
-| 9 cảnh báo biên Quang/Khôi | Mở frame **3** trên hai task: **1 Car chỉ Quang gán**, **7 Pedestrian lệch kích thước >15%**, **1 cặp khác lớp Truck/Car**. Xem tọa độ trong `KIEM_CHEO.md`; hai người xác nhận, tự sửa trên CVAT rồi xuất bản làm việc mới nếu cần. |
-| Quyết định hiệu chỉnh | Khôi ghi kết quả nhóm thực sự chốt ở frame 0/12 vào `QUYET_DINH.md`; hiện sổ chỉ có tiêu đề. |
-| Bản ghép nhóm P1 | Chờ đủ bài 5 người và xử lý biên rồi chạy bước 5–6; **không truyền 3 tệp để ghép thay nhóm 5 người**. |
+## Những việc thực sự còn phải làm
 
-**Kết quả tự kiểm hiện tại: P1 còn 5 lỗi** — thiếu `3.json`, `goc/3.json`, `5.json`, `goc/5.json`, `nhom.json`; 2 cảnh báo: sổ quyết định trống và ZIP `Quang_P1.zip` ở gốc (đã xác nhận Git bỏ qua ZIP). Chưa có commit khóa `Phase 1`, chưa bắt đầu P2.
+- [ ] **Sửa QC trên CVAT:** Quang còn các nhận xét hình học của Thường ở frame 0/3; Khôi/Giang/Manh/Thường xử lý phần mình. CSV hiện còn **frame 3: 8, frame 7: 5, frame 11: 3, frame 16: 8**. 24 dòng gồm 19 lệch kích thước, 4 chỉ một bên gán, 1 lệch hướng; xem tọa độ trong CSV/biên bản.
+- [ ] **Mở bản Quang đã sửa lớp để chỉnh tiếp:** Tasks → + → Create from backup → chọn `/tmp/day26/Quang_P1_da_sua_class.zip` → đặt tên `P1_Quang_QC`. Sau khi chỉnh, lưu/backup, chỉ thay `p1/1.json`; giữ `goc/1.json`. Nếu ZIP tạm không còn, tạo lại bằng hàm `cvat_zip` ở bước 4.
+- [ ] **Nhóm chốt hiệu chỉnh 0/12 và kích thước Van:** Khôi cập nhật quyết định thực tế; sổ hiện đã ghi quyết định phối hợp và đổi lớp theo review, chưa thay cho đồng thuận hiệu chỉnh.
+- [ ] **Ghép lại sau sửa → rà đủ 25 frame → chốt commit `Phase 1`.** Bản ghép hiện tại chỉ để QC; 0 lỗi cấu trúc chưa có nghĩa xử lý hết hình học. Chưa khóa P1.
+- [ ] **Thực hiện toàn bộ P2:** tạo P2 từ P1 đã chốt, Quang cấp/bàn giao `gid`, Merge từng vật, xử lý Occluded/Outside, xuất bản làm việc/gốc, ghép `--track` và tự kiểm. Hiện chưa có JSON P2 hoặc dòng ID trong sổ.
+- [ ] **Hoàn tất hồ sơ và LMS:** từng người xác nhận báo cáo/đóng góp/tự đánh giá sau P2; hoàn thiện báo cáo nhóm, push bản cuối và mỗi người tự nộp LMS.
 
-**Làm ngay:** Quang/Khôi rà 9 cảnh báo frame 3; song song thu bài Giang/Trường. Có đủ tệp mới ghép P1 và tạo P2. Các bước đã tick bên dưới đã có bằng chứng; không cần chạy lại để tạo bản gốc lần nữa.
+**Làm ngay:** mở `P1_Quang_QC` để xử lý các dòng Quang đang phụ trách, rồi nhận JSON sửa của cả nhóm và chạy lại bước 5–6. Bản ghép mới nhất để kiểm cả chuỗi là `nhom_p1.zip` ở gốc repo → tạo task `QC_Nhom_P1`.
 
 | Người | Frame | Tệp ở mỗi phase | Quang cần làm gì với người này? |
 |---|---|---|---|
@@ -29,7 +31,7 @@
 | Khôi | 3–7 | `2.json` | **Kiểm chéo cả đoạn 3–7 ở P1 và P2; cùng so frame 3** |
 | Giang | 7–11 | `3.json` | Nhận tệp để ghép; phối hợp cập nhật `SO_ID.csv` |
 | Manh | 11–16 | `4.json` | Nhận tệp để ghép; gửi lỗi QC và số liệu cho báo cáo nhóm |
-| Trường | 16–24 | `5.json` | Nhận tệp để ghép; **Trường kiểm lại frame 0–3 của Quang** |
+| Thường | 16–24 | `5.json` | Nhận tệp để ghép; **Thường kiểm lại frame 0–3 của Quang** |
 
 **Đưa bài vào CVAT:** tạo ZIP bằng lệnh bên dưới → mở `http://localhost:8080` → **Tasks → + → Create from backup → chọn ZIP → chờ tạo task → mở task → mở job**. Dùng cách này cho mọi ZIP trong plan. `git push` dùng để đưa tệp lên GitHub.
 
@@ -48,7 +50,7 @@
   `mkdir` tạo thư mục chứa ZIP tạm; ba lệnh `cp` chép mẫu sổ ra gốc repo để điền dần. Khôi ghi quyết định sau khi nhóm đối chiếu, Giang ghi ID khi tracking, Manh ghi lỗi sau kiểm chéo. **Bước này chưa cần commit/push.** Lần push bài cá nhân ở bước 3 là sau khi đã gán và xuất được JSON; bộ sổ được commit cùng mốc P1 ở bước 6.
 
 - [x] **CVAT đã mở được:** Quang đã gán và xuất backup P1. Khi cần bật lại: trong thư mục cài CVAT chạy `docker compose up -d`, mở `http://localhost:8080`.
-- [ ] **Xác nhận phiên bản:** tài khoản → **About** → phải là 2.81.0; hiện chưa có xác nhận phiên bản trong trao đổi.
+- [x] **Đã đọc phiên bản thực tế:** `/api/server/about` trả **2.83.0**. Lab hướng dẫn 2.81.0; task hiện đã gán/xuất được. Chưa tự đổi phiên bản hoặc khởi động lại dịch vụ đang có bài.
 - [x] **Đã tạo task gán P1:** backup Quang có frame 0–24, 5 lớp và Shape ở 0–3. Tên task trong backup vẫn là `d26v2-nhom-25`; nếu trên CVAT chưa đổi tên, bấm tên task → đổi thành **P1**.
 - [ ] **Xác nhận môi trường cả nhóm:** cả 5 người thấy được point cloud/ảnh camera và đủ 25 frame; chưa có xác nhận đầy đủ trong repo.
 
@@ -110,12 +112,12 @@ PY
 
   Đưa **`/tmp/day26/Khoi_P1_tu_main_bba0bed.zip`** đã tạo sẵn (hoặc `Khoi_P1.zip` vừa tạo lại) vào CVAT bằng **Create from backup**, đổi tên task thành **QC_Khoi_P1**, mở job. Kiểm từng frame **3, 4, 5, 6, 7**: thiếu/thừa vật, sai lớp, đáy nổi/chìm, khối quá to/nhỏ, sai hướng, thuộc tính. Kích thước lệch quá **15%** hoặc hướng quá **15°** cần xem lại.
 
-- [ ] **Chốt lại 9 cảnh báo frame 3 với Khôi:** mở task **P1 của Quang** và **QC_Khoi_P1** ở hai tab, cùng đến frame 3, đối chiếu từng vật. Ghi lỗi vào `KIEM_CHEO.md` theo cột **Phase=1, người kiểm→chủ khúc=1→2, frame, vật, vấn đề, đã sửa**; gửi Manh cập nhật QC và Khôi tự sửa task của Khôi.
-- [ ] **Nhận lỗi từ Trường:** nhờ Trường kiểm **frame 0–3 của Quang**. Có lỗi thì Quang sửa trên task **P1**, lưu, backup/tải lại; chạy lại hai lệnh giải nén và chép vào `p1/1.json` ở bước 3, **bỏ lệnh chép vào `goc/`**. Commit/push bản sửa, nhờ Trường xác nhận; báo Manh đóng lỗi. Khôi làm tương tự với bài Khôi.
+- [ ] **Chốt 8 cảnh báo còn lại ở frame 3 với Khôi:** mở task **P1 của Quang** và **QC_Khoi_P1** ở hai tab, cùng đến frame 3, đối chiếu từng vật. Ghi lỗi vào `KIEM_CHEO.md` theo cột **Phase=1, người kiểm→chủ khúc=1→2, frame, vật, vấn đề, đã sửa**; gửi Manh cập nhật QC và Khôi tự sửa task của Khôi.
+- [x] **Đã nhận review từ Thường:** các nhận xét ở frame 0/3 đã có trong `KIEM_CHEO.md`; sửa lớp Truck → Car đã áp dụng. Các chỉnh sửa hình học còn mở phải thực hiện trên task **P1_Quang_QC**, lưu, backup/tải lại; chạy lại hai lệnh giải nén và chép vào `p1/1.json` ở bước 3, **bỏ lệnh chép vào `goc/`**. Commit/push bản sửa, nhờ Thường xác nhận; báo Manh đóng lỗi. Khôi làm tương tự với bài Khôi.
 
 ## 5. Ghép P1 cả nhóm và xem trên CVAT
 
-- [ ] **Thu đủ bài 5 người:** đang có Quang/Khôi/Manh, chờ Giang/Trường đẩy bài vào `main` của repo nhóm. Trên nhánh `2A2-26`, lấy bài từ `main` bằng các lệnh dưới rồi kiểm đủ:
+- [x] **Đã thu đủ bài và ghép lần đầu:** cả 5 người đã có bản làm việc/gốc. Khi nhận thêm bản sửa từ `main`, trên nhánh `2A2-26` chạy lại các lệnh dưới rồi kiểm đủ:
 
   ```bash
   git fetch origin
@@ -123,19 +125,19 @@ PY
   ls nop_bai/p1/{1,2,3,4,5}.json nop_bai/p1/goc/{1,2,3,4,5}.json
   ```
 
-  Đủ **10 tệp** rồi ghép đúng thứ tự **Quang, Khôi, Giang, Manh, Trường**:
+  Đủ **10 tệp** rồi ghép đúng thứ tự **Quang, Khôi, Giang, Manh, Thường**:
 
   ```bash
   python3 tools/ghep.py nop_bai/p1/1.json nop_bai/p1/2.json nop_bai/p1/3.json nop_bai/p1/4.json nop_bai/p1/5.json --goc cvat/d26_nhom_backup.zip --ra nhom_p1.zip --bao-cao khac_biet_p1.csv
   cp -n khac_biet_p1.csv /tmp/day26/khac_biet_p1_dau.csv
   ```
 
-- [ ] **Xử lý `khac_biet_p1.csv`:** mở bằng Excel/LibreOffice. Cột `nguoi=1-2` → Quang/Khôi sửa tại frame 3; `2-3` → Khôi/Giang tại 7; `3-4` → Giang/Manh tại 11; `4-5` → Manh/Trường tại 16. Đọc từng dòng, nhờ chủ khúc sửa CVAT → xuất/push JSON bản làm việc → Quang fetch/merge `origin/main` → chạy lại lệnh ghép đến khi đã xử lý hết. Giữ nguyên mọi tệp `goc/`.
+- [ ] **Xử lý `khac_biet_p1.csv`:** mở bằng Excel/LibreOffice. Cột `nguoi=1-2` → Quang/Khôi sửa tại frame 3; `2-3` → Khôi/Giang tại 7; `3-4` → Giang/Manh tại 11; `4-5` → Manh/Thường tại 16. Đọc từng dòng, nhờ chủ khúc sửa CVAT → xuất/push JSON bản làm việc → Quang fetch/merge `origin/main` → chạy lại lệnh ghép đến khi đã xử lý hết. Giữ nguyên mọi tệp `goc/`.
 - [ ] **Xem bản ghép:** đưa **`nhom_p1.zip` ở gốc repo** vào CVAT, đặt tên **QC_Nhom_P1**. Tua **0–24**, đặc biệt frame **3, 7, 11, 16**; so đủ vật, đúng lớp, khối/hướng hợp lý. Khi ghép, frame gối lấy người đứng trước: frame 3 lấy Quang, 7 lấy Khôi, 11 lấy Giang, 16 lấy Manh.
 
 ## 6. Chốt và push P1 trước phút 130
 
-- [ ] **Lưu bản nhóm và tự kiểm:**
+- [x] **Đã lưu bản nhóm để QC và tự kiểm P1 đạt 0 lỗi:** sau mỗi lần nhận bản sửa, cập nhật lại:
 
   ```bash
   cp nhom_p1.json nop_bai/p1/nhom.json
@@ -197,7 +199,7 @@ PY
 
   Đưa **`/tmp/day26/Khoi_P2.zip`** vào CVAT, tên **QC_Khoi_P2**. Kiểm **3–7**, bật **Color by → Instance**: cùng vật có giữ ID không, hai vật có trùng ID không, Merge thiếu frame không, Shape một-frame có `gid` không, Occluded/Outside đúng không. So biên 3 với Quang, biên 7 nhờ Khôi/Giang xác nhận. Ghi QC **Phase=2, 1→2**, để Khôi sửa.
 
-- [ ] **Nhận QC P2 từ Trường:** Trường kiểm 0–3; Quang tự sửa trên task **P2** → lưu/backup → chạy lại hai lệnh giải nén và chép vào `p2/1.json` ở trên, **không chép vào `p2/goc/`** → commit/push bản sửa, báo Trường/Manh xác nhận.
+- [ ] **Nhận QC P2 từ Thường:** Thường kiểm 0–3; Quang tự sửa trên task **P2** → lưu/backup → chạy lại hai lệnh giải nén và chép vào `p2/1.json` ở trên, **không chép vào `p2/goc/`** → commit/push bản sửa, báo Thường/Manh xác nhận.
 
 ## 9. Ghép P2 và rà toàn bộ chuỗi — phút 200–225
 
@@ -223,7 +225,7 @@ PY
 
 ## 10. Báo cáo, push cuối và nộp LMS — phút 225–240
 
-- [ ] **Viết báo cáo Quang:** đã tạo khung đúng tên, điền thông tin định danh và đường dẫn. Quang tự viết phần việc thực tế, lỗi đã sửa và bài học; các mục `...` đang để nguyên để không nhầm báo cáo đã hoàn tất. Lệnh dưới chỉ dùng nếu cần khởi tạo trên máy khác:
+- [x] **Đã cập nhật báo cáo tiến độ Quang:** thông tin, số liệu P1, kiểm chéo/sửa lớp, kết quả ghép và bằng chứng đã ghi từ dữ liệu có thật. Quang còn xác nhận/bổ sung phần tự đánh giá sau khi hoàn tất P2. Lệnh dưới chỉ dùng nếu cần khởi tạo trên máy khác:
 
   ```bash
   cp -n report/team/MSSV_HoTen.md report/team/2A202603056_NguyenVietQuang.md

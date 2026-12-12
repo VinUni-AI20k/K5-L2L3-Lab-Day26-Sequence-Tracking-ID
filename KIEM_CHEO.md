@@ -7,7 +7,7 @@
 
 Quang đã xác nhận kiểm chéo với Khôi trong trao đổi. Chưa có mô tả chi tiết kết quả sửa từ hai thành viên.
 
-Các dòng dưới do hàm `so_sanh` trong `tools/ghep.py` phát hiện trên `nop_bai/p1/1.json` và `nop_bai/p1/2.json` hiện tại. Cần Quang/Khôi xem camera và point cloud, xác nhận cách xử lý rồi cập nhật trạng thái.
+Các dòng dưới do hàm `so_sanh` trong `tools/ghep.py` phát hiện trên `nop_bai/p1/1.json` và `nop_bai/p1/2.json` ở lần đối chiếu ban đầu, trước khi sửa lớp theo review STT5. Cần Quang/Khôi xem camera và point cloud, xác nhận cách xử lý rồi cập nhật trạng thái.
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Các dòng dưới do hàm `so_sanh` trong `tools/ghep.py` phát hiện trên `n
 | 1 | 1 → 2 (đối chiếu tệp bằng script) | 3 | Pedestrian tại x=21.5, y=8.0 m | kích thước lệch quá 15% | Chờ Quang/Khôi xác nhận trên CVAT |
 | 1 | 1 → 2 (đối chiếu tệp bằng script) | 3 | Pedestrian tại x=21.5, y=8.7 m | kích thước lệch quá 15% | Chờ Quang/Khôi xác nhận trên CVAT |
 | 1 | 1 → 2 (đối chiếu tệp bằng script) | 3 | Pedestrian tại x=35.1, y=-3.8 m | kích thước lệch quá 15% | Chờ Quang/Khôi xác nhận trên CVAT |
-| 1 | 1 → 2 (đối chiếu tệp bằng script) | 3 | Truck tại x=38.4, y=3.7 m | khác lớp: Truck / Car | Chờ Quang/Khôi xác nhận trên CVAT |
+| 1 | 1 → 2 (đối chiếu tệp bằng script) | 3 | Truck tại x=38.4, y=3.7 m | khác lớp: Truck / Car | Đã đổi label frame 3 trong `p1/1.json` thành Car theo review STT5; giữ nguyên `goc/1.json` |
 
 Nguồn: `1.json` SHA-256 `38b3723cf6ca76554b8e006d7ba3e91bc34951c2947948ef3912c12cca5b6abf`; `2.json` SHA-256 `9bd155a8948e3f0cf3b9528415ad7252de16f2d50b781cb152fcc9f0b42bdab8`. CSV chi tiết tạm: `khac_biet_p1_quang_khoi.csv` (được Git bỏ qua).
 
@@ -32,7 +32,7 @@ Các nhận xét dưới đây được kiểm tra trên task review CVAT, frame
 | 1 | 5 → 1 (review CVAT) | 0 | Cyclist tại x=29.56, y=4.29 m | Box chưa đúng kích thước/vị trí: đáy cao hơn mặt đường và còn điểm LiDAR phía dưới; phần trên dư nhiều so với đỉnh đầu. Kích thước hiện tại 1.269 × 0.644 × 1.814 m, cần căn lại để ôm vật thể theo guideline. | Chờ STT1 chỉnh annotation |
 | 1 | 5 → 1 (review CVAT) | 0 | Car gần Truck nhất, Car tại x=31.87, y=6.39 m | Đáy box ước tính z=−1.712 m, thấp hơn nhẹ so với các điểm LiDAR mặt đường gần nhất (khoảng z=−1.67 đến −1.70 m; chênh khoảng 1–4 cm). Điểm mặt đường thưa nên cần STT1 xác nhận trên Side view. | Chờ STT1 xác nhận/chỉnh nếu cần |
 | 1 | 5 → 1 (review CVAT) | 3 | Car được chỉ trong ảnh kiểm tra | Box ngắn, chưa bao hết phần đuôi xe theo quan sát RGB và point cloud; cần kéo dài theo thân xe để bao hết vật thể. | Chờ STT1 chỉnh annotation |
-| 1 | 5 → 1 (review CVAT) | 3 | Box tại x=38.4, y=3.7 m | Đang gán class Truck nhưng vật thể là Car; đổi class Truck → Car. | Chờ STT1 sửa class |
+| 1 | 5 → 1 (review CVAT) | 3 | Box tại x=38.4, y=3.7 m | Đang gán class Truck nhưng vật thể là Car; đổi class Truck → Car. | Đã đổi label tại frame 3 trong `p1/1.json` thành Car theo review này; giữ nguyên `goc/1.json` |
 
 ## Kiểm chéo P1 Giang (STT3) → Manh (STT4) và đối chiếu frame gối 7, 11
 
@@ -54,3 +54,20 @@ Các phát hiện dưới đây được rà soát trực tiếp trên point clo
 | 1 | 3 → 2 (đối chiếu frame gối 7) | 7 | 2 Pedestrian nhóm vỉa hè phải tại x=33.6, y=−3.8 m và x=33.8, y=−4.6 m | Lệch kích thước >15% tại frame 7: `2.json` đặt chiều cao 1.30 m và 1.31 m (đáy nổi cao ~27–36 cm trên vỉa hè), trong khi `3.json` hạ đáy chạm vỉa hè với chiều cao 1.74 m và 1.72 m. | Chờ STT2/STT3 chốt trên CVAT |
 
 Nguồn đối chiếu: `3.json` SHA-256 `2cfa478528578a62a0b81b1acc13f88b3390b0ca68c3110604aadc3c3183ed17`; `4.json` SHA-256 `e757d072e304825ad878eedaebc06f4a70c373aca12d29202a8639747813ffbd`; `2.json` SHA-256 `9bd155a8948e3f0cf3b9528415ad7252de16f2d50b781cb152fcc9f0b42bdab8`.
+
+### Cập nhật bản làm việc Quang theo review STT5
+
+Đã áp dụng đúng một thay đổi nhãn được STT5 yêu cầu: frame 3, tâm x≈38.4 m/y≈3.7 m, `Truck` → `Car`. Tọa độ, kích thước, hướng và các thuộc tính khác không đổi. Bản gốc `nop_bai/p1/goc/1.json` giữ nguyên SHA-256 `38b3723cf6ca76554b8e006d7ba3e91bc34951c2947948ef3912c12cca5b6abf`. Các nhận xét hình học khác vẫn chờ chỉnh trên CVAT.
+
+## Tổng hợp lần ghép P1 đủ 5 thành viên
+
+Đã ghép đủ 5 bản làm việc, giữ frame gối cho người đứng trước: **303 Shape, đủ 0–24**. Lần đầu có **25** dòng CSV; sau khi áp dụng đúng một sửa lớp theo review STT5 còn **24** dòng. Chưa chốt QC/Phase 1.
+
+| Frame gối | Chủ khúc phối hợp | Cảnh báo CSV còn mở |
+|---|---|---:|
+| 3 | Quang / Khôi | 8 |
+| 7 | Khôi / Giang | 5 |
+| 11 | Giang / Manh | 3 |
+| 16 | Manh / Thường | 8 |
+
+Chi tiết tại [CSV hiện tại](report/qc/khac_biet_p1_hien_tai.csv), số liệu ban đầu tại [CSV lần đầu](report/qc/khac_biet_p1_lan_dau.csv). Các nhận xét kiểm chéo trực quan ngoài CSV (đáy, điểm LiDAR, thuộc tính) vẫn phải xử lý riêng theo các bảng phía trên.
