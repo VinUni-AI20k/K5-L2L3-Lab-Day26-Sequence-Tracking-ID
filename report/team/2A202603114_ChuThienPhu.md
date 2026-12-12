@@ -20,8 +20,8 @@
 
 - **Hiệu chỉnh (frame 0 và 12):** Tham gia gán hiệu chỉnh frame 0 (10 đối tượng) trên CVAT, đối chiếu và thống nhất với quyết định chốt hiệu chỉnh frame 0 và 12 của trưởng nhóm.
 - **Phase 1 (cuboid):** Hoàn thành gán cuboid cho khúc frame 7–11 (gồm 2 frame gối 7 và 11) với tổng cộng 71 khối dạng `Shape` (`frame 7–9`: 13 khối/frame; `frame 10–11`: 16 khối/frame; gồm `Pedestrian`: 46, `Car`: 15, `Cyclist`: 5, `Truck`: 5), xuất bản gốc `nop_bai/p1/goc/3.json` và bản nộp `nop_bai/p1/3.json`.
-- **Kiểm chéo & sửa lỗi:** Kiểm chéo khúc 11–16 của thành viên 4 (Huỳnh Ngọc Gia Hân) và ghi nhận thiếu `Truck` giữa đường ở các frame 11–15 vào `KIEM_CHEO.md` (`3 → 4`, Hân đã bổ sung xong). Đồng bộ `nop_bai/p1/3.json` (giữ nguyên bản gốc `nop_bai/p1/goc/3.json`) theo `QUYET_DINH.md` và hai frame gối 7, 11: đổi `Car` → `Van` cho xe ngược chiều, bỏ 2 `Pedestrian` có `x < 0` phía sau camera, đồng bộ `Truck` toàn khúc 7–11 sang `6,0 × 2,5 × 2,6`, cùng các `Pedestrian` và `Car` ở frame gối 7 và 11 (tổng sau sửa: 67 khối; `tools/ghep.py` đạt 0 chênh lệch tại frame gối 11 với `4.json` và khớp 16/16 vật của `2.json` tại frame gối 7, chỉ còn 1 `Pedestrian` tại `(21,3; -9,2)` phía `2.json` chưa gán).
-- **Phase 2 (tracking & `gid`):** ...
+- **Kiểm chéo & sửa lỗi:** Kiểm chéo khúc 11–16 của thành viên 4 (Huỳnh Ngọc Gia Hân) và ghi nhận thiếu `Truck` giữa đường ở các frame 11–15 vào `KIEM_CHEO.md` (`3 → 4`, Hân đã bổ sung xong). Đồng bộ `nop_bai/p1/3.json` (giữ nguyên bản gốc `nop_bai/p1/goc/3.json`) theo `QUYET_DINH.md` và hai frame gối 7, 11: đổi `Car` → `Van` cho xe ngược chiều, bỏ 2 `Pedestrian` có `x < 0` phía sau camera, đồng bộ `Truck` toàn khúc 7–11 sang `6,0 × 2,5 × 2,6`, cùng các `Pedestrian` và `Car` ở frame gối 7 và 11 (tổng sau sửa: 67 khối; `tools/ghep.py` đạt 0 chênh lệch tại frame gối 11 với `4.json`; tại frame gối 7, Pedestrian `(21,3; −9,2)` đã được bổ sung và hai bản hiện khớp hoàn toàn).
+- **Phase 2 (tracking & `gid`):** rà và chốt `nop_bai/p2/3.json` cho frame 7–11 với 16 `gid`, nhận ID tại frame 7 và bàn giao tại frame 11; quản lý, đối chiếu và cập nhật `SO_ID.csv` theo bản ghép cuối.
 
 ## 4. Bằng chứng
 
@@ -31,4 +31,6 @@
 
 ## 5. Tự đánh giá và bài học rút ra
 
-...
+- **Làm được:** đồng bộ cả hai frame gối 7 và 11, không còn chênh lệch với khúc kề.
+- **Cần cải thiện:** sót chiếc Mercedes đen ở frame 8–11, và `occlusion` để 0 cho mọi vật dù có vật bị che.
+- **Bài học:** vật đỗ yên có ở khúc trước thì cần tìm lại ở khúc mình trước khi kết luận là không còn.
