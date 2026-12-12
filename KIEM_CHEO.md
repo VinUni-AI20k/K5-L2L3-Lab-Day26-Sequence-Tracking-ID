@@ -29,3 +29,14 @@
 | P1 | Hùng → Dũng | 0–1 | Van @(41.2, 3.3) và @(40.4, 3.2) | Khoảng cách 41.3 m (F0) và 40.5 m (F1), vượt ngưỡng 40 m trong guideline | Chờ xác minh |
 | P1 | Hùng → Dũng | 3 | 6 Pedestrian lề phải và Cyclist @(26.5, 4.2) | Lệch hướng > 15 độ so với Quang (6 Pedestrian lệch ~17 độ, Cyclist lệch 23 độ) | Chờ xác minh |
 | P1 | Hùng → Dũng | 3 | Pedestrian @(35.2, -4.7), Cyclist, Car, Van | Lệch kích thước > 15% so với Quang tại frame gối 3 | Chờ xác minh |
+| P1 | Hương → Hùng | 16 | Car id 199 | Thiếu thuộc tính `occluded`; kiểm tra trên ảnh/point cloud và bật `Occluded` nếu vật bị che hoàn toàn nhưng vẫn tiếp tục xuất hiện trong Track | Chưa sửa |
+| P1 | Hương → Hùng | 17 | Car id 213 | Thừa cuboid; không quan sát được vật tương ứng trong ảnh 2D, cần xác minh point cloud rồi xóa nếu không có vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 17 | Cyclist | Thừa cuboid; không quan sát được vật tương ứng trong ảnh 2D, cần xác minh point cloud rồi xóa nếu không có vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 17 | Cụm Pedestrian góc dưới phải, gồm id 206 | Thừa cuboid/cụm không có vật hợp lệ quan sát được; cần xóa sau khi xác minh ảnh 2D và point cloud | Chưa sửa |
+| P1 | Hương → Hùng | 18 | Car id 229 | Thiếu thuộc tính `occluded`; kiểm tra vật bị che và bật `Occluded` nếu đúng trường hợp | Chưa sửa |
+| P1 | Hương → Hùng | 18 | Car id 230 | Thừa cuboid; không quan sát được vật tương ứng, cần xác minh rồi xóa nếu không có vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 18 | Cyclist | Thừa cuboid; không quan sát được vật tương ứng, cần xác minh rồi xóa nếu không có vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 18–19 | Car phía sau xe Van | Thiếu cuboid; vật xuất hiện ở cả F18 và F19 nhưng chưa được gán | Chưa sửa |
+| P1 | Hương → Hùng | 19 | Car và Cyclist | Thừa cuboid; cần xác minh ảnh 2D và point cloud rồi xóa các box không tương ứng vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 19–22 | Các Car liên quan | Thiếu thuộc tính `occluded` lặp lại từ F19 đến F22; kiểm tra từng frame và bật thuộc tính đúng nơi vật bị che hoàn toàn | Chưa sửa |
+| P1 | Hương → Hùng | 18–24 | Cụm Pedestrian góc dưới phải | Lỗi thừa cuboid lặp lại; không quan sát được vật hợp lệ trong ảnh 2D, cần xác minh từng frame rồi xóa box tương ứng | Chưa sửa |
