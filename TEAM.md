@@ -42,4 +42,4 @@ Bảng này phản ánh dữ liệu hiện có, chưa xác nhận hoàn tất to
 | 2 | 80 Shape, có bản gốc | Đã đối chiếu P2 Quang/Giang và ghi quyết định Cyclist; còn QC cần chốt | Có working/goc, 17 Track; còn 222 Shape ngoài đoạn 3–7 |
 | 3 | 72 Shape, có bản gốc và báo cáo | Đã phản hồi QC Khôi, sửa kích thước và Car gid 3/frame 7; còn gid 15 khác Khôi | 16 Track + 2 Shape một-frame, đủ gid, có gốc; kích thước trong giới hạn guideline |
 | 4 | 66 Shape, có bản gốc | Đã nhận review STT3, xuất bản sửa riêng và kiểm Thường | Có `p2/4.json` nhưng 66 Shape chưa gid/Track; thiếu `p2/goc/4.json` |
-| 5 | 69 Shape, có bản gốc và báo cáo | Đã ghi review khúc Quang ở frame 0/3 | Chưa có tệp P2 trên origin đã fetch |
+| 5 | 69 Shape, có bản gốc và báo cáo | Có sàng lọc P2 Quang; còn xác nhận trực quan/ID và kích thước khúc mình | 17 Track đủ gid, 0 Shape, có gốc; chưa chốt toàn bộ QC |

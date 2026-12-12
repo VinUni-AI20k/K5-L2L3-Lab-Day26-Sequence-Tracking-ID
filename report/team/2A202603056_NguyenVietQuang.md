@@ -51,6 +51,6 @@ Kiểm JSON Quang: 17 gid duy nhất, lớp khớp sổ, đủ frame 0–3, kíc
 
 Đã thực hiện phần tạo cuboid, nối Track, điền ID và sửa Cyclist theo đối chiếu; thu/ghép P1 và kiểm tra tệp nhóm. QC hình học P2 chưa đóng toàn bộ: còn 10 chênh lệch kích thước với Khôi, cần xác nhận cuối từ người kiểm và rà trực quan trạng thái hiện/che khuất.
 
-Hồ sơ nhóm tại lần kiểm này còn thiếu `p2/goc/4.json`, `p2/5.json`, `p2/goc/5.json`, `p2/nhom.json`; tệp Manh `p2/4.json` có 66 Shape, chưa có Track hoặc gid. Chưa ghép/tự kiểm P2 nhóm đạt 0 lỗi và chưa xác nhận nộp LMS.
+Sau đồng bộ main `afa5847`, hồ sơ nhóm đã có P2 Thường nhưng còn thiếu `p2/goc/4.json` và `p2/nhom.json`; tệp Manh `p2/4.json` có 66 Shape, chưa có Track hoặc gid. Chưa ghép/tự kiểm P2 nhóm đạt 0 lỗi và chưa xác nhận nộp LMS.
 
 Bài học từ đối chiếu: dùng gid theo vật trong sổ, không theo thứ tự Merge; giữ bản gốc trước sửa; cập nhật cùng kích thước cho toàn Track; dùng cảnh báo số liệu để tìm chỗ cần xem ảnh/point cloud. Số điểm trong hộp hoặc hai box có cùng ID chưa đủ để kết luận box đã đúng.

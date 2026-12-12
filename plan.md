@@ -9,7 +9,7 @@
 - [x] P2 Quang có 17 Track, gid 1–17 duy nhất, đúng lớp theo sổ, đủ 68 box hiện ở frame 0–3.
 - [x] Đã sửa Cyclist gid 6 thành **2,351 × 0,573 × 1,926 m** trên task 15/job 15 và xuất `Quang_P2_sua_khoi_20261212_231032_751283.zip`. Chỉ kích thước/tâm z Track này thay đổi, đáy giữ nguyên.
 - [x] Kiểm lại bản xuất khớp `nop_bai/p2/1.json`; giữ nguyên `p2/goc/1.json` và toàn bộ P1 đã khóa tại tag `phase-1`.
-- [x] Đồng bộ main `77f4008`: đã có P2 Khôi, Giang và tệp Shape Manh. Frame 3 Quang–Khôi khớp 17/17 gid/lớp, cảnh báo kích thước giảm **11 → 10**; gid 6 còn lệch khoảng 0,078% do làm tròn. Frame 7 Khôi–Giang mới khớp 17 gid/lớp, còn một cảnh báo kích thước gid 15.
+- [x] Đồng bộ main `afa5847`: đã có P2 Khôi, Giang, Thường và tệp Shape Manh. Frame 3 Quang–Khôi khớp 17/17 gid/lớp, cảnh báo kích thước giảm **11 → 10**; gid 6 còn lệch khoảng 0,078% do làm tròn. Frame 7 Khôi–Giang mới khớp 17 gid/lớp, còn một cảnh báo kích thước gid 15.
 - [x] Viết báo cáo cá nhân Quang: kết quả, sửa QC, bằng chứng và tự đánh giá; cập nhật báo cáo nhóm, TEAM và phiếu việc theo dữ liệu thật.
 - [x] Công cụ sửa có 9 kiểm thử đạt; lưu bảng đối chiếu và hình PCD. Chi tiết: [hướng dẫn](report/qc/HUONG_DAN_SUA_KHOI_P2.md).
 - [x] Tạo commit `8e9abaa` cho P2 Quang sau sửa và báo cáo; gộp thêm bản Giang mới để gửi cùng hồ sơ nhóm.
@@ -23,12 +23,12 @@
 | Khôi (2) | Đủ, 17 Track; còn 222 Shape ngoài khúc | Rà 3–7, trạng thái gid 3/12, chốt biên 3 và 7 |
 | Giang (3) | Đủ, 16 Track + 2 Shape một-frame | Đã sửa kích thước trong giới hạn guideline, thêm Car gid 3/frame 7 Occluded; chốt gid 15 với Khôi |
 | Manh (4) | `4.json` chỉ có 66 Shape chưa gid; thiếu gốc P2 | Hoàn tất tracking/điền gid trên CVAT, xuất P2 thật và giữ gốc trước QC |
-| Thường (5) | Chưa có | Xuất `p2/5.json`, `p2/goc/5.json`; kiểm Quang 0–3 |
+| Thường (5) | Đủ, 17 Track | Chốt QC danh tính/ID bổ sung, kích thước và review Quang |
 
 - [ ] Nhận đủ P2 thật và bản gốc còn thiếu. **Không chép tệp Shape Manh làm bản tracking hoặc tạo hộ bản gốc đã mất.**
 - [ ] Cùng Khôi chốt gid **4,7,8,9,10,11,13,14,15,17** tại frame 3, nhất là đáy Car gid 4. Đọc [bảng đối chiếu hiện tại](report/qc/khoi_preview/RA_SOAT_P2_KHOI.md), xem camera/point cloud rồi chủ khúc sửa trên CVAT.
 - [ ] Ghép đủ 5 bài bằng lệnh bước 9 dưới đây, lưu `nop_bai/p2/nhom.json`, rà CSV và đủ frame 0–24 trên CVAT.
-- [ ] Chạy `python3 tools/kiem_tra.py --phase 2 --so-nguoi 5` đạt 0 lỗi; lần kiểm hiện tại còn **4 lỗi**: `goc/4.json`, `5.json`, `goc/5.json`, `nhom.json`.
+- [ ] Chạy `python3 tools/kiem_tra.py --phase 2 --so-nguoi 5` đạt 0 lỗi; lần kiểm hiện tại còn **2 lỗi**: `goc/4.json`, `nhom.json`.
 - [ ] Chủ báo cáo còn lại xác nhận phần của mình; từng người nộp link LMS bằng tài khoản cá nhân.
 
 Hướng dẫn ID đã dùng: [bảng 17 Track](report/qc/bang_gid_quang_p2.md), [công cụ ID](report/qc/SUA_GID_TREN_CVAT.md). ID hiện đủ; không chạy lại công cụ điền ID cũ sau khi hình học đã thay đổi. ZIP sinh thêm chỉ lưu cục bộ, không commit.
@@ -70,7 +70,7 @@ Cách này phục vụ phần cá nhân 0–3; bản ghép toàn nhóm vẫn n�
 - [x] **Đã tạo và hoàn tất xuất P2 riêng của Quang:** dùng backup cá nhân sau khi bản ghép chưa hiển thị trên CVAT; task `p2`, task/job 15, đã lưu bản làm việc/gốc và push.
 - [ ] **Bổ sung xác nhận còn thiếu về hiệu chỉnh 0/12 và Van:** ghi đúng việc nhóm thực sự đã làm/chốt; không sửa dữ liệu P1 đã khóa hoặc ghi rằng đã đồng thuận khi chưa có bằng chứng.
 - [x] **Đã khóa snapshot P1 hiện tại theo yêu cầu Quang.** Bản ghép 303 Shape được giữ nguyên; 24 chênh lệch và các nhận xét trực quan còn mở được lưu cùng mốc khóa, chưa coi là đã xử lý xong.
-- [ ] **Thực hiện toàn bộ P2:** tạo P2 từ P1 đã chốt, Quang cấp/bàn giao `gid`, Merge từng vật, xử lý Occluded/Outside, xuất bản làm việc/gốc, ghép `--track` và tự kiểm. Hiện Quang/Khôi/Giang đã có P2; Manh mới có Shape chưa gid và thiếu gốc P2, Thường chưa có P2, nên chưa ghép nhóm.
+- [ ] **Thực hiện toàn bộ P2:** tạo P2 từ P1 đã chốt, Quang cấp/bàn giao `gid`, Merge từng vật, xử lý Occluded/Outside, xuất bản làm việc/gốc, ghép `--track` và tự kiểm. Hiện Quang/Khôi/Giang đã có P2; Manh mới có Shape chưa gid và thiếu gốc P2, Thường đã có P2 nhưng còn QC, nên chưa ghép nhóm.
 - [ ] **Hoàn tất hồ sơ và LMS:** từng người xác nhận báo cáo/đóng góp/tự đánh giá sau P2; hoàn thiện báo cáo nhóm, push bản cuối và mỗi người tự nộp LMS.
 
 **Làm ngay:** kiểm chéo P2 với Khôi/Thường, thu đủ tệp để thực hiện bước 9–10; Quang không cần tạo task/nhập lại ID. Bước 1–6 bên dưới là lịch sử P1; không chạy lệnh ghi đè P1 sau mốc khóa.

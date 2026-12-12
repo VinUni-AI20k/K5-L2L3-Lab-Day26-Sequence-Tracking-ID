@@ -151,3 +151,8 @@ Chi tiết: [rà soát](report/qc/HUONG_DAN_SUA_KHOI_P2.md), [so sánh số li�
 Backup cục bộ `Quang_P2_sua_khoi_20261212_231032_751283.zip` khớp từng byte với `nop_bai/p2/1.json`, SHA-256 `978eff35fcfb51c608d36c167c18c6efa6d947697da14ad003f55a6d9c046ef2`. So với gốc chỉ đổi kích thước/tâm z của gid 6 tại keyframe 0–4, gồm Outside frame 4; các Track khác và trạng thái giữ nguyên. P1 và toàn bộ goc giữ nguyên. Chưa đóng 10 chênh lệch hình học còn lại hoặc xác nhận nộp LMS.
 
 Sau đồng bộ main `77f4008`, kiểm lại JSON Khôi–Giang tại frame 7 có 17 gid chung, cùng lớp; gid 16 đã hết cảnh báo >15%, còn gid 15 lệch kích thước khoảng 33,5%. Các thông tin Quang còn dùng Cyclist dài 1,269 m trong nhận xét Giang ở trên là lịch sử trước commit `8e9abaa`; bản Quang sau sửa đã dài 2,351 m.
+## Sàng lọc dữ liệu P2 Quang cho lượt kiểm chéo STT5
+
+Theo yêu cầu Khôi, trợ lý đã rà dữ liệu P2 của Quang và ghi kết quả tại `report/qc/kiem_cheo_p2_thuong_quang.md`. Cần Quang xác nhận lớp của `gid=4` ở frame 0–2 và cùng Khôi đối chiếu 11 chênh lệch kích thước ở frame gối 3. Chưa có xác nhận đã thông báo hoặc đã sửa; lượt rà dữ liệu không thay thế kiểm trực quan của thành viên.
+
+Cập nhật sau khi nhận sàng lọc STT5: các nhận xét dùng hash `02d417...` là trước sửa Cyclist Quang. Bản Quang hiện tại hash `978eff...` đã dài 2,351 m cho gid 6 và còn 10 chênh lệch kích thước với Khôi; lớp gid 4 ở toàn Track vẫn là Car theo lần sửa ID/lớp đã ghi nhận. Phần xác nhận trực quan cuối giữ trạng thái riêng.
