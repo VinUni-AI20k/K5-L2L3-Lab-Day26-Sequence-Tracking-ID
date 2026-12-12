@@ -16,7 +16,7 @@ STT khớp với tên tệp JSON cá nhân (`1.json` đến `5.json`). Khúc fra
 | 2 | rifujin123 | Lê Tuấn Khôi | 2A202603024 | Chưa cung cấp | 3–7 | Giữ guideline, ghi sổ quyết định | [02-rifujin123.md](phancong/02-rifujin123.md) |
 | 3 | Derr | Nguyễn Trường Giang | 2A202603073 | Chưa cung cấp | 7–11 | Giữ sổ ID, rà `gid` | [03-Derr.md](phancong/03-Derr.md) |
 | 4 | PDManh23 (Payjack123) | Phạm Đức Manh | 2A202603079 | Chưa cung cấp | 11–16 | QC, biên bản kiểm chéo, báo cáo nhóm | [04-PDManh23.md](phancong/04-PDManh23.md) |
-| 5 | viewer1102 (viewer) | Bùi Thị Trường | 2A20260313 | Chưa cung cấp | 16–24 | Kiểm hướng và kích thước | [05-viewer1102.md](phancong/05-viewer1102.md) |
+| 5 | viewer1102 (viewer) | Bùi Thị Thường | 2A202603136 | Chưa cung cấp | 16–24 | Kiểm hướng và kích thước | [05-viewer1102.md](phancong/05-viewer1102.md) |
 
 Lịch kiểm chéo theo vòng: STT 1 kiểm STT 2; 2 kiểm 3; 3 kiểm 4; 4 kiểm 5; 5 kiểm 1. Người kiểm ghi phát hiện vào `KIEM_CHEO.md`; người phụ trách khúc tự sửa bản sau kiểm chéo, giữ nguyên bản trong `goc/`.
 
@@ -28,6 +28,6 @@ Mỗi thành viên tạo báo cáo riêng trong `report/team/` theo mẫu ở [S
 - `report/team/2A202603024_LeTuanKhoi.md`
 - `report/team/2A202603073_NguyenTruongGiang.md`
 - `report/team/2A202603079_PhamDucManh.md`
-- `report/team/2A20260313_BuiThiTruong.md`
+- `report/team/2A202603136_BuiThiThuong.md`
 
 Email chưa được cung cấp; nhóm không yêu cầu điền email.
