@@ -16,8 +16,8 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 |   1 | Nguyễn Việt Anh | 2A202603095 | — | 0–3 | Trưởng nhóm |
 |   2 | Trần Anh Tùng | 2A202603280 | — | 3–7 | Giữ guideline |
 |   3 | Chu Thiên Phú | 2A202603114 | — | 7–11 | Giữ sổ ID |
-|   4 | ... | ... | ... | 11–16 | QC |
-|   5 | ... | ... | ... | 16–24 | Kiểm hướng & kích thước + Viết báo cáo |
+|   4 | Huỳnh Ngọc Gia Hân | 2A202603128 | — | 11–16 | QC |
+|   5 | Nguyễn Thanh Phong | 2A202603119 | — | 16–24 | Kiểm hướng & kích thước + Viết báo cáo |
 
 ### Quy ước chung
 
@@ -32,7 +32,7 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 Mỗi thành viên có báo cáo riêng `report/team/<MSSV>_<HoTen>.md` (không dấu, không khoảng trắng).
 
-### VietAnh-2A202603095
+### NguyenVietAnh-2A202603095
 
 - **STT & khúc phụ trách:** 1 — frame 0–3
 - **Vai trò & phần việc cụ thể:** Trưởng nhóm: quản lý repo, `TEAM.md`, chạy `ghep.py` Phase 1/2, nộp form Phase 1; gán khúc 0–3, cấp `gid` đầu tiên; kiểm chéo khúc người 2.
@@ -50,13 +50,13 @@ Mỗi thành viên có báo cáo riêng `report/team/<MSSV>_<HoTen>.md` (không 
 - **Vai trò & phần việc cụ thể:** Giữ sổ ID: quản lý `SO_ID.csv`; gán khúc 7–11, nhận `gid` ở frame 7; kiểm chéo khúc người 4.
 - **Bằng chứng:** `nop_bai/p1/goc/3.json`, `nop_bai/p2/goc/3.json`, `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
 
-### Thành viên 4 (điền HoVaTen-MSSV)
+### HuynhNgocGiaHan-2A202603128
 
 - **STT & khúc phụ trách:** 4 — frame 11–16
 - **Vai trò & phần việc cụ thể:** QC: tổng hợp biên bản `KIEM_CHEO.md`; gán khúc 11–16, nhận `gid` ở frame 11; kiểm chéo khúc người 5.
 - **Bằng chứng:** `nop_bai/p1/goc/4.json`, `nop_bai/p2/goc/4.json`, `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
 
-### Thành viên 5 (điền HoVaTen-MSSV)
+### NguyenThanhPhong-2A202603119
 
 - **STT & khúc phụ trách:** 5 — frame 16–24
 - **Vai trò & phần việc cụ thể:** Kiểm hướng & kích thước + viết báo cáo: rà lệch kích thước/hướng ở frame gối và trong khac_biet*.csv, tổng hợp 

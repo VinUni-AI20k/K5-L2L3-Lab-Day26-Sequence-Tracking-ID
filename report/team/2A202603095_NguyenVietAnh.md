@@ -1,8 +1,8 @@
-# Báo cáo cá nhân — VietAnh-2A202603095
+# Báo cáo cá nhân — NguyenVietAnh-2A202603095
 
 ## 1. Thông tin thành viên
 
-- Họ tên: Việt Anh
+- Họ tên: Nguyễn Việt Anh
 - MSSV: 2A202603095
 - Email: —
 - STT trong nhóm (khớp `1.json`): 1
