@@ -98,3 +98,15 @@ Theo xác nhận của Phạm Đức Manh, đã kiểm tra task P1 của Thườ
 | 1 | 4 → 5 (Manh → Thường; review CVAT) | 16–24 | Nhiều cuboid trong bài của Thường | Nhiều cuboid bị lệch so với cụm điểm LiDAR. | Manh đã sửa trên task `QC_Thuong_P1` (task 50/job 53) và xuất ZIP sau kiểm chéo; chờ Thường xác nhận bản sửa. |
 
 Bằng chứng: bản backup `QC_Thuong_P1_da_sua.zip` đã xuất và đối chiếu khớp dữ liệu đang lưu trên task 50/job 53, có 67 Shape tại frame 16–24, SHA-256 `e5142f421484b7c018b7c167024435bfb3b8b755bb395998eb8b30fbd604e5d5`. Bản sửa nằm trong ZIP QC; snapshot `nop_bai/p1/` đã khóa của nhóm được giữ nguyên.
+
+## Bản sửa Manh theo kiểm chéo Giang — task 49/job 52
+
+Manh xác nhận đã chỉnh sửa phần frame 11–16 trên CVAT theo các góp ý kiểm chéo của Giang. Bản đang lưu đã được xuất và đối chiếu khớp dữ liệu task 49/job 52.
+
+| Phase | Người kiểm → chủ khúc | Frame | Nội dung cập nhật | Trạng thái |
+|---|---|---|---|---|
+| 1 — bản sửa sau mốc khóa | 3 → 4 (Giang → Manh) | 11–16 | Manh đã chỉnh sửa trên CVAT theo góp ý của Giang và xuất bản sửa mới. | Đã xuất bản sửa; chờ Giang kiểm tra lại trước khi đóng từng nhận xét. |
+
+Bản sửa: [report/qc/manh_task49_sau_kiem_cheo.json](report/qc/manh_task49_sau_kiem_cheo.json), có **66 Shape, 0 Track**, SHA-256 `b0cebac76284d41f88e208337351729b632673c1f4ec853ebf12c66961eaba5f`. JSON được giữ nguyên nội dung xuất từ CVAT. ZIP backup `Manh_task49_sau_kiem_cheo_20261212_223023.zip` được lưu cục bộ, không đưa lên Git.
+
+Snapshot P1 đã khóa và các bản `goc/` được giữ nguyên. Bản JSON sửa sau kiểm chéo này là dữ liệu tham khảo để chuyển các chỉnh sửa sang P2; chưa phải bài tracking P2 hoàn chỉnh. Các nhận xét Giang ghi trước đó vẫn giữ lịch sử và chờ xác nhận lại.
