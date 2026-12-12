@@ -59,8 +59,5 @@ Mỗi thành viên có báo cáo riêng `report/team/<MSSV>_<HoTen>.md` (không 
 ### NguyenThanhPhong-2A202603119
 
 - **STT & khúc phụ trách:** 5 — frame 16–24
-- **Vai trò & phần việc cụ thể:** Kiểm hướng & kích thước + viết báo cáo: rà lệch kích thước/hướng ở frame gối và trong khac_biet*.csv, tổng hợp 
-eport/team/group_report.md; gán khúc 16–24, nhận gid ở frame 16; kiểm chéo khúc người 1.
-- **Bằng chứng:** 
-op_bai/p1/goc/5.json, 
-op_bai/p2/goc/5.json, QUYET_DINH.md / KIEM_CHEO.md / SO_ID.csv.
+- **Vai trò & phần việc cụ thể:** Kiểm hướng & kích thước + viết báo cáo: rà lệch kích thước/hướng ở frame gối và trong `khac_biet*.csv`, tổng hợp `report/team/group_report.md`; gán khúc 16–24, nhận `gid` ở frame 16; kiểm chéo khúc người 1.
+- **Bằng chứng:** `nop_bai/p1/goc/5.json`, `nop_bai/p2/goc/5.json`, `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
