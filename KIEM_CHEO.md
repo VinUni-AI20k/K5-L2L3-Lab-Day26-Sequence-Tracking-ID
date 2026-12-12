@@ -29,3 +29,4 @@
 | P1 | Hùng → Dũng | 0–1 | Van @(41.2, 3.3) và @(40.4, 3.2) | Khoảng cách 41.3 m (F0) và 40.5 m (F1), vượt ngưỡng 40 m trong guideline | Chờ xác minh |
 | P1 | Hùng → Dũng | 3 | 6 Pedestrian lề phải và Cyclist @(26.5, 4.2) | Lệch hướng > 15 độ so với Quang (6 Pedestrian lệch ~17 độ, Cyclist lệch 23 độ) | Chờ xác minh |
 | P1 | Hùng → Dũng | 3 | Pedestrian @(35.2, -4.7), Cyclist, Car, Van | Lệch kích thước > 15% so với Quang tại frame gối 3 | Chờ xác minh |
+| P1 | Hùng → Dũng | 0–1 | Van | Chủ khúc đã kiểm tra lại phạm vi gán nhãn và xác nhận hai Van vẫn đủ điều kiện theo guideline | Giữ nguyên, không cần sửa |
