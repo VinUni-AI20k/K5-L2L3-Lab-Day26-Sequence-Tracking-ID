@@ -30,7 +30,7 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 ## Cá nhân
 
-Mỗi thành viên có báo cáo riêng `report/team/<MSSV>_<HoTen>.md` (không dấu, không khoảng trắng).
+Mỗi thành viên có báo cáo riêng theo mẫu `report/team/MSSV_HoTen.md` (không dấu, không khoảng trắng).
 
 ### NguyenVietAnh-2A202603095
 
