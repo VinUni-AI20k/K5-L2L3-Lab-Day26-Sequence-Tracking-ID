@@ -12,7 +12,7 @@
 
 ### Chuẩn bị và hiệu chỉnh
 
-- [ ] Đọc `GUIDELINE.md`, thống nhất tiêu chí lớp, điều kiện gán, cách đặt khối và thuộc tính với cả nhóm.
+- [x] Đọc `GUIDELINE.md`, thống nhất tiêu chí lớp, điều kiện gán, cách đặt khối và thuộc tính với cả nhóm.
 - [ ] Tự gán thử frame 0 và 12; tổng hợp khác biệt và ghi từng quyết định đã chốt vào `QUYET_DINH.md` (frame, vật, câu hỏi, cách chốt, người ghi).
 - [ ] Khi gặp ca guideline chưa nêu, đưa ra ảnh/frame và phương án để nhóm thống nhất; không tự ý áp quy ước mới.
 

@@ -15,6 +15,30 @@ Bài này dùng **CVAT 2.81.0 chạy bằng Docker trên laptop của bạn** (�
 
 ## 1. Chuẩn bị và hiệu chỉnh (phút 0–40)
 
+### Tùy chọn: dùng script CVAT
+
+Cần Python và SDK khớp phiên bản CVAT: `python -m pip install cvat-sdk==2.81.0`. Các lệnh chạy tại thư mục gốc repo. Nhập mật khẩu CVAT khi được hỏi; không ghi mật khẩu vào lệnh hoặc repo.
+
+Tạo task Phase 1 từ backup gốc (ví dụ STT 2, Lê Tuấn Khôi; đổi STT và tài khoản CVAT theo người chạy):
+
+```powershell
+python tools/cvat_tao_task.py --user TEN_CVAT --thanh-vien 2 --phase 1
+```
+
+Script giữ cả 25 frame như quy trình của bài; làm frame 0 và 12 để hiệu chỉnh, rồi gán frame được phân công. Sau khi cả nhóm ghép và kiểm tra Phase 1, tạo task Phase 2 từ `nhom_p1.zip`:
+
+```powershell
+python tools/cvat_tao_task.py --user TEN_CVAT --thanh-vien 2 --phase 2 --backup nhom_p1.zip
+```
+
+Lưu trên CVAT trước khi xuất. Dùng ID được in sau khi tạo task (hoặc xem trong URL `/tasks/<ID>`):
+
+```powershell
+python tools/cvat_xuat_bai.py --user TEN_CVAT --thanh-vien 2 --phase 1 --task-id ID_TASK
+```
+
+Lần đầu xuất tạo cả `nop_bai/p1/2.json` và `nop_bai/p1/goc/2.json`. Sau kiểm chéo, thêm `--cap-nhat` để chỉ ghi đè bản làm việc, giữ nguyên bản gốc. Với Phase 2, dùng `--phase 2` và ID task P2. Không cập nhật Phase 1 sau khi đã push commit `Phase 1`. Kiểm tra task và số thứ tự trước khi chạy; script không tự gán nhãn hoặc lọc frame.
+
 1. **Fork và dựng khung nhóm (phút 0–20):**
    - Trưởng nhóm fork repo đề theo đúng mẫu tên `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID` trong [SUBMISSION.md](SUBMISSION.md), để **public**, mời toàn bộ thành viên làm collaborator.
    - Chép 3 tệp `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md` từ `mau/` ra **thư mục gốc**, điền bảng thành viên vào `TEAM.md` (STT `1..n` khớp tên tệp `1.json..n.json`), commit khung ban đầu rồi mọi người clone bằng URL HTTPS của fork nhóm.
