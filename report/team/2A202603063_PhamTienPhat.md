@@ -4,7 +4,7 @@
 
 - Họ tên: Phạm Tiến Phát
 - MSSV: `2A202603063`
-- Email: …
+- Email: `s7phatnm@gmail.com`
 - STT trong nhóm: 5
 - Khúc phụ trách: frame 12–17 (gồm cả hai đầu)
 - Vai trò: Kiểm hướng và kích thước
@@ -28,7 +28,10 @@ Rà hướng và kích thước cuboid tại các frame gối 3, 6, 9, 12 và 17
 
 ## 5. Kết quả thực tế và tự đánh giá
 
-- Công việc đã hoàn thành: …
-- Bài học rút ra: …
+- Công việc đã hoàn thành:
+  - Hoàn thành gán cuboid 3D Phase 1 cho khúc được giao (frame `12–17`, gồm cả hai frame gối `12` và `17`) và xuất đủ `nop_bai/p1/5.json` cùng bản gốc `nop_bai/p1/goc/5.json` (70 cuboid trên 15 đối tượng: 3 `Car`, 1 `Van`, 1 `Truck`, 1 `Cyclist`, 9 `Pedestrian`; 0 vi phạm điều kiện `≤ 40 m` và `≥ 10` điểm LiDAR; kích thước nhất quán theo từng vật và đáy bám mặt đường).
+  - Đã chuẩn bị sẵn bộ Track Phase 2 cho khúc `12–17` (chỉ cần nhận `gid` bàn giao từ Lương Đức Mạnh tại frame `12`, cấp tiếp `gid` mới vào `SO_ID.csv` và bàn giao lại cho Lê Việt Long tại frame `17` là xuất được `nop_bai/p2/5.json` và `nop_bai/p2/goc/5.json`).
+  - Sẵn sàng rà lệch hướng (`> 15°`) và lệch kích thước (`> 15%`) tại các frame gối `3, 6, 9, 12, 17` và kiểm chéo khúc `17–24` của Lê Việt Long ngay khi các thành viên khác đẩy file lên repo.
+- Bài học rút ra: Chuỗi dữ liệu dùng tọa độ world nên khoảng cách `≤ 40 m` phải tính theo vị trí xe ghi hình ở từng frame; đồng thời mặt đất thay đổi cao độ rõ ở các frame `15–17` nên cần bám theo mặt phẳng đất cục bộ và khóa kích thước cố định cho từng vật để không bị lệch khi nối Track qua frame gối.
 
 [Xem quy trình phân công nhóm 6 người](../../PHOI_HOP.md).
