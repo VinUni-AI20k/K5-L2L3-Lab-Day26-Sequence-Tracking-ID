@@ -3,7 +3,7 @@
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
 | P1 – cập nhật bản mới PR #12 | Quang ↔ Dũng | 3 | 15 khối mỗi bên | So với main 76ddd73: không báo thiếu/thừa hoặc khác lớp; còn 11 lệch kích thước >15%, 9 lệch hướng >15°. Các dòng kiểm trước là lịch sử của bản cũ. | Đã cập nhật tệp mới, chưa xác nhận hết khác biệt hoặc kiểm trực quan hoàn tất |
-| P1 – cập nhật bản mới PR #12 | Quang ↔ Trại | 7 | 12 khối mỗi bên | So với main 76ddd73: còn 4 lệch kích thước >15%; không báo thiếu/thừa, khác lớp hoặc lệch hướng. | Giữ quyết định Quang tham chiếu Trại; Dũng xác nhận khi ghép |
+| P1 – chốt frame gối | Quang ↔ Trại | 7 | 12 khối mỗi bên | Còn 4 chênh lệch kích thước >15%; không báo thiếu/thừa, khác lớp hoặc lệch hướng. | Đã đối chiếu; Quang xác nhận hai người thống nhất giữ nguyên box, chấp nhận 4 chênh lệch kích thước và không yêu cầu sửa thêm. Xem quyết định #7 |
 | P1 | Quang → Trại | 7–11 | Các vật đã kiểm | Không phát hiện lỗi qua kiểm chéo | Không cần sửa |
 | P1 – đối chiếu sau ghép | Quang ↔ Trại | 7 | 12 cuboid mỗi bên trong bản hiện tại | Sau P1_Quang_v2.zip còn 5 lệch kích thước >15%; không còn khác biệt thiếu/thừa, lớp hoặc hướng theo phép so tệp. | Quang xác nhận đã sửa theo Trại và chốt giữ box v2, chấp nhận chênh lệch kích thước; chờ Dũng xác nhận khi ghép, chưa ghi hết khác biệt |
 | P1 | Trại → Hương | 11 | Car góc dưới-trái, Pedestrian phía trước id 10 | Thiếu 2 vật có trong ảnh camera và đủ điểm LiDAR (Car thiếu truncated = có) | Chưa |

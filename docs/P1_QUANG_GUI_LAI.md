@@ -18,4 +18,4 @@ Ba Pedestrian trước đây chỉ Dũng gán ở frame 3 hiện đều có cặ
 
 Phép so bằng JavaScript theo thuật toán `tools/ghep.py` (ghép tâm XY gần nhất trong 2 m, kích thước theo mẫu số nhỏ hơn, chênh lệch yaw theo vòng 360°). Chưa chạy ghép toàn nhóm bằng Python hoặc kiểm hình học trên CVAT. Không tự sửa nhãn từ kết quả so tệp.
 
-Quyết định Quang giữ box đã sửa theo Trại ở frame 7 vẫn được ghi trong QUYET_DINH.md. Các ghi nhận kiểm chéo của Dũng trong KIEM_CHEO.md là lượt kiểm trước bản gửi lại; cần Dũng cập nhật sau khi kiểm bản mới. Chưa ghi nhận P1 hết bất đồng.
+Frame 7: Quang xác nhận Quang và Trại đã đối chiếu, thống nhất giữ nguyên box hiện tại, chấp nhận 4 chênh lệch kích thước và không yêu cầu sửa thêm. Đã ghi quyết định #7 trong QUYET_DINH.md và chốt dòng kiểm chéo tương ứng. Đây là kết quả đồng thuận của hai thành viên; phép so tự động vẫn có 4 chênh lệch. Việc ghép cuối và khóa Phase 1 do Dũng thực hiện theo tiến độ chung của nhóm.
