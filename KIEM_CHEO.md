@@ -2,10 +2,23 @@
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
+| 1 | Lê Tuấn Khôi → Nguyễn Viết Quang | 3 | Hai người đi bộ bên trái | Thiếu hai cuboid `Pedestrian`. | Quang đã kiểm tra và sửa theo xác nhận của Khôi |
+| 1 | Lê Tuấn Khôi → Nguyễn Viết Quang | 3 | Người đi xe đạp | Gán nhầm `Pedestrian`; Khôi báo cần là `Cyclist`. | Quang đã kiểm tra và sửa theo xác nhận của Khôi |
+| 1 | Lê Tuấn Khôi ↔ Nguyễn Trường Giang | 7 | Các cuboid tại frame gối | Khôi đã kiểm tra và xác nhận đủ box, đúng kích thước, đáy chạm đất. | Giang có các nhận xét khác ở bảng bên dưới; cần đối chiếu lại |
+
+## Kiểm chéo dữ liệu Phase 2 — Khôi → Giang
+
+Đã đối chiếu `nop_bai/p2/2.json` và `nop_bai/p2/3.json` theo `gid`, lớp, frame và kích thước. Tại frame 7–11, bản Giang không có `gid` trống hoặc trùng trong cùng frame. Sau khi cập nhật kích thước theo P1 frame 7 và trả hai Track về bản gốc do giảm số điểm trong hộp, 16 `gid` chung ở frame 7 khớp lớp, còn `gid=16` lệch kích thước quá 15%. Bản Khôi còn hiển thị thêm xe `gid=3`; Khôi xác nhận xe vẫn nhìn thấy một phần và có ít nhất 10 điểm thuộc xe, nhưng phép đếm thô trong các hộp hiện có cho kết quả khác; cần đối chiếu trực tiếp.
+
+Chi tiết từng `gid`, frame và kích thước cùng hash nguồn nằm ở [kiểm chéo P2 Khôi – Giang](report/qc/kiem_cheo_p2_khoi_giang.md). Đây là kết quả rà JSON; cần xác nhận bằng hình ảnh/point cloud và trao đổi với Giang, QC trước khi kết luận hoặc đóng lỗi. Chưa ghi nhận chủ khúc đã sửa.
+
+Sau khi nhận P2 của Quang, đã đối chiếu frame 3 với Khôi: 17/17 cặp cùng lớp và `gid`; hiện còn 11 cặp lệch kích thước quá 15%. Số liệu và lịch sử kiểm tra ghi trong tài liệu kiểm chéo P2 nói trên; Quang và Khôi cần đối chiếu và chốt kích thước chung.
+
+Khôi chọn chiều dài cyclist `gid=6` là 2,351 m. Bản làm việc P2 của Giang đã đồng bộ kích thước theo frame 7 tại frame 8–12, giữ nguyên bản gốc; P2 của Quang vẫn dùng 1,269 m và cần Quang đối chiếu.
 
 ## Đối chiếu tệp P1 Quang – Khôi
 
-Quang đã xác nhận kiểm chéo với Khôi trong trao đổi. Chưa có mô tả chi tiết kết quả sửa từ hai thành viên.
+Quang đã xác nhận kiểm chéo với Khôi trong trao đổi. Các nhận xét Khôi báo và Quang đã sửa được ghi ở bảng trên; các phát hiện khác bên dưới giữ nguyên trạng thái riêng.
 
 Các dòng dưới do hàm `so_sanh` trong `tools/ghep.py` phát hiện trên `nop_bai/p1/1.json` và `nop_bai/p1/2.json` ở lần đối chiếu ban đầu, trước khi sửa lớp theo review STT5. Cần Quang/Khôi xem camera và point cloud, xác nhận cách xử lý rồi cập nhật trạng thái.
 
