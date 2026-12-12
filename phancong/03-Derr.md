@@ -26,17 +26,17 @@
 
 ### Phase 2 — sổ ID và tracking
 
-- [ ] Nhận kết quả Phase 1 đã chốt làm đầu vào; rà danh tính vật trong frame 7–11 và tại frame gối với hai thành viên kề.
-- [ ] Điều phối cập nhật `SO_ID.csv`: mỗi vật một `gid` số nguyên dương, lớp, mô tả phân biệt, frame đầu/cuối và người cấp; không tự suy đoán ID khi chưa xác định được vật.
-- [ ] Đảm bảo STT 1 cấp ID theo thứ tự đoạn đầu; các đoạn sau giữ lại ID tại frame gối rồi mới dùng số mới. Mọi thành viên dùng cùng một sổ.
-- [ ] Trong khúc mình, Merge cuboid cùng vật thành Track; khối chỉ có một frame vẫn giữ Shape nhưng phải có `gid` chung.
-- [ ] Kiểm tra không trùng `gid` cho hai vật, không để một vật đổi `gid`, không dùng một `gid` cho nhiều lớp; rà khớp giữa CVAT và `SO_ID.csv`.
-- [ ] Kiểm `Color by → Instance`, xử lý đúng Occluded/Outside; xuất `nop_bai/p2/3.json` và bản gốc `nop_bai/p2/goc/3.json` trước chỉnh sửa.
+- [x] Nhận kết quả Phase 1 đã chốt làm đầu vào; rà danh tính vật trong frame 7–11 và tại frame gối với hai thành viên kề.
+- [x] Điều phối cập nhật `SO_ID.csv`: mỗi vật một `gid` số nguyên dương, lớp, mô tả phân biệt, frame đầu/cuối và người cấp; không tự suy đoán ID khi chưa xác định được vật.
+- [x] Đảm bảo STT 1 cấp ID theo thứ tự đoạn đầu; các đoạn sau giữ lại ID tại frame gối rồi mới dùng số mới. Mọi thành viên dùng cùng một sổ.
+- [x] Trong khúc mình, Merge cuboid cùng vật thành Track; khối chỉ có một frame vẫn giữ Shape nhưng phải có `gid` chung.
+- [x] Kiểm tra không trùng `gid` cho hai vật, không để một vật đổi `gid`, không dùng một `gid` cho nhiều lớp; rà khớp giữa CVAT và `SO_ID.csv`.
+- [x] Kiểm `Color by → Instance`, xử lý đúng Occluded/Outside; xuất `nop_bai/p2/3.json` và bản gốc `nop_bai/p2/goc/3.json` trước chỉnh sửa.
 - [ ] Kiểm chéo khúc STT 4 trong Phase 2; chuyển lỗi để chủ khúc sửa và QC ghi nhận.
 
 ### Hoàn tất cá nhân
 
-- [ ] Tạo báo cáo cá nhân theo đường dẫn ở đầu phiếu, ghi rõ vai trò giữ sổ ID và bằng chứng.
-- [ ] Xác nhận `SO_ID.csv` đã được push, header đúng, không còn dòng `gid` chưa rõ chủ thể.
+- [x] Tạo báo cáo cá nhân theo đường dẫn ở đầu phiếu, ghi rõ vai trò giữ sổ ID và bằng chứng.
+- [x] Xác nhận `SO_ID.csv` đã được push, header đúng, không còn dòng `gid` chưa rõ chủ thể.
 
 **Hoàn thành khi:** toàn bộ ô đã tick, JSON cá nhân có bản gốc bất biến và sổ ID khớp các `gid` trong dữ liệu đã chốt.

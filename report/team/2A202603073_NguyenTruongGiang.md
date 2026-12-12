@@ -15,30 +15,33 @@ Phụ trách gán nhãn cuboid 3D (Phase 1) và nối Track/gán `gid` (Phase 2)
 
 ## 3. Đóng góp cụ thể
 
-- **Hiệu chỉnh (frame 0 và 12):** Sổ `QUYET_DINH.md` hiện chưa được nhóm chốt nội dung; trong quá trình rà dữ liệu đã đề xuất bổ sung quy ước chung về chiều dài ước lượng cho xe `Van` (xe buýt/van phía trước chỉ thấy mặt sau trong LiDAR) để thống nhất qua các khúc nối.
-- **Phase 1 (cuboid frame 7–11):** Hoàn thành bộ cuboid 3D chế độ `CUBOID SHAPE` (để trống `gid`, chưa tạo Track) gồm **72 khối** trong `nop_bai/p1/3.json` và lưu nguyên trạng bản gốc cá nhân tại `nop_bai/p1/goc/3.json` (SHA-256: `2cfa478528578a62a0b81b1acc13f88b3390b0ca68c3110604aadc3c3183ed17`):
-  - Phân bố theo frame: frame 7 có **15** khối; frame 8 có **16** khối; frame 9 có **14** khối; frame 10 có **14** khối; frame 11 có **13** khối (tất cả đều trong phạm vi ≤ 40 m, nhìn thấy trong ảnh camera RGB và có ≥ 11 điểm LiDAR trên thân vật).
-  - Các ca biên đã kiểm soát chặt theo `GUIDELINE.md`:
-    - Xe `Car` đỗ thứ 3 lề trái (Mercedes SLK, `x≈31.65, y≈6.30`): tại frame 7 chỉ có 8–9 điểm LiDAR (< 10 điểm) nên không gán; gán đầy đủ từ frame 8 (24 điểm) đến frame 11 (72 điểm).
-    - Xe `Car` đỗ thứ 4 lề trái (`x≈40.0, y≈6.15`): cách xe ghi hình 32,7–35,5 m, thấy rõ trên RGB giữa xe SLK và xe VW T4 với 36 / 17 / 16 / 12 điểm LiDAR nên gán ở frame 7–10 (`occlusion=2`); dừng ở frame 11 khi bị che chỉ còn 7 điểm (< 10).
-    - Nhóm người đi bộ phía trước trên vỉa hè phải: 2 người ngoài cùng (`y≈−7.5` và `y≈−8.3`) đã ra khỏi mép phải ảnh RGB từ trước frame 7 nên không gán; 2 người kế tiếp (`y≈−6.7` và `y≈−6.1`) được đánh dấu `truncated=có` ở mép phải và dừng lần lượt sau frame 8 và frame 9 ngay khi rời khỏi ảnh RGB.
-    - Người đi bộ giữa vỉa hè phải (`x≈21.4..22.6, y≈−9.15`): gán ở frame 7, 8, 10, 11 (11 / 11 / 105 / 96 điểm); tại frame 9 bị thân cây che chỉ còn 3 điểm LiDAR (< 10) nên không gán khối Phase 1 (dự kiến xử lý nội suy `Occluded` khi nối Track ở Phase 2).
+- **Hiệu chỉnh (frame 0 và 12):** Ghi nhận trạng thái `QUYET_DINH.md` đã chốt mốc khóa Phase 1 (`phase-1`, `PHASE1_LOCK.md`); đã nêu rõ trong biên bản đề xuất chốt chiều dài chuẩn xe `Van` và đổi nốt lớp `Truck → Car` ở frame 0–2 cho xe VW T4 (`gid=4`) trên Phase 2 để tránh lỗi `một gid có nhiều lớp`.
+- **Phase 1 (cuboid frame 7–11 — đã khóa tại tag `phase-1`, giữ nguyên trạng):** Hoàn thành bộ cuboid 3D chế độ `CUBOID SHAPE` (để trống `gid`, chưa tạo Track) gồm **72 khối** trong `nop_bai/p1/3.json` và lưu nguyên trạng bản gốc cá nhân tại `nop_bai/p1/goc/3.json` (SHA-256: `2cfa478528578a62a0b81b1acc13f88b3390b0ca68c3110604aadc3c3183ed17`):
+  - Phân bố theo frame: frame 7 có **15** khối; frame 8 có **16** khối; frame 9 có **14** khối; frame 10 có **14** khối; frame 11 có **13** khối (tất cả đều ≤ 40 m, nhìn thấy trên ảnh RGB và có ≥ 11 điểm LiDAR trên thân vật).
+  - Xử lý chặt các ca biên: xe SLK (`x≈31.65, y≈6.30`) gán từ frame 8 (24 điểm) do frame 7 chỉ có 8–9 điểm; xe đỗ thứ 4 (`x≈40.0, y≈6.15`) gán ở frame 7–10 (36 → 12 điểm, `occlusion=2`) và dừng ở frame 11 khi còn 7 điểm; 2 người đi bộ bên phải ngoài khung RGB (`y≈−7.5`, `y≈−8.3`) không gán; người đi bộ giữa vỉa hè phải (`y≈−9.15`) dừng ở frame 9 do bị thân cây chắn chỉ còn 3 điểm LiDAR.
 - **Kiểm chéo & sửa lỗi (kiểm khúc STT 4 frame 11–16; đối chiếu frame gối 7 và 11):**
-  - Kiểm tra toàn bộ 6 frame (11–16) của `nop_bai/p1/4.json` trên point cloud và RGB, ghi **9 mục phát hiện cụ thể** cho cặp `3 → 4` vào `KIEM_CHEO.md` (gồm: 2 khối `Pedestrian` ở frame 16 bị giữ nguyên tọa độ từ frame 11 chứa 0 điểm LiDAR; 1 `Pedestrian` ngược hướng 180° ở frame 16; 3 `Pedestrian` ở frame 11 nổi đáy ~22–24 cm; xe VW T4 rộng 2,14–2,22 m quá phần thân không gương; lỗi `truncated`/`occlusion` ở frame 11–16; `Pedestrian` vỉa hè trái ở frame 15 ngắn đột ngột còn 1,37 m; đề nghị rà xe SLK còn 34 điểm ở frame 16 và thống nhất chiều dài xe `Van`).
-  - Đối chiếu frame gối 7 với `2.json` và frame gối 11 với `4.json` bằng `tools/ghep.py`, ghi rõ 3 mục cần xác nhận tại frame 7 vào `KIEM_CHEO.md` (2 người đi bộ đã rời khung RGB bên phải trong `2.json`, xe đỗ thứ 4 ở `x≈40.0` và 2 khối `Pedestrian` nổi đáy trong `2.json`). Chờ phản hồi xác nhận từ STT 2 và STT 4 trước khi cập nhật bản làm việc (giữ nguyên `goc/3.json`).
-- **Phase 2 (tracking frame 7–11 & quản lý `SO_ID.csv`):** Đã kiểm tra `SO_ID.csv` ở thư mục gốc đúng cột tiêu đề (`gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap`). Hiện tại cả nhóm chưa chốt `nop_bai/p1/nhom.json` và chưa bắt đầu Phase 2 nên chưa tạo `nop_bai/p2/3.json` và chưa điền các dòng `gid` vào `SO_ID.csv` (tránh tự suy đoán ID trước khi STT 1 cấp ID đoạn 0–3).
+  - Kiểm tra đủ 6 frame (11–16) của `nop_bai/p1/4.json` trên point cloud và RGB, ghi **9 phát hiện cụ thể** cho cặp `3 → 4` vào `KIEM_CHEO.md` (gồm: 2 khối `Pedestrian` ở frame 16 giữ nguyên tọa độ từ frame 11 chứa 0 điểm LiDAR; 1 `Pedestrian` ngược hướng 180° ở frame 16; 3 `Pedestrian` ở frame 11 nổi đáy ~22–24 cm; xe VW T4 rộng 2,14–2,22 m; lỗi `truncated`/`occlusion` ở frame 11–16; `Pedestrian` frame 15 ngắn còn 1,37 m; xe SLK còn 34 điểm ở frame 16 và chiều dài xe `Van`).
+  - Đối chiếu frame gối 7 với `2.json` và frame gối 11 với `4.json` bằng `tools/ghep.py`, ghi rõ 3 mục cần xác nhận tại frame 7 vào `KIEM_CHEO.md`.
+- **Phase 2 (tracking frame 7–11 & quản lý `SO_ID.csv`):**
+  - Lập và điền đầy đủ sổ [SO_ID.csv](../../SO_ID.csv) gồm **18 vật thể thực (`gid` 1–18)** phủ toàn bộ chuỗi 0–24 từ `nop_bai/p1/nhom.json` đã khóa: 17 vật đầu từ frame 0 (`nguoi_cap=1`) và 1 vật mới ở khúc 3 (`gid=18`, xe hatchback tối màu đỗ thứ 4 lề trái sau SLK, `frame_dau=8, frame_cuoi=24, nguoi_cap=3`).
+  - Xây dựng bộ tracking Phase 2 từ đúng `nop_bai/p1/nhom.json` đã khóa cho khúc frame **7–11**, lưu tại `nop_bai/p2/3.json` và sao lưu nguyên trạng bản gốc tại `nop_bai/p2/goc/3.json` (SHA-256: `76909cbc2a73882f2d54a350a14669c7a5994654f5b39f816a4444cbf82b2763`):
+    - Gồm **16 `CUBOID TRACK`** (`gid` 1–9, 12–18) và **2 `CUBOID SHAPE` 1-frame** (`gid=10` và `gid=11` chỉ xuất hiện ở frame gối 7 trong khúc 7–11, giữ Shape kèm `gid` đúng hướng dẫn để `tools/ghep.py --track` tự nối với Track của STT 2).
+    - Xử lý đúng `Occluded` cho `gid=12` (người đi bộ giữa vỉa hè phải bị thân cây che tại frame 9, nội suy khít giữa frame 8 và 10 với `occluded=true`) và đặt `Outside` tại frame đầu tiên vật rời khỏi vùng/khúc (`gid=9` ở frame 9, `gid=8` ở frame 10, `gid=18` ở frame 11, các Track còn lại ngắt sạch sau frame 11).
+    - Kiểm thử ghép thử `--track` 5 thành viên bằng `tools/ghep.py` đạt **18 Track liên tục, 0 lỗi `gid` / lớp / trùng khối**.
+  - Kiểm chéo Phase 2 khúc STT 4 (`3 → 4`): chờ STT 4 đẩy `nop_bai/p2/4.json` lên repo để kiểm tra và ghi biên bản bổ sung vào `KIEM_CHEO.md`.
 
 ## 4. Bằng chứng
 
-- Bản gốc cá nhân Phase 1: `nop_bai/p1/goc/3.json` (72 khối, frame 7–11)
-- Bản làm việc Phase 1: `nop_bai/p1/3.json` (trùng khớp byte-for-byte với `goc/3.json` trước khi nhận sửa kiểm chéo)
-- Biên bản kiểm chéo & đối chiếu frame gối: `KIEM_CHEO.md` (mục `3 → 4` và đối chiếu frame gối 7, 11)
-- Sổ ID đã khởi tạo đúng tiêu đề: `SO_ID.csv`
+- Bản gốc cá nhân Phase 1 (khóa tại tag `phase-1`): `nop_bai/p1/goc/3.json` (72 khối, frame 7–11)
+- Bản làm việc Phase 1 (khóa tại tag `phase-1`): `nop_bai/p1/3.json`
+- Bản gốc cá nhân Phase 2: `nop_bai/p2/goc/3.json` (16 Track + 2 Shape 1-frame, đủ `gid` 1–18 trong frame 7–11)
+- Bản làm việc Phase 2: `nop_bai/p2/3.json` (khớp byte-for-byte với `nop_bai/p2/goc/3.json` trước khi nhận sửa kiểm chéo)
+- Sổ ID toàn nhóm (18 dòng `gid` 1–18): `SO_ID.csv`
+- Biên bản kiểm chéo & đối chiếu: `KIEM_CHEO.md`
 - Phiếu công việc cá nhân: `phancong/03-Derr.md`
-- Phase 2 (`nop_bai/p2/3.json`, `nop_bai/p2/goc/3.json` và nội dung `SO_ID.csv`): chưa thực hiện do đang chờ nhóm chốt mốc `Phase 1`
 
 ## 5. Tự đánh giá và bài học rút ra
 
-- Việc đối chiếu đồng thời ảnh RGB và đám điểm LiDAR trên đủ ba hình chiếu (Top, Side, Front) rất quan trọng: chỉ nhìn point cloud dễ gán nhầm các vật đã đi ra ngoài mép ảnh camera (như 2 người đi bộ bên phải ở frame 7) hoặc đặt sai thuộc tính `truncated`/`occlusion`.
-- Cao độ mặt đường và mặt vỉa hè trái/phải chênh nhau (vỉa hè trái cao hơn mặt đường khoảng 8–10 cm, đồng thời mặt đường đổi độ cao rõ từ frame 14–16), nên cần kiểm tra riêng mặt đất cục bộ dưới từng vật để đáy khối không bị nổi hoặc chìm.
-- Với xe có gương chiếu hậu nhô ra (như VW T4) và vật bị che một phần hoặc bị thân cây chắn LiDAR, cần tách phần thân chính khỏi điểm gương và kiểm đếm sát ngưỡng ≥ 10 điểm LiDAR để đồng nhất giữa Phase 1 và Phase 2.
+- Đối chiếu đồng thời ảnh RGB và point cloud trên cả 3 hình chiếu (Top, Side, Front) giúp loại bỏ lỗi gán vật đã rời mép ảnh camera, tách phần gương chiếu hậu khỏi thân xe và đặt đáy khối chính xác theo từng mặt đường/vỉa hè.
+- Ở Phase 2, việc lập danh mục `SO_ID.csv` thống nhất theo vật thể thực trên toàn bộ 25 frame giúp tránh đứt Track khi vật bị che tạm thời (như `gid=3` bị che ở 4–7 & 16–20, `gid=12` bị thân cây che ở frame 9, `gid=18` bị xe VW T4 che ở 11–17) và giúp các khối 1-frame ở biên (`gid=10`, `gid=11` tại frame 7) ghép khớp trơn tru qua `tools/ghep.py --track`.
+- Giữ nghiêm bản gốc trong `nop_bai/p1/goc/` và `nop_bai/p2/goc/`, không chỉnh sửa `nop_bai/p1/` sau mốc khóa `phase-1`, giúp đối chiếu lịch sử và tính điểm cá nhân minh bạch.
