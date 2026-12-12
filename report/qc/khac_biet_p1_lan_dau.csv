@@ -1,0 +1,26 @@
+﻿frame,nguoi,van_de,lop,gid,x,y
+3,1-2,chỉ người 1 gán,Car,,31.9,6.3
+3,1-2,kích thước lệch quá 15%,Pedestrian,,12.9,-5.0
+3,1-2,kích thước lệch quá 15%,Pedestrian,,35.2,-5.3
+3,1-2,kích thước lệch quá 15%,Pedestrian,,12.7,-6.0
+3,1-2,kích thước lệch quá 15%,Pedestrian,,35.1,-4.6
+3,1-2,kích thước lệch quá 15%,Pedestrian,,21.5,8.0
+3,1-2,kích thước lệch quá 15%,Pedestrian,,21.5,8.7
+3,1-2,kích thước lệch quá 15%,Pedestrian,,35.1,-3.8
+3,1-2,khác lớp: Truck / Car,Truck,,38.4,3.7
+7,2-3,chỉ người 2 gán,Pedestrian,,13.7,-8.3
+7,2-3,chỉ người 2 gán,Pedestrian,,14.2,-7.5
+7,2-3,chỉ người 3 gán,Car,,40.0,6.2
+7,2-3,kích thước lệch quá 15%,Pedestrian,,33.6,-3.8
+7,2-3,kích thước lệch quá 15%,Pedestrian,,33.8,-4.6
+11,3-4,kích thước lệch quá 15%,Pedestrian,,32.6,-5.3
+11,3-4,kích thước lệch quá 15%,Car,,31.2,3.5
+11,3-4,kích thước lệch quá 15%,Pedestrian,,32.5,-3.8
+16,4-5,kích thước lệch quá 15%,Pedestrian,,30.6,-4.8
+16,4-5,kích thước lệch quá 15%,Pedestrian,,30.6,-4.1
+16,4-5,hướng lệch quá 15 độ,Pedestrian,,30.6,-4.1
+16,4-5,kích thước lệch quá 15%,Car,,26.3,3.9
+16,4-5,kích thước lệch quá 15%,Car,,23.4,6.5
+16,4-5,kích thước lệch quá 15%,Pedestrian,,23.6,8.6
+16,4-5,kích thước lệch quá 15%,Pedestrian,,23.7,8.0
+16,4-5,kích thước lệch quá 15%,Van,,38.7,0.5
