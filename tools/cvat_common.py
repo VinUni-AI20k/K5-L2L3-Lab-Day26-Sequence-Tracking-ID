@@ -14,7 +14,7 @@ MEMBERS = {
     2: ("Lê Tuấn Khôi", "3–7"),
     3: ("Nguyễn Trường Giang", "7–11"),
     4: ("Phạm Đức Manh", "11–16"),
-    5: ("Bùi Thị Trường", "16–24"),
+    5: ("Bùi Thị Thường", "16–24"),
 }
 
 
