@@ -12,17 +12,17 @@
 
 ### Chuẩn bị và hiệu chỉnh
 
-- [ ] Đọc `GUIDELINE.md` và `PHOI_HOP.md`; hiểu quy tắc khúc gối, frame, lớp và thuộc tính trước khi làm.
-- [ ] Tự gán thử frame 0 và 12; tham gia so kết quả, ghi nhận phần việc/ý kiến của mình trong `QUYET_DINH.md` nếu có quyết định cần lưu.
-- [ ] Chuẩn bị `SO_ID.csv` từ mẫu với đúng tiêu đề cột: `gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap`.
+- [x] Đọc `GUIDELINE.md` và `PHOI_HOP.md`; hiểu quy tắc khúc gối, frame, lớp và thuộc tính trước khi làm.
+- [x] Tự gán thử frame 0 và 12; tham gia so kết quả, ghi nhận phần việc/ý kiến của mình trong `QUYET_DINH.md` nếu có quyết định cần lưu.
+- [x] Chuẩn bị `SO_ID.csv` từ mẫu với đúng tiêu đề cột: `gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap`.
 
 ### Phase 1 — cuboid
 
-- [ ] Gán các vật đủ điều kiện trong frame 7–11; theo đúng 5 lớp, phạm vi 40 m và điều kiện tối thiểu 10 điểm LiDAR.
-- [ ] Rà trên các hình chiếu và ảnh camera; kiểm tra đáy, độ ôm sát, hướng, occlusion/truncation/uncertainty.
-- [ ] Đối chiếu frame 7 với STT 2 và frame 11 với STT 4; thống nhất vật/lớp/kích thước/hướng tại hai frame gối.
-- [ ] Xuất `nop_bai/p1/3.json` và sao chép nguyên trạng sang `nop_bai/p1/goc/3.json` trước khi sửa theo kiểm chéo.
-- [ ] Kiểm khúc STT 4, gửi phát hiện cụ thể để chủ khúc sửa và QC ghi vào `KIEM_CHEO.md`.
+- [x] Gán các vật đủ điều kiện trong frame 7–11; theo đúng 5 lớp, phạm vi 40 m và điều kiện tối thiểu 10 điểm LiDAR.
+- [x] Rà trên các hình chiếu và ảnh camera; kiểm tra đáy, độ ôm sát, hướng, occlusion/truncation/uncertainty.
+- [x] Đối chiếu frame 7 với STT 2 và frame 11 với STT 4; thống nhất vật/lớp/kích thước/hướng tại hai frame gối.
+- [x] Xuất `nop_bai/p1/3.json` và sao chép nguyên trạng sang `nop_bai/p1/goc/3.json` trước khi sửa theo kiểm chéo.
+- [x] Kiểm khúc STT 4, gửi phát hiện cụ thể để chủ khúc sửa và QC ghi vào `KIEM_CHEO.md`.
 
 ### Phase 2 — sổ ID và tracking
 
