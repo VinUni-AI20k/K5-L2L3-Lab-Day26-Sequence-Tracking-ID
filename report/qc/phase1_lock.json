@@ -1,0 +1,66 @@
+{
+  "phase": 1,
+  "branch": "2A2-26",
+  "tag": "phase-1",
+  "commit_message": "Phase 1",
+  "data_base_commit": "78bcfa73ceea3b78053d84dc5f26a6a478402779",
+  "created_at_utc": "2026-12-12T12:12:00.790394+00:00",
+  "shapes": 303,
+  "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "structural_check": {
+    "errors": 0,
+    "warnings": [
+      "Quang_P1.zip is ignored by Git"
+    ]
+  },
+  "open_csv_qc_rows": 24,
+  "open_qc_by_frame": {
+    "3": 8,
+    "7": 5,
+    "11": 3,
+    "16": 8
+  },
+  "lock_authorization": "Quang explicitly requested locking the current Phase 1 snapshot in this conversation.",
+  "classroom_deadline_verified": false,
+  "files_sha256": {
+    "nop_bai/p1/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nop_bai/p1/1.json": "a5c78c0e7c216fd6118e497cc44216655b03d978f5dfc69ff86f12f81c5f1fd7",
+    "nop_bai/p1/2.json": "9bd155a8948e3f0cf3b9528415ad7252de16f2d50b781cb152fcc9f0b42bdab8",
+    "nop_bai/p1/3.json": "2cfa478528578a62a0b81b1acc13f88b3390b0ca68c3110604aadc3c3183ed17",
+    "nop_bai/p1/4.json": "e757d072e304825ad878eedaebc06f4a70c373aca12d29202a8639747813ffbd",
+    "nop_bai/p1/5.json": "3ff636be80a6ac463a8a1103b9b23b9e5a8c4978da90e9a5800a78dbc9b12e44",
+    "nop_bai/p1/goc/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nop_bai/p1/goc/1.json": "38b3723cf6ca76554b8e006d7ba3e91bc34951c2947948ef3912c12cca5b6abf",
+    "nop_bai/p1/goc/2.json": "c11c645ef02ff5b552038c18f8511d5f2a33a3e09aab4c0cc02cc39d3d72502a",
+    "nop_bai/p1/goc/3.json": "2cfa478528578a62a0b81b1acc13f88b3390b0ca68c3110604aadc3c3183ed17",
+    "nop_bai/p1/goc/4.json": "e757d072e304825ad878eedaebc06f4a70c373aca12d29202a8639747813ffbd",
+    "nop_bai/p1/goc/5.json": "3ff636be80a6ac463a8a1103b9b23b9e5a8c4978da90e9a5800a78dbc9b12e44",
+    "nop_bai/p1/nhom.json": "0fec358524a7281f39f8fd212bd066fb18d981de276d85ce9375b1e36b24a644"
+  }
+}

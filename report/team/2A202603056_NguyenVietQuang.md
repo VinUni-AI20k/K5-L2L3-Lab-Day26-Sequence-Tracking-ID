@@ -1,6 +1,6 @@
 # Báo cáo cá nhân — Nguyễn Viết Quang — 2A202603056
 
-**Trạng thái:** báo cáo tiến độ P1; đang xử lý QC, chưa chốt P1 và chưa làm P2. Nội dung dưới tổng hợp các hiện vật trong repo và xác nhận của Quang; Quang cần kiểm tra, bổ sung tự đánh giá sau khi hoàn tất bài.
+**Trạng thái:** P1 đã khóa theo yêu cầu Quang bằng commit `Phase 1`/tag `phase-1`, còn 24 dòng QC mở; chưa làm P2. Nội dung dưới tổng hợp các hiện vật trong repo và xác nhận của Quang; Quang cần kiểm tra, bổ sung tự đánh giá sau khi hoàn tất bài.
 
 ## 1. Thông tin thành viên
 
@@ -22,7 +22,7 @@ Gán cuboid P1 và tracking P2 cho frame 0–3; kiểm chéo khúc Khôi 3–7, 
 - **Kiểm chéo:** Quang xác nhận đã kiểm với Khôi. Đối chiếu hai bản tệp ban đầu cho 9 cảnh báo ở frame 3. Đã nhận thêm review STT5 cho frame 0/3 trong `KIEM_CHEO.md`.
 - **Sửa theo review:** đã áp dụng đúng nhận xét STT5: khối frame 3 tại x≈38.4/y≈3.7 m đổi lớp Truck → Car ở bản làm việc. Tọa độ, kích thước, hướng và bản gốc không đổi. Các chỉnh sửa hình học khác còn chờ chủ khúc thao tác trên CVAT.
 - **Ghép nhóm P1:** đã có đủ 10 JSON cá nhân; ghép đúng thứ tự STT 1–5 thành 303 Shape trên đủ 25 frame. Lần ghép đầu có 25 dòng bất đồng, lần hiện tại còn 24 dòng; đây chưa phải kết quả QC cuối.
-- **P2:** chưa tạo Track, chưa cấp `gid`; đang chờ chốt P1.
+- **P2:** chưa tạo Track, chưa cấp `gid`; P1 đã khóa theo yêu cầu, P2 chưa thực hiện.
 
 ## 4. Bằng chứng
 
@@ -35,5 +35,5 @@ Gán cuboid P1 và tracking P2 cho frame 0–3; kiểm chéo khúc Khôi 3–7, 
 ## 5. Phần cần hoàn tất và tự đánh giá
 
 - Xử lý các nhận xét còn mở của STT5, các chênh lệch với Khôi và xác nhận lại trên CVAT.
-- Cùng nhóm chốt hình học/thuộc tính tại các biên, sau đó ghép và chốt mốc P1.
+- Giữ nguyên snapshot P1 đã khóa; đối chiếu các nhận xét còn mở khi hoàn thiện dữ liệu P2 và ghi đúng trạng thái từng phase.
 - Hoàn tất tracking P2, bổ sung kết quả và tự đánh giá cá nhân từ trải nghiệm thực tế. Hiện chưa ghi nhận phần tự đánh giá cuối của Quang.

@@ -71,3 +71,7 @@ Nguồn đối chiếu: `3.json` SHA-256 `2cfa478528578a62a0b81b1acc13f88b3390b0
 | 16 | Manh / Thường | 8 |
 
 Chi tiết tại [CSV hiện tại](report/qc/khac_biet_p1_hien_tai.csv), số liệu ban đầu tại [CSV lần đầu](report/qc/khac_biet_p1_lan_dau.csv). Các nhận xét kiểm chéo trực quan ngoài CSV (đáy, điểm LiDAR, thuộc tính) vẫn phải xử lý riêng theo các bảng phía trên.
+
+## Khóa snapshot P1 theo yêu cầu Quang
+
+Mốc `Phase 1`/tag `phase-1` giữ nguyên bản ghép 303 Shape và **24 dòng CSV còn mở**. Các dòng đang chờ xác nhận phía trên không được tự đóng khi khóa. Từ đây giữ nguyên `nop_bai/p1/`; nếu tiếp tục chỉnh khi làm P2, ghi nhận ở Phase 2 và lưu `nop_bai/p2/`. Chưa xác nhận được mốc push trước phút 130.

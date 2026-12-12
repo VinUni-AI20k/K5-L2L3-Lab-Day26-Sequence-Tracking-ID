@@ -1,6 +1,6 @@
 # Báo cáo nhóm — Day 26 — T12
 
-**Trạng thái:** báo cáo tiến độ P1, chưa phải bản nộp cuối. Các số liệu dưới lấy từ JSON và CSV hiện có; Manh và các thành viên xác nhận/bổ sung phần kết luận sau khi xử lý QC.
+**Trạng thái:** snapshot P1 đã khóa theo yêu cầu Quang tại commit `Phase 1`/tag `phase-1`, vẫn còn 24 chênh lệch QC; P2 chưa thực hiện, chưa phải báo cáo cuối. Các số liệu dưới lấy từ JSON và CSV hiện có; Manh và các thành viên xác nhận/bổ sung phần kết luận sau khi xử lý QC.
 
 ## 1. Thông tin nhóm
 
@@ -29,8 +29,8 @@ Các tệp cá nhân có frame gối nên tổng Shape cá nhân không bằng s
 
 | Phase | Số dòng lần ghép đầu | Số dòng hiện tại | Trạng thái |
 |---|---:|---:|---|
-| P1 | 25 | 24 | Đã sửa một khác biệt lớp theo review; chưa chốt QC |
-| P2 | Chưa thực hiện | Chưa thực hiện | Chờ chốt P1 |
+| P1 | 25 | 24 | Đã sửa một khác biệt lớp theo review; khóa snapshot với 24 dòng còn mở |
+| P2 | Chưa thực hiện | Chưa thực hiện | P1 đã khóa; chưa làm P2 |
 
 P1 hiện còn 19 dòng lệch kích thước >15%, 4 dòng chỉ một bên gán vật và 1 dòng lệch hướng >15°. Phân bố theo frame gối: frame 3 còn 8 dòng, frame 7 có 5 dòng, frame 11 có 3 dòng, frame 16 có 8 dòng.
 
@@ -59,4 +59,4 @@ Chi tiết và trạng thái cuối của từng người theo [TEAM.md](../../T
 - Xử lý 24 chênh lệch biên và các nhận xét hình học/thuộc tính trong biên bản; rà đủ 25 frame trên CVAT.
 - Bổ sung đồng thuận frame 0/12 và kích thước Van; ghi người xác nhận, frame/vật và lý do chốt.
 - Xuất lại JSON sau sửa trước khi ghép lại; lưu CSV lần đầu và lần cuối riêng để tránh mất số liệu.
-- Chốt P1, thực hiện tracking/gán `gid`, ghép và kiểm P2; hoàn thiện báo cáo cá nhân, báo cáo nhóm và nộp LMS.
+- P1 đã khóa theo yêu cầu; tiếp tục tracking/gán `gid`, ghép và kiểm P2; hoàn thiện báo cáo cá nhân, báo cáo nhóm và nộp LMS.
