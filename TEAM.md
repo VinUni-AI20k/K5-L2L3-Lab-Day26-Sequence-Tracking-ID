@@ -1,10 +1,10 @@
-# Team
+﻿# Team
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Tên nhóm: Nhóm 01
+- Lớp / Level: K5-L23
+- Repo nhóm: `K5-L2L3-Lab-Day26-NguyenTanDung-2A202603031-Sequence-Tracking-ID`
 
 ## Thành viên
 
@@ -12,12 +12,11 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | ...    | ...  | ...   | 0–4          | Trưởng nhóm |
-|   2 | ...    | ...  | ...   | 4–9          | Giữ guideline |
-|   3 | ...    | ...  | ...   | 9–15         | Giữ sổ ID |
-|   4 | ...    | ...  | ...   | 15–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
-
-*(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
+| 1 | Nguyễn Tấn Dũng | 2A202603031 | | 0–3 | Trưởng nhóm |
+| 2 | Ngô Thị Minh Quang | 2A202603146 | | 3–7 | Giữ guideline |
+| 3 | Bùi Kim Trại | 2A202603176 | | 7–11 | Giữ sổ ID |
+| 4 | Hoàng Thu Hương | 2A202603143 | | 11–16 | QC |
+| 5 | Nguyễn Trọng Hùng | 2A202603147 | | 16–24 | Viết báo cáo và kiểm hướng/kích thước |
 
 ## Cá nhân
 
