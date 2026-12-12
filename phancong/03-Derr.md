@@ -32,7 +32,9 @@
 - [x] Trong khúc mình, Merge cuboid cùng vật thành Track; khối chỉ có một frame vẫn giữ Shape nhưng phải có `gid` chung.
 - [x] Kiểm tra không trùng `gid` cho hai vật, không để một vật đổi `gid`, không dùng một `gid` cho nhiều lớp; rà khớp giữa CVAT và `SO_ID.csv`.
 - [x] Kiểm `Color by → Instance`, xử lý đúng Occluded/Outside; xuất `nop_bai/p2/3.json` và bản gốc `nop_bai/p2/goc/3.json` trước chỉnh sửa.
-- [ ] Kiểm chéo khúc STT 4 trong Phase 2; chuyển lỗi để chủ khúc sửa và QC ghi nhận.
+
+  Đã xử lý phản hồi kiểm chéo P2 từ Khôi (`report/qc/kiem_cheo_p2_khoi_giang.md`) trên `nop_bai/p2/3.json` (ổn định kích thước toàn bộ 16 Track, bổ sung `gid=3` F7 `occluded=true`, sửa chiều cao chạm vỉa hè `gid=15`/`gid=16`, kiểm `gid=6`/`gid=12`), giữ nguyên bản gốc `nop_bai/p2/goc/3.json`, và hoàn tất rà `gid` trên `p2/1.json`, `p2/2.json`, `p2/3.json` (ghi vào `KIEM_CHEO.md`).
+- [ ] Kiểm chéo khúc STT 4 trong Phase 2; chuyển lỗi để chủ khúc sửa và QC ghi nhận. (Chờ STT 4 đẩy `nop_bai/p2/4.json` lên repo.)
 
 ### Hoàn tất cá nhân
 
