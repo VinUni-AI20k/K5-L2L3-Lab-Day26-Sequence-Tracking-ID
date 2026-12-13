@@ -1,16 +1,16 @@
-﻿gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
-1,Car,"F3: X=15.66 Y=6.08",0,3,Dung
-2,Car,"F3: X=23.91 Y=6.19",0,3,Dung
-3,Cyclist,"F3: X=26.53 Y=4.18",0,3,Dung
-4,Van,"F3: X=38.58 Y=3.43",0,3,Dung
-5,Pedestrian,"F3: X=21.62 Y=8.57",0,3,Dung
-6,Pedestrian,"F3: X=21.55 Y=8.05",0,3,Dung
-7,Pedestrian,"F3: X=34.88 Y=-3.70",0,3,Dung
-8,Pedestrian,"F3: X=35.17 Y=-4.75",0,3,Dung
-9,Pedestrian,"F3: X=35.09 Y=-5.31",0,3,Dung
-10,Pedestrian,"F3: X=20.36 Y=-9.25",0,3,Dung
-11,Pedestrian,"F3: X=12.98 Y=-5.01",0,3,Dung
-12,Pedestrian,"F3: X=12.86 Y=-6.85",0,3,Dung
-13,Pedestrian,"F3: X=12.85 Y=-7.53",0,3,Dung
-14,Pedestrian,"F3: X=12.32 Y=-8.23",0,3,Dung
-15,Pedestrian,"F3: X=12.74 Y=-5.97",0,3,Dung
+﻿"gid","lop","mo_ta","frame_dau","frame_cuoi","nguoi_cap"
+"1","Car","F3: X=15.66 Y=6.08; F7: X=15.7 Y=6.17","0","7","Dung"
+"2","Car","F3: X=23.91 Y=6.19; F7: X=23.64 Y=6.09","0","7","Dung"
+"3","Cyclist","F3: X=26.53 Y=4.18; F7: X=22.22 Y=4.12","0","7","Dung"
+"4","Van","F3: X=38.58 Y=3.43; F7: X=34.63 Y=3.62","0","7","Dung"
+"5","Pedestrian","F3: X=21.62 Y=8.57; F7: X=22.75 Y=8.62","0","7","Dung"
+"6","Pedestrian","F3: X=21.55 Y=8.05; F7: X=22.71 Y=7.99","0","7","Dung"
+"7","Pedestrian","F3: X=34.88 Y=-3.70; F7: X=33.68 Y=-3.8","0","7","Dung"
+"8","Pedestrian","F3: X=35.17 Y=-4.75; F7: X=33.96 Y=-4.56","0","7","Dung"
+"9","Pedestrian","F3: X=35.09 Y=-5.31; F7: X=33.83 Y=-5.19","0","7","Dung"
+"10","Pedestrian","F3: X=20.36 Y=-9.25","0","6","Dung"
+"11","Pedestrian","F3: X=12.98 Y=-5.01; F7: X=14.41 Y=-5.07","0","7","Dung"
+"12","Pedestrian","F3: X=12.86 Y=-6.85; F7: X=14.13 Y=-6.77","0","7","Dung"
+"13","Pedestrian","F3: X=12.85 Y=-7.53","0","6","Dung"
+"14","Pedestrian","F3: X=12.32 Y=-8.23","0","5","Dung"
+"15","Pedestrian","F3: X=12.74 Y=-5.97; F7: X=14.14 Y=-6.12","0","7","Dung"

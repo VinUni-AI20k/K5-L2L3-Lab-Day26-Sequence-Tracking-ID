@@ -2,6 +2,7 @@
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
+| P2 – bàn giao trước kiểm chéo | Quang → Trại | 3–7, bàn giao F7 | 15 Track, gid 1–15; F7 có 12 vật | Đã kiểm cấu trúc, đủ mã, không trùng, không còn Shape lẻ trong khúc; bảng nhận F7 tại docs/P2_QUANG_BAN_GIAO_F7.md và docs/P2_QUANG_F7.csv | Đã lưu bản gốc trước kiểm chéo; chưa xác nhận kiểm chéo trực quan hoàn tất |
 | P1 – cập nhật bản mới PR #12 | Quang ↔ Dũng | 3 | 15 khối mỗi bên | So với main 76ddd73: không báo thiếu/thừa hoặc khác lớp; còn 11 lệch kích thước >15%, 9 lệch hướng >15°. Các dòng kiểm trước là lịch sử của bản cũ. | Đã cập nhật tệp mới, chưa xác nhận hết khác biệt hoặc kiểm trực quan hoàn tất |
 | P1 – chốt frame gối | Quang ↔ Trại | 7 | 12 khối mỗi bên | Còn 4 chênh lệch kích thước >15%; không báo thiếu/thừa, khác lớp hoặc lệch hướng. | Đã đối chiếu; Quang xác nhận hai người thống nhất giữ nguyên box, chấp nhận 4 chênh lệch kích thước và không yêu cầu sửa thêm. Xem quyết định #7 |
 | P1 | Quang → Trại | 7–11 | Các vật đã kiểm | Không phát hiện lỗi qua kiểm chéo | Không cần sửa |
