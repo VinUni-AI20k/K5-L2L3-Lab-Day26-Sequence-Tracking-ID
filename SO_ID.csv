@@ -1,0 +1,21 @@
+gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Pedestrian,"người áo trắng quần đen, nhóm đi bộ lề phải gần xe",0,12,1
+2,Pedestrian,"người áo khoác nâu sẫm, nhóm đi bộ lề phải",0,9,1
+3,Pedestrian,"người tóc dài áo nâu, nhóm đi bộ lề phải",0,7,1
+4,Pedestrian,"người áo xám xanh đeo túi, nhóm đi bộ lề phải",0,6,1
+5,Pedestrian,"người áo sẫm ngoài cùng bên phải nhóm, ra khỏi ảnh từ frame 5",0,4,1
+6,Pedestrian,"người áo trắng phía sau nhóm, gần hàng xe đạp lề phải",0,15,1
+7,Car,"hatchback xanh sẫm đỗ lề trái, gần xe ghi hình nhất",0,13,1
+8,Car,"Mercedes đen đỗ lề trái, xe thứ hai",0,19,1
+9,Truck,xe buýt trắng đỏ giữa đường (gán Truck theo quyết định 1),0,24,1
+10,Cyclist,"người phụ nữ đạp xe ngược chiều, làn trái",0,13,1
+11,Pedestrian,"người áo xanh, nhóm ba người đi ngược lại lề phải",0,24,1
+12,Pedestrian,"người áo đen quần kẻ, nhóm ba người lề phải",0,24,1
+13,Pedestrian,"người áo kẻ xanh trắng, nhóm ba người lề phải",0,24,1
+14,Van,VW Transporter xanh đi ngược chiều,2,22,1
+15,Pedestrian,người đàn ông áo đen đi sau xe đỗ lề trái,0,18,1
+16,Pedestrian,người tóc vàng áo nâu đi cạnh gid 15,0,18,1
+17,Car,"Mercedes mui trần đen đỗ lề trái, xe thứ ba; bị Van che hẳn frame 16-20",0,24,1
+18,Car,"hatchback đen đỗ lề trái, xe thứ tư; bị Van che hẳn frame 11-17",3,24,1
+19,Pedestrian,"người ở xa cuối vỉa hè phải, phía gần lòng đường",16,24,4
+20,Pedestrian,"người ở xa cuối vỉa hè phải, phía trong",16,24,4
