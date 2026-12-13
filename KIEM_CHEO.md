@@ -6,20 +6,20 @@
 | P1 – chốt frame gối | Quang ↔ Trại | 7 | 12 khối mỗi bên | Còn 4 chênh lệch kích thước >15%; không báo thiếu/thừa, khác lớp hoặc lệch hướng. | Đã đối chiếu; Quang xác nhận hai người thống nhất giữ nguyên box, chấp nhận 4 chênh lệch kích thước và không yêu cầu sửa thêm. Xem quyết định #7 |
 | P1 | Quang → Trại | 7–11 | Các vật đã kiểm | Không phát hiện lỗi qua kiểm chéo | Không cần sửa |
 | P1 – đối chiếu sau ghép | Quang ↔ Trại | 7 | 12 cuboid mỗi bên trong bản hiện tại | Sau P1_Quang_v2.zip còn 5 lệch kích thước >15%; không còn khác biệt thiếu/thừa, lớp hoặc hướng theo phép so tệp. | Quang xác nhận đã sửa theo Trại và chốt giữ box v2, chấp nhận chênh lệch kích thước; chờ Dũng xác nhận khi ghép, chưa ghi hết khác biệt |
-| P1 | Trại → Hương | 11 | Car góc dưới-trái, Pedestrian phía trước id 10 | Thiếu 2 vật có trong ảnh camera và đủ điểm LiDAR (Car thiếu truncated = có) | Chưa |
-| P1 | Trại → Hương | 11 | Pedestrian id 9 | Gán thừa khối ma (trên ảnh 2D không có người) | Chưa |
-| P1 | Trại → Hương | 11 | Cyclist id 1 | Cuboid chưa bao hết chiều dài xe đạp | Chưa |
-| P1 | Trại → Hương | 11 | Pedestrian id 2, 3, 4, 11, 12 | Ngược hướng yaw 180 độ so với hướng di chuyển thực tế | Chưa |
-| P1 | Trại → Hương | 11 | Pedestrian id 10 | Bị cắt mép phải ảnh, thiếu truncated = có | Chưa |
-| P1 | Trại → Hương | 11–16 | Truck id 8, 22, 35, 45, 55, 56 | Là xe buýt (Bus) ngoài 5 lớp guideline; nhóm đã chốt không gán vật thể này, xóa khỏi 4.json | Chưa |
-| P1 | Trại → Hương | 11–16 | Car id 6, 20, 34, 44, 53, 64 | Thiếu cờ uncertain = có và occlusion = 1 hoặc 2 do bị che khuất (id 64 cần occlusion = 2) | Chưa |
-| P1 | Trại → Hương | 12 | Car cạnh Cyclist id 16, Pedestrian id 23 | Thiếu Car góc dưới-trái (cần truncated = có); id 23 thiếu truncated = có | Chưa |
-| P1 | Trại → Hương | 12–13 | Pedestrian id 15 (F12), id 31 (F13) | Đáy cuboid hụt / lơ lửng khỏi mặt đất | Chưa |
-| P1 | Trại → Hương | 13 | Cyclist id 26 | Bị cắt bánh trước ở mép trái ảnh, thiếu truncated = có | Chưa |
-| P1 | Trại → Hương | 13 | Pedestrian id 25, 29 | Chiều cao quá lớn (2.09–2.35 m), đáy chìm sâu xuống dưới mặt đường | Chưa |
-| P1 | Trại → Hương | 14–15 | Pedestrian id 37 (F14), id 49 (F15) | Đáy cuboid chìm sâu xuống mặt đất | Chưa |
-| P1 | Trại → Hương | 15 | Pedestrian id 46, id 48 | id 46 bị cắt mép phải ảnh thiếu truncated = có; kiểm tra lại cao độ đáy id 48 | Chưa |
-| P1 | Trại → Hương | 16 | Pedestrian id 57, 60, 61 | Bay lơ lửng trên mặt đường (id 60, 61 hụt chiều cao còn 1.20–1.43 m) | Chưa |
+| P1 | Trại → Hương | 11 | Car góc dưới-trái, Pedestrian phía trước id 10 | Thiếu 2 vật có trong ảnh camera và đủ điểm LiDAR (Car thiếu truncated = có) | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 11 | Pedestrian id 9 | Gán thừa khối ma (trên ảnh 2D không có người) | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 11 | Cyclist id 1 | Cuboid chưa bao hết chiều dài xe đạp | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 11 | Pedestrian id 2, 3, 4, 11, 12 | Ngược hướng yaw 180 độ so với hướng di chuyển thực tế | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 11 | Pedestrian id 10 | Bị cắt mép phải ảnh, thiếu truncated = có | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 11–16 | Truck id 8, 22, 35, 45, 55, 56 | Là xe buýt (Bus) ngoài 5 lớp guideline; nhóm đã chốt không gán vật thể này, xóa khỏi 4.json | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 11–16 | Car id 6, 20, 34, 44, 53, 64 | Thiếu cờ uncertain = có và occlusion = 1 hoặc 2 do bị che khuất (id 64 cần occlusion = 2) | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 12 | Car cạnh Cyclist id 16, Pedestrian id 23 | Thiếu Car góc dưới-trái (cần truncated = có); id 23 thiếu truncated = có | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 12–13 | Pedestrian id 15 (F12), id 31 (F13) | Đáy cuboid hụt / lơ lửng khỏi mặt đất | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 13 | Cyclist id 26 | Bị cắt bánh trước ở mép trái ảnh, thiếu truncated = có | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 13 | Pedestrian id 25, 29 | Chiều cao quá lớn (2.09–2.35 m), đáy chìm sâu xuống dưới mặt đường | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 14–15 | Pedestrian id 37 (F14), id 49 (F15) | Đáy cuboid chìm sâu xuống mặt đất | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 15 | Pedestrian id 46, id 48 | id 46 bị cắt mép phải ảnh thiếu truncated = có; kiểm tra lại cao độ đáy id 48 | Hương đã sửa; chờ Trại xác nhận lại |
+| P1 | Trại → Hương | 16 | Pedestrian id 57, 60, 61 | Bay lơ lửng trên mặt đường (id 60, 61 hụt chiều cao còn 1.20–1.43 m) | Hương đã sửa; chờ Trại xác nhận lại |
 | P1 | Dũng → Quang | 3–7 | 59 Cuboid | Kiểm tra kỹ thuật: đủ frame, đúng Cuboid Shape, không có Track | Đạt về cấu trúc |
 | P1 | Dũng → Quang | 3 | Pedestrian | 3 trường hợp chưa thống nhất điều kiện gán | Chờ đối chiếu |
 | P1 | Dũng → Quang | 3 | Pedestrian, Cyclist, Car, Van | 8 khác biệt kích thước vượt 15% | Chờ xác minh |
@@ -29,6 +29,17 @@
 | P1 | Hùng → Dũng | 0–1 | Van @(41.2, 3.3) và @(40.4, 3.2) | Khoảng cách 41.3 m (F0) và 40.5 m (F1), vượt ngưỡng 40 m trong guideline | Chờ xác minh |
 | P1 | Hùng → Dũng | 3 | 6 Pedestrian lề phải và Cyclist @(26.5, 4.2) | Lệch hướng > 15 độ so với Quang (6 Pedestrian lệch ~17 độ, Cyclist lệch 23 độ) | Chờ xác minh |
 | P1 | Hùng → Dũng | 3 | Pedestrian @(35.2, -4.7), Cyclist, Car, Van | Lệch kích thước > 15% so với Quang tại frame gối 3 | Chờ xác minh |
+| P1 | Hương → Hùng | 16 | Car id 199 | Thiếu thuộc tính `occluded`; kiểm tra trên ảnh/point cloud và bật `Occluded` nếu vật bị che hoàn toàn nhưng vẫn tiếp tục xuất hiện trong Track | Chưa sửa |
+| P1 | Hương → Hùng | 17 | Car id 213 | Thừa cuboid; không quan sát được vật tương ứng trong ảnh 2D, cần xác minh point cloud rồi xóa nếu không có vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 17 | Cyclist | Thừa cuboid; không quan sát được vật tương ứng trong ảnh 2D, cần xác minh point cloud rồi xóa nếu không có vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 17 | Cụm Pedestrian góc dưới phải, gồm id 206 | Thừa cuboid/cụm không có vật hợp lệ quan sát được; cần xóa sau khi xác minh ảnh 2D và point cloud | Chưa sửa |
+| P1 | Hương → Hùng | 18 | Car id 229 | Thiếu thuộc tính `occluded`; kiểm tra vật bị che và bật `Occluded` nếu đúng trường hợp | Chưa sửa |
+| P1 | Hương → Hùng | 18 | Car id 230 | Thừa cuboid; không quan sát được vật tương ứng, cần xác minh rồi xóa nếu không có vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 18 | Cyclist | Thừa cuboid; không quan sát được vật tương ứng, cần xác minh rồi xóa nếu không có vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 18–19 | Car phía sau xe Van | Thiếu cuboid; vật xuất hiện ở cả F18 và F19 nhưng chưa được gán | Chưa sửa |
+| P1 | Hương → Hùng | 19 | Car và Cyclist | Thừa cuboid; cần xác minh ảnh 2D và point cloud rồi xóa các box không tương ứng vật hợp lệ | Chưa sửa |
+| P1 | Hương → Hùng | 19–22 | Các Car liên quan | Thiếu thuộc tính `occluded` lặp lại từ F19 đến F22; kiểm tra từng frame và bật thuộc tính đúng nơi vật bị che hoàn toàn | Chưa sửa |
+| P1 | Hương → Hùng | 18–24 | Cụm Pedestrian góc dưới phải | Lỗi thừa cuboid lặp lại; không quan sát được vật hợp lệ trong ảnh 2D, cần xác minh từng frame rồi xóa box tương ứng | Chưa sửa |
 | P1 | Hùng → Dũng | 0–1 | Van | Chủ khúc đã kiểm tra lại phạm vi gán nhãn và xác nhận hai Van vẫn đủ điều kiện theo guideline | Giữ nguyên, không cần sửa |
 | P1 | Hùng → Dũng | 3 | Pedestrian, Cyclist, Car, Van | Đã đối chiếu kích thước và hướng với Quang. Hai bên thống nhất giữ nguyên kết quả hiện tại | Không cần sửa |
 | P1 | Dũng ↔ Quang | 3 | Các Cuboid có khác biệt hình học | Hai thành viên đã thống nhất chấp nhận sai lệch hình học còn lại | Đã thống nhất, giữ nguyên |
