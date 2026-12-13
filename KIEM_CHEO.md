@@ -3,7 +3,7 @@
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
 | P1 – cập nhật bản mới PR #12 | Quang ↔ Dũng | 3 | 15 khối mỗi bên | So với main 76ddd73: không báo thiếu/thừa hoặc khác lớp; còn 11 lệch kích thước >15%, 9 lệch hướng >15°. Các dòng kiểm trước là lịch sử của bản cũ. | Đã cập nhật tệp mới, chưa xác nhận hết khác biệt hoặc kiểm trực quan hoàn tất |
-| P1 – cập nhật bản mới PR #12 | Quang ↔ Trại | 7 | 12 khối mỗi bên | So với main 76ddd73: còn 4 lệch kích thước >15%; không báo thiếu/thừa, khác lớp hoặc lệch hướng. | Giữ quyết định Quang tham chiếu Trại; Dũng xác nhận khi ghép |
+| P1 – chốt frame gối | Quang ↔ Trại | 7 | 12 khối mỗi bên | Còn 4 chênh lệch kích thước >15%; không báo thiếu/thừa, khác lớp hoặc lệch hướng. | Đã đối chiếu; Quang xác nhận hai người thống nhất giữ nguyên box, chấp nhận 4 chênh lệch kích thước và không yêu cầu sửa thêm. Xem quyết định #7 |
 | P1 | Quang → Trại | 7–11 | Các vật đã kiểm | Không phát hiện lỗi qua kiểm chéo | Không cần sửa |
 | P1 – đối chiếu sau ghép | Quang ↔ Trại | 7 | 12 cuboid mỗi bên trong bản hiện tại | Sau P1_Quang_v2.zip còn 5 lệch kích thước >15%; không còn khác biệt thiếu/thừa, lớp hoặc hướng theo phép so tệp. | Quang xác nhận đã sửa theo Trại và chốt giữ box v2, chấp nhận chênh lệch kích thước; chờ Dũng xác nhận khi ghép, chưa ghi hết khác biệt |
 | P1 | Trại → Hương | 11 | Car góc dưới-trái, Pedestrian phía trước id 10 | Thiếu 2 vật có trong ảnh camera và đủ điểm LiDAR (Car thiếu truncated = có) | Hương đã sửa; chờ Trại xác nhận lại |
@@ -40,3 +40,10 @@
 | P1 | Hương → Hùng | 19 | Car và Cyclist | Thừa cuboid; cần xác minh ảnh 2D và point cloud rồi xóa các box không tương ứng vật hợp lệ | Chưa sửa |
 | P1 | Hương → Hùng | 19–22 | Các Car liên quan | Thiếu thuộc tính `occluded` lặp lại từ F19 đến F22; kiểm tra từng frame và bật thuộc tính đúng nơi vật bị che hoàn toàn | Chưa sửa |
 | P1 | Hương → Hùng | 18–24 | Cụm Pedestrian góc dưới phải | Lỗi thừa cuboid lặp lại; không quan sát được vật hợp lệ trong ảnh 2D, cần xác minh từng frame rồi xóa box tương ứng | Chưa sửa |
+| P1 | Hùng → Dũng | 0–1 | Van | Chủ khúc đã kiểm tra lại phạm vi gán nhãn và xác nhận hai Van vẫn đủ điều kiện theo guideline | Giữ nguyên, không cần sửa |
+| P1 | Hùng → Dũng | 3 | Pedestrian, Cyclist, Car, Van | Đã đối chiếu kích thước và hướng với Quang. Hai bên thống nhất giữ nguyên kết quả hiện tại | Không cần sửa |
+| P1 | Dũng ↔ Quang | 3 | Các Cuboid có khác biệt hình học | Hai thành viên đã thống nhất chấp nhận sai lệch hình học còn lại | Đã thống nhất, giữ nguyên |
+| P1 | Dũng → Quang | 3–7 | Toàn bộ Cuboid | Đã hoàn thành kiểm tra trực quan và đối chiếu theo guideline; không phát hiện thêm lỗi cần sửa ngoài các khác biệt đã thảo luận | Hoàn thành |
+| P1 | Dũng ↔ Quang | 3 | Kích thước và hướng | Hai thành viên đã đối chiếu và thống nhất giữ nguyên nhãn hiện tại | Không cần sửa |
+| P1 | Hùng → Dũng | 0–1 | Van | Đã kiểm tra lại và xác nhận vật thể nằm trong phạm vi gán nhãn hợp lệ | Không cần sửa |
+| P1 | Hùng → Dũng | 3 | Pedestrian, Cyclist, Car, Van | Đã đối chiếu với Quang và thống nhất giữ nguyên hình học | Không cần sửa |
