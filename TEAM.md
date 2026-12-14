@@ -1,10 +1,10 @@
-# Team
+﻿# Team
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Tên nhóm: Nhóm 01
+- Lớp / Level: K5-L23
+- Repo nhóm: `K5-L2L3-Lab-Day26-NguyenTanDung-2A202603031-Sequence-Tracking-ID`
 
 ## Thành viên
 
@@ -12,25 +12,21 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | ...    | ...  | ...   | 0–4          | Trưởng nhóm |
-|   2 | ...    | ...  | ...   | 4–9          | Giữ guideline |
-|   3 | ...    | ...  | ...   | 9–15         | Giữ sổ ID |
-|   4 | ...    | ...  | ...   | 15–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
+| 1 | Nguyễn Tấn Dũng | 2A202603031 | | 0–3 | Trưởng nhóm |
+| 2 | Ngô Thị Minh Quang | 2A202603146 | | 3–7 | Giữ guideline |
+| 3 | Bùi Kim Trại | 2A202603176 | | 7–11 | Giữ sổ ID |
+| 4 | Hoàng Thu Hương | 2A202603143 | | 11–16 | QC |
+| 5 | Nguyễn Trọng Hùng | 2A202603147 | | 16–24 | Viết báo cáo và kiểm hướng/kích thước |
 
-*(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
 
-## Cá nhân
+## Báo cáo cá nhân
 
-Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng:
+| Thành viên | Tệp báo cáo |
+|---|---|
+| Nguyễn Tấn Dũng | report/team/2A202603031_NguyenTanDung.md |
+| Ngô Thị Minh Quang | report/team/2A202603146_NgoThiMinhQuang.md |
+| Bùi Kim Trại | report/team/2A202603176_BuiKimTrai.md |
+| Hoàng Thu Hương | report/team/2A202603143_HoangThuHuong.md |
+| Nguyễn Trọng Hùng | report/team/2A202603147_NguyenTrongHung.md |
 
-```text
-report/team/<MSSV>_<HoTen>.md
-```
-
-Ví dụ: `report/team/20241234_NguyenVanAn.md`.
-
-### <HoVaTen>-<MSSV>
-
-- **STT & khúc phụ trách:** ...
-- **Vai trò & phần việc cụ thể:** ...
-- **Bằng chứng:** `nop_bai/p1/goc/<số>.json`, `nop_bai/p2/goc/<số>.json`, các dòng đã ghi trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+Mỗi thành viên trình bày STT, khúc frame phụ trách, vai trò, phần việc và bằng chứng kết quả của hai Phase.

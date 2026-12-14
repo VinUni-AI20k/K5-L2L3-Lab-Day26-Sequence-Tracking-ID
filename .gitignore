@@ -9,3 +9,5 @@ task.json
 data/manifest.jsonl
 data/pointcloud/
 data/related_images/
+
+.venv/
