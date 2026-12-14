@@ -44,7 +44,8 @@
 
 ## 5. Hạn chế còn lại và bài học rút ra
 
-- **Hạn chế:** Track `Car` gid 2 và gid 16 không có keyframe ở F13 (CVAT nội suy từ F12 và F14); các chỗ sửa kích thước được sửa trực tiếp trong `nop_bai/p2/4.json` nên task `P2` trên CVAT chưa đồng bộ, nếu xuất lại phải sửa lại 5 `gid` này; chưa hoàn tất kiểm chéo trực quan Phase 2 khúc 16–24 của Hùng; Trại chưa xác nhận lại các chỗ đã sửa.
+- **Hạn chế:** Track `Car` gid 2 và gid 16 không có keyframe ở F13 (CVAT nội suy từ F12 và F14); các chỗ sửa kích thước được sửa trực tiếp trong `nop_bai/p2/4.json` nên task `P2` trên CVAT chưa đồng bộ, nếu xuất lại phải sửa lại 5 `gid` này; Trại chưa xác nhận lại các chỗ đã sửa.
+- **Kiểm chéo Phase 2 Hùng (`4 → 5`) đã ghi vào `KIEM_CHEO.md`:** cấu trúc đạt (9 Track, điểm nối F16 không tráo ID); 4 lỗi "chờ Hùng sửa": kích thước Track dao động vượt ngưỡng, kích thước F16 lệch >15% với khúc Hương ở gid 7/8/9 và gid 2/16, chưa bật `Occluded` cho Car bị che ở F18–21, `gid 17` sát ngưỡng 40 m. Hương đã xác nhận trực quan Car bị che hoàn toàn; chưa chạy `Color by → Instance` toàn khúc.
 - **Kết quả `python3 tools/kiem_tra.py --phase 2 --so-nguoi 5` (đã chạy lại sau khi sửa):** CHƯA ĐẠT — 1 lỗi, 4 cảnh báo. Lỗi duy nhất là thiếu `nop_bai/p2/nhom.json` (trưởng nhóm tạo khi ghép `--track`). Cảnh báo: 4 tệp `.zip` ngoài `cvat/` không đưa vào Git. Ghép thử `--track` còn 5 dòng lệch kích thước Pedestrian tại F16 (`gid 5–9`), giống hệt trước khi sửa, thuộc phạm vi đã chấp nhận ở quyết định `#9`. `git diff --check`: sạch.
 - **Bài học rút ra:**
   1. Khi merge Track, cần tua từng frame và kiểm tra keyframe; bỏ sót keyframe ở frame giữa làm vị trí đó bị nội suy, có thể lệch khỏi vật.
