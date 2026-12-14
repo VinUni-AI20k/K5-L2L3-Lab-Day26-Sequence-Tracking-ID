@@ -1,42 +1,34 @@
-# P2 Quang — bàn giao gid tại F7
+# Bàn giao F7 sau đồng bộ kích thước với Dũng
 
-Nguồn: P2_Quang.zip do Quang xuất trên CVAT; đủ 15 Track với gid 1–15, không trùng hoặc trống mã, không còn Shape lẻ trong F3–F7. Đây là bản gốc trước kiểm chéo.
+Theo yêu cầu trực tiếp của Quang, lấy L/W/H tại F3 trong `nop_bai/p2/1.json` (commit nguồn 151c263, main 7b938be) làm kích thước thống nhất cho GID 2, 3, 4, 5, 6, 7, 8, 12. Áp dụng mọi keyframe của tám Track, kể cả Outside; không đổi trạng thái Outside/Occluded, X/Y, class, GID hoặc yaw. Các Track khác giữ nguyên.
 
-## Trại nhận tại F7
+Khi đổi H: Z mới = Z cũ + (H mới − H cũ)/2; giữ nguyên cao độ đáy từng keyframe. Đây là đồng bộ theo lựa chọn của thành viên, chưa phải xác nhận lại độ khớp point cloud sau sửa. Xác nhận PASS trước đây của Dũng áp dụng bản trước lần cập nhật này.
 
-Dùng bản ghép P1 đã khóa để làm P2. Nhận diện vật bằng ảnh và point cloud rồi kế thừa đúng gid dưới đây; tọa độ chỉ hỗ trợ tìm vật. Không dùng số ID tự đánh của CVAT thay gid.
+## Trại nhận F7
 
-| gid | Lớp | X (m) | Y (m) | Keyframe nguồn |
-|---:|---|---:|---:|---:|
-| 1 | Car | 15.7 | 6.17 | 7 |
-| 2 | Car | 23.64 | 6.09 | 3 |
-| 3 | Cyclist | 22.22 | 4.12 | 7 |
-| 4 | Van | 34.63 | 3.62 | 7 |
-| 5 | Pedestrian | 22.75 | 8.62 | 7 |
-| 6 | Pedestrian | 22.71 | 7.99 | 7 |
-| 7 | Pedestrian | 33.68 | -3.8 | 7 |
-| 8 | Pedestrian | 33.96 | -4.56 | 7 |
-| 9 | Pedestrian | 33.83 | -5.19 | 7 |
-| 11 | Pedestrian | 14.41 | -5.07 | 7 |
-| 12 | Pedestrian | 14.13 | -6.77 | 7 |
-| 15 | Pedestrian | 14.14 | -6.12 | 7 |
+| GID | Lớp | L | W | H | Z tâm | Z đáy |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Car | 3.490000 | 1.610000 | 1.450000 | -1.049759 | -1.774759 |
+| 2 | Car | 4.114481 | 2.119251 | 1.561478 | -0.877858 | -1.658597 |
+| 3 | Cyclist | 1.104441 | 0.891296 | 1.877770 | -0.835288 | -1.774173 |
+| 4 | Van | 4.714885 | 1.833702 | 2.075431 | -0.736099 | -1.773814 |
+| 5 | Pedestrian | 1.098217 | 0.654763 | 1.820629 | -0.807461 | -1.717776 |
+| 6 | Pedestrian | 0.711430 | 0.542828 | 1.714447 | -0.809547 | -1.666771 |
+| 7 | Pedestrian | 1.118059 | 1.000000 | 1.869835 | -0.828864 | -1.763782 |
+| 8 | Pedestrian | 1.118059 | 1.000000 | 1.869835 | -0.896378 | -1.831296 |
+| 9 | Pedestrian | 0.670000 | 0.700000 | 1.870000 | -0.928171 | -1.863171 |
+| 11 | Pedestrian | 0.915908 | 0.770115 | 1.834207 | -0.859011 | -1.776115 |
+| 12 | Pedestrian | 0.913451 | 0.724228 | 1.857200 | -0.807706 | -1.736306 |
+| 15 | Pedestrian | 0.910000 | 0.717004 | 1.860000 | -0.806874 | -1.736874 |
 
-Có 12 vật đang hiện tại F7: gid 1–9, 11, 12, 15. Gid lớn nhất Quang đã dùng: **15**. Quang không cấp gid mới; vật mới tiếp theo cấp từ **16**, phối hợp Trại quản lý SO_ID.csv để tránh trùng.
+CSV đầy đủ tọa độ/yaw và kích thước chính xác: `docs/P2_QUANG_F7.csv`. GID 2 lấy trạng thái giữ từ keyframe F3; không cần tạo thêm keyframe F7 chỉ để bàn giao.
 
-Car gid 2 giữ nguyên box từ keyframe F3 đến F7, Outside ở F8; tọa độ F7 trong bảng là trạng thái giữ từ F3. Các Track còn lại trong bảng có keyframe F7.
+## Trại cần làm tiếp
 
-## Các Track không hiện tại F7
+- Kế thừa cùng GID và L/W/H của tám vật đã đổi tại F7; đối chiếu box với camera/point cloud ở F7–F11 trước khi sửa.
+- Duy trì L/W/H nhất quán trên Track; khi chỉnh H giữ đáy tiếp đất bằng công thức trên, không sao chép Z tâm giữa các frame.
+- Tự cập nhật `nop_bai/p2/3.json`; giữ nguyên `nop_bai/p2/goc/3.json`. Nếu kích thước không hợp vật thể, báo Dũng và Quang để thống nhất lại.
+- Kiểm lại F11 và bàn giao thay đổi cho Hương, tránh chỉ sửa F7 rồi tạo chênh lệch mới ở đầu nối sau.
+- SO_ID.csv hiện đã có GID 16; không cấp lại ID hoặc đổi người cấp vì lần này chỉ sửa hình học.
 
-- gid 10: Outside tại F4, hiện lại F5–F6, Outside tại F7; cần kiểm chéo trực quan đoạn khuất/ra khỏi vùng để xác nhận chọn Outside phù hợp.
-- gid 13: Outside từ F7; Quang đã xác nhận đúng.
-- gid 14: Outside từ F6; Quang đã xác nhận đúng.
-- gid 8: Outside từ F8, các keyframe F9–F10 cũng Outside nên không hiện lại.
-
-## Tệp nộp và kiểm tra
-
-- nop_bai/p2/2.json: bản xuất cá nhân.
-- nop_bai/p2/goc/2.json: bản gốc trước kiểm chéo, giống nguyên byte tệp trong ZIP; giữ nguyên khi sửa sau này.
-- docs/P2_QUANG_F7.csv: bảng bàn giao để Trại tra cứu.
-- SO_ID.csv: giữ người cấp Dung, bổ sung tọa độ F7 và frame cuối quan sát trong phạm vi đã làm tới F7; đây chưa phải frame cuối của toàn chuỗi 0–24. Trại tiếp tục cập nhật khi nối các khúc sau.
-
-Đã kiểm cấu trúc cuboid, lớp, kích thước dương, gid 1–15 duy nhất, không có Shape lẻ F3–F7 và bản gốc khớp tệp nguồn. Chưa xác nhận chất lượng hình học/tracking qua kiểm chéo trực quan trên CVAT; chưa chạy kiểm tra/ghép Phase 2 toàn nhóm khi chưa đủ bài. Không sửa dữ liệu P1 đã khóa.
+Trạng thái: đã chuẩn bị dữ liệu bàn giao, chưa có xác nhận Trại đã tiếp nhận hoặc chỉnh bài.
