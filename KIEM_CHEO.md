@@ -80,3 +80,12 @@ Nguồn: main 540ee43, nop_bai/p2/3.json; ngày 14/12/2026. Chưa kiểm trực 
 | P2 | Quang → Trại | 7–11 | GID 1, 2, 3, 4 | Kích thước xe chưa ổn định; nổi bật Cyclist 3 dài F7–F8 lệch 66,4 cm, Van 4 dài F7–F11 lệch 48,1 cm, Car 1 rộng F7–F10 lệch 22 cm | Chờ Trại đối chiếu CVAT và sửa/xác nhận; xem docs/P2_QUANG_KIEM_TRA_TRAI.md |
 | P2 | Quang → Trại | 7–11 | Pedestrian 5–12, 15 | Chiều cao còn biến động; GID 8, 11, 12 có dài/rộng vượt 0,2 m; GID 6, 8, 11, 15 cao chênh hơn 0,2 m | Chờ chủ khúc rà từng frame theo bảng; không áp dụng dung sai bước chân cho chiều cao |
 | P2 | Quang → Trại | 7–10 | GID 10 | Bắt đầu lại F10; báo cáo Trại mô tả bị cây che ở F7–9, cần xác minh với giải trình Outside khúc Quang | Chờ đối chiếu camera/point cloud; chưa tự đổi Outside/Occluded |
+
+### Xác nhận kiểm chéo Phase 2: Hùng → Dũng
+
+- Phạm vi: F0–F3, 15 Track, GID 1–15 (`nop_bai/p2/1.json`, cập nhật sau PR #35 commit `151c263`).
+- Đã bổ sung đầy đủ `nop_bai/p2/1.json` song song bản gốc `nop_bai/p2/goc/1.json`.
+- Đã chuẩn hóa kích thước Track sau phản hồi QC; khớp 15/15 GID, lớp và hướng với `SO_ID.csv` và bản Quang tại F3.
+- Khi ghép thử đủ 5 thành viên bằng `tools/ghep.py --track`, toàn chuỗi 25 frame đạt 0 lỗi GID.
+- Kết luận: PASS.
+- Người xác nhận: Nguyễn Trọng Hùng.
