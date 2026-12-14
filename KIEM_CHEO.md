@@ -53,6 +53,10 @@
 | P1 | Dũng ↔ Quang | 3 | Kích thước và hướng | Hai thành viên đã đối chiếu và thống nhất giữ nguyên nhãn hiện tại | Không cần sửa |
 | P1 | Hùng → Dũng | 0–1 | Van | Đã kiểm tra lại và xác nhận vật thể nằm trong phạm vi gán nhãn hợp lệ | Không cần sửa |
 | P1 | Hùng → Dũng | 3 | Pedestrian, Cyclist, Car, Van | Đã đối chiếu với Quang và thống nhất giữ nguyên hình học | Không cần sửa |
+| P2 | Hùng → Dũng | 0–3 | 15 Track (gid 1–15) | Đủ 15/15 Track, 0 Shape sót, khớp 15/15 gid và lớp với SO_ID.csv và bản Quang ở F3, 0 lệch hướng >15° | Đạt về ID và cấu trúc Track |
+| P2 | Hùng → Dũng | 0–3 | nop_bai/p2/1.json | Mới có bản gốc nop_bai/p2/goc/1.json, chưa có file làm việc nop_bai/p2/1.json để ghép và chạy kiem_tra.py | Chờ Dũng bổ sung |
+| P2 | Hùng → Dũng | 0–3 | gid 2 (Car), gid 3 (Cyclist), gid 6 và 9–15 (Pedestrian) | Biến thiên kích thước nội bộ Track F0–3 vượt 0.2 m (Car dài lệch 0.42 m, Cyclist cao lệch 0.35 m, Pedestrian lệch 0.21–0.45 m); gid 2 đặt Outside ở cả F4 và F5 | Chờ Dũng chỉnh/xác nhận |
+| P2 | Hùng → Dũng | 3 | gid 2, 3, 4, 5, 6, 7, 8, 12 | Lệch kích thước >15% tại frame gối 3 so với bản Phase 2 đã chuẩn hóa của Quang (nop_bai/p2/2.json) | Chờ Dũng chỉnh/xác nhận |
 
 ### Xác nhận kiểm chéo Phase 2: Dũng → Quang
 
