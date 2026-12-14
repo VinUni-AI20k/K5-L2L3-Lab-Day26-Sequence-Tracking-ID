@@ -1,6 +1,6 @@
 # P2 Quang — rà soát bản sau kiểm chéo
 
-Nguồn: P2_Quang_sau_kiem_cheo.zip trên máy, thời gian sửa tệp 14/12/2026 10:06 (GMT+7). Đây là bản cập nhật kích thước, chưa phải xác nhận toàn bộ kiểm chéo đã hoàn tất.
+Nguồn: P2_Quang_sau_kiem_cheo.zip trên máy, thời gian sửa tệp 14/12/2026 10:13 (GMT+7). Đây là bản cập nhật kích thước, chưa phải xác nhận toàn bộ kiểm chéo đã hoàn tất.
 
 Giữ nguyên 15 Track và gid 1–15, không đổi class; không có Shape lẻ F3–F7. Giữ nguyên bản gốc nop_bai/p2/goc/2.json, SHA-256: 85A9105DB884D002AD184828BE845C3530B1AB052DE0019414E450675E255BFC.
 
@@ -29,7 +29,7 @@ Giữ nguyên 15 Track và gid 1–15, không đổi class; không có Shape l�
 ## Giải trình và việc còn cần xác nhận
 
 - GID 10: Quang xác nhận vật thực sự ra khỏi vùng tại F4 rồi xuất hiện lại F5–F6. Giữ Outside F4 và giữ cùng Track/gid 10; Outside lại tại F7. Không đổi sang Occluded khi đó là ra khỏi vùng thật. Đây là xác nhận của thành viên, chưa được trợ lý kiểm trực quan độc lập.
-- GID 8 F6: Z tâm vẫn -1.217 m, đáy khoảng -2.087 m, thấp hơn đáy F5 khoảng 26.4 cm. Bản ZIP này chưa thay đổi cao độ so với lần rà trước; cần kiểm mặt đường trên CVAT hoặc xuất lại bản đã chỉnh nếu thay đổi chỉ đang lưu trong task. Outside F8/F9/F10 đều bật, Track không hiện lại ngoài khúc.
+- GID 8 F6: bản mới đã sửa Z tâm từ -1.217 m lên khoảng -0.513 m (nâng 70.4 cm), đồng thời chỉnh XY. Đáy mới khoảng -1.383 m, cao hơn đáy F5/F7 khoảng 44 cm. Đã xem box trong CVAT nhưng góc nhìn hiện tại chưa đủ kết luận độ khớp mặt đường; cần người kiểm chéo xác nhận trực quan, không tự dịch box theo trung bình các frame. Outside F8/F9/F10 đều bật, Track không hiện lại ngoài khúc.
 - GID 2: giữ cùng vị trí từ F3 đến F7, Outside tại F8. Nếu box vẫn khớp vật thể thì có thể giữ; hiện chưa có xác nhận cụ thể việc đối chiếu trực quan đủ F3–F7.
 - GID 13 Outside từ F7 và GID 14 từ F6 giữ theo xác nhận trước của Quang.
 
