@@ -38,3 +38,7 @@ Giữ nguyên 15 Track và gid 1–15, không đổi class; không có Shape l�
 Tập gid đang hiện tại F7 vẫn là 1–9, 11, 12, 15. So với bản gốc, vị trí và class của các trạng thái F7 không đổi; giữ bảng docs/P2_QUANG_F7.csv. Trại đã cấp gid 16 ở khúc sau, nên tiếp tục tra SO_ID.csv mới nhất, không dùng lại 16 cho vật mới khác.
 
 Không sửa P1, SO_ID.csv hoặc bản gốc P2. Không ghi toàn bộ lỗi đã sửa, không giả định cao độ F6 đúng từ JSON. Dũng xem lại các mục còn chờ trước khi chốt.
+
+## Cập nhật xác nhận sau rà soát
+
+Dũng đã xác nhận PASS khúc Quang F3–F7 trong KIEM_CHEO.md tại commit aa7aa05 (đã vào main): GID 8 F6 cao độ hợp lệ, GID 2 F3–F7 khớp vật thể, chấp nhận giải trình GID 10. Các mục chờ trong phần lịch sử phía trên đã được Dũng xác nhận; không yêu cầu Quang sửa thêm các mục đó.
