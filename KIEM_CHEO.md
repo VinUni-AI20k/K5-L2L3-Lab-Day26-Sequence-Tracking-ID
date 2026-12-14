@@ -53,3 +53,14 @@
 | P1 | Dũng ↔ Quang | 3 | Kích thước và hướng | Hai thành viên đã đối chiếu và thống nhất giữ nguyên nhãn hiện tại | Không cần sửa |
 | P1 | Hùng → Dũng | 0–1 | Van | Đã kiểm tra lại và xác nhận vật thể nằm trong phạm vi gán nhãn hợp lệ | Không cần sửa |
 | P1 | Hùng → Dũng | 3 | Pedestrian, Cyclist, Car, Van | Đã đối chiếu với Quang và thống nhất giữ nguyên hình học | Không cần sửa |
+
+### Xác nhận kiểm chéo Phase 2: Dũng → Quang
+
+- Phạm vi: F3–F7, 15 Track, GID 1–15.
+- GID và class được giữ nguyên.
+- Kích thước Track đã được chỉnh sửa theo phản hồi QC.
+- GID 8 tại F6: Đã kiểm tra trực quan, cao độ hợp lệ.
+- GID 2 tại F3–F7: Cuboid phù hợp với vật thể.
+- GID 10 tại F4: Chấp nhận giải trình Outside.
+- Kết luận: PASS, không yêu cầu sửa thêm các mục đã kiểm.
+- Người xác nhận: Nguyễn Tấn Dũng.
