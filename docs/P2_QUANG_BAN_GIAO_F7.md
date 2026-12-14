@@ -1,5 +1,7 @@
 # Bàn giao F7 sau đồng bộ kích thước với Dũng
 
+Đã đồng bộ kích thước 8 GID theo Dũng, giữ nguyên đáy Cuboid và bàn giao F7 cho Trại.
+
 Theo yêu cầu trực tiếp của Quang, lấy L/W/H tại F3 trong `nop_bai/p2/1.json` (commit nguồn 151c263, main 7b938be) làm kích thước thống nhất cho GID 2, 3, 4, 5, 6, 7, 8, 12. Áp dụng mọi keyframe của tám Track, kể cả Outside; không đổi trạng thái Outside/Occluded, X/Y, class, GID hoặc yaw. Các Track khác giữ nguyên.
 
 Khi đổi H: Z mới = Z cũ + (H mới − H cũ)/2; giữ nguyên cao độ đáy từng keyframe. Đây là đồng bộ theo lựa chọn của thành viên, chưa phải xác nhận lại độ khớp point cloud sau sửa. Xác nhận PASS trước đây của Dũng áp dụng bản trước lần cập nhật này.

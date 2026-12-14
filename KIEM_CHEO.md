@@ -89,3 +89,5 @@ Nguồn: main 540ee43, nop_bai/p2/3.json; ngày 14/12/2026. Chưa kiểm trực 
 | P2 | Quang → Trại | 7 | 8 GID vừa đồng bộ | Kích thước bàn giao F7 đã đổi so với bản Trại hiện tại | Đã cập nhật docs/P2_QUANG_F7.csv và docs/P2_QUANG_BAN_GIAO_F7.md; chờ Trại kiểm CVAT, cập nhật 3.json và đối chiếu tiếp F11 với Hương; chưa xác nhận hai khúc đã khớp |
 
 Đây là đồng bộ số liệu theo lựa chọn trực tiếp của Quang, không phải kết luận kiểm trực quan mới. Xác nhận PASS của Dũng ở phần lịch sử áp dụng bản trước lần đổi LWH này. Không sửa P1, SO_ID.csv hay bất kỳ JSON gốc nào.
+
+Trạng thái bàn giao: Đã đồng bộ kích thước 8 GID theo Dũng, giữ nguyên đáy Cuboid và bàn giao F7 cho Trại. Nội dung nhận bàn giao đã đăng trên PR #36; chờ Trại xác nhận và thực hiện khúc tiếp theo.
