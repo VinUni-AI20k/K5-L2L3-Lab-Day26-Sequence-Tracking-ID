@@ -2,6 +2,7 @@
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
+| P2 – bàn giao trước kiểm chéo | Hương → Hùng | 11–16, bàn giao F16 | 12 Track, gid 1–11 và 16; F16 còn 8 vật (2, 4, 5, 6, 7, 8, 9, 16) | Đã kiểm đủ gid, không trùng, không còn Shape lẻ trong khúc; Outside đúng frame kế sau frame cuối (gid 11→F13, 1 và 3→F14, 10→F16, 4→F17); cập nhật SO_ID.csv, không cấp gid mới | Đã lưu bản gốc trước kiểm chéo (nop_bai/p2/goc/4.json); bàn giao F16 cho Hùng qua SO_ID.csv |
 | P2 – cập nhật sau góp ý Dũng | Quang (chủ khúc) | 3–7 | GID 1, 3, 4 và Pedestrian 5–15 | Đã nhận backup sau sửa kích thước; biến động dài/rộng/cao trên các keyframe đang hiện đều dưới 1 cm, không còn biến động hàng chục cm như bản gốc. Giữ nguyên gid/class. | Đã cập nhật bản sau sửa; cần Dũng kiểm lại hình học, chi tiết docs/P2_QUANG_SAU_KIEM_CHEO.md |
 | P2 – giải trình Outside | Quang (chủ khúc) | 4–6 | GID 10 | Quang xác nhận vật thực sự ra khỏi vùng tại F4 rồi quay lại F5–F6, nhận diện là cùng một người. | Giữ Outside tại F4, cùng Track và gid 10; giải trình theo xác nhận Quang |
 | P2 – còn cần kiểm trực quan | Quang (chủ khúc) | 6 và 3–7 | GID 8, GID 2 | GID 8 F6 đã nâng tâm khoảng 70.4 cm, đáy mới -1.383 m, cao hơn F5/F7 khoảng 44 cm; GID 2 giữ box từ F3 đến F7. | Đã nhận bản chỉnh cao độ; còn cần xác nhận khớp mặt đường GID 8 và khớp vật thể GID 2, không ghi hoàn tất hai mục này |
