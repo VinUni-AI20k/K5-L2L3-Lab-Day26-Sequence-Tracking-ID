@@ -69,3 +69,14 @@
 - GID 10 tại F4: Chấp nhận giải trình Outside.
 - Kết luận: PASS, không yêu cầu sửa thêm các mục đã kiểm.
 - Người xác nhận: Nguyễn Tấn Dũng.
+
+## Rà soát JSON Phase 2: Quang → Trại
+
+Nguồn: main 540ee43, nop_bai/p2/3.json; ngày 14/12/2026. Chưa kiểm trực quan trên CVAT, chưa chốt PASS hình học.
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| P2 | Quang → Trại | 7–11 | 14 Track | Đủ GID 1–12, 15, 16; không trùng, không Shape lẻ; khớp tập ID/class tại F7 với Quang và F11 với Hương | Đạt về cấu trúc và ID |
+| P2 | Quang → Trại | 7–11 | GID 1, 2, 3, 4 | Kích thước xe chưa ổn định; nổi bật Cyclist 3 dài F7–F8 lệch 66,4 cm, Van 4 dài F7–F11 lệch 48,1 cm, Car 1 rộng F7–F10 lệch 22 cm | Chờ Trại đối chiếu CVAT và sửa/xác nhận; xem docs/P2_QUANG_KIEM_TRA_TRAI.md |
+| P2 | Quang → Trại | 7–11 | Pedestrian 5–12, 15 | Chiều cao còn biến động; GID 8, 11, 12 có dài/rộng vượt 0,2 m; GID 6, 8, 11, 15 cao chênh hơn 0,2 m | Chờ chủ khúc rà từng frame theo bảng; không áp dụng dung sai bước chân cho chiều cao |
+| P2 | Quang → Trại | 7–10 | GID 10 | Bắt đầu lại F10; báo cáo Trại mô tả bị cây che ở F7–9, cần xác minh với giải trình Outside khúc Quang | Chờ đối chiếu camera/point cloud; chưa tự đổi Outside/Occluded |
