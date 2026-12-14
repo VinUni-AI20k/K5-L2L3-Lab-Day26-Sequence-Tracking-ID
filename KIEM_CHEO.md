@@ -122,3 +122,27 @@ Hương đã xem trực quan trên CVAT và xác nhận: các Car `gid 2` và `g
 Đây là đồng bộ số liệu theo lựa chọn trực tiếp của Quang, không phải kết luận kiểm trực quan mới. Xác nhận PASS của Dũng ở phần lịch sử áp dụng bản trước lần đổi LWH này. Không sửa P1, SO_ID.csv hay bất kỳ JSON gốc nào.
 
 Trạng thái bàn giao: Đã đồng bộ kích thước 8 GID theo Dũng, giữ nguyên đáy Cuboid và bàn giao F7 cho Trại. Nội dung nhận bàn giao đã đăng trên PR #36; chờ Trại xác nhận và thực hiện khúc tiếp theo.
+
+## Cập nhật sau sửa Phase 2 của Trại (7–11) & bàn giao lại F11 cho Hương
+
+Nguồn: `nop_bai/p2/3.json` (bản Trại tự chỉnh trên CVAT và xuất lại; giữ nguyên `nop_bai/p2/goc/3.json` và Phase 1), đối chiếu `nop_bai/p2/2.json` (`F7`) và `nop_bai/p2/4.json` (`F11`, sau PR `#41`).
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề / Kết quả đối chiếu | Trạng thái |
+|---|---|---|---|---|---|
+| P2 | Quang ↔ Trại | 7–11 | `gid 1, 2, 4, 6, 11, 12` | Đã chỉnh tay trên CVAT chuẩn hóa kích thước Track: `gid 2` (`4.114 × 2.110 × 1.561`) và `gid 4` (`4.363 × 2.092 × 1.857`) tại F7 **hết lệch >15%** với Quang; `gid 1, 6, 11, 12` giảm biến động nội bộ (`gid 1` `dW=0.079`, `gid 6` `dH=0.003`, `gid 11` `dL/W/H=0.147/0.094/0.064`, `gid 12` `dL/W/H=0.002/0.003/0.021`). | Đã cập nhật `nop_bai/p2/3.json` |
+| P2 | Quang ↔ Trại | 7–11 | `gid 3, 5, 6, 7, 8, 9, 11, 12, 15` | Còn 9 cảnh báo lệch >15% tại F7 so với Quang (tuy nhiên phía Trại ôm sát point cloud hơn, chi tiết số đo từng GID ghi tại quyết định `#12` trong `QUYET_DINH.md`). Lưu ý thêm trong `3.json`: `gid 8` ở F10 còn `L=0.804 m` (`dL=0.219 m`), `gid 15` ở F9 `H=1.598 m`, `gid 3` F11 `L=1.619 m` vs F7–10 `1.450 m`. | Ghi nhận đồng thuận theo chốt của Dũng & Quang (`QUYET_DINH.md` `#12`) |
+| P2 | Trại → Hương | 11 | 12 Track bàn giao (`gid 1–11, 16`) | Chạy `ghep.py --track` với bản `4.json` mới nhất của Hương: hết cảnh báo tại `gid 6, 9` ở F11; chỉ còn **2 cảnh báo >15% tại F11**: `gid 2` Car (`4.110 × 2.110 × 1.560` vs `3.714 × 1.783 × 1.576`) và `gid 3` Cyclist (`1.619 × 0.700 × 1.630` vs `2.052 × 0.700 × 1.641`). | Bàn giao bảng LWH F11 bên dưới để Hương đồng bộ |
+
+Bảng LWH tại **F11** bàn giao cho Hương (`3.json` sau sửa):
+- `gid 1` (`Car`): `3.530 × 1.700 × 1.374 m`
+- `gid 2` (`Car`): `4.110 × 2.110 × 1.560 m` *(cần Hương đồng bộ)*
+- `gid 3` (`Cyclist`): `1.619 × 0.700 × 1.630 m` *(cần Hương đồng bộ; nhóm đối chiếu chung với Dũng/Quang F0–F13)*
+- `gid 4` (`Van`): `4.467 × 2.090 × 1.944 m` *(đã khớp)*
+- `gid 5` (`Pedestrian`): `0.580 × 0.602 × 1.702 m`
+- `gid 6` (`Pedestrian`): `0.550 × 0.531 × 1.710 m`
+- `gid 7` (`Pedestrian`): `0.705 × 0.651 × 1.683 m` *(đã khớp)*
+- `gid 8` (`Pedestrian`): `0.585 × 0.497 × 1.700 m`
+- `gid 9` (`Pedestrian`): `0.820 × 0.634 × 1.512 m` *(đã khớp)*
+- `gid 10` (`Pedestrian`): `0.571 × 0.509 × 1.588 m` *(đã khớp)*
+- `gid 11` (`Pedestrian`): `0.680 × 0.694 × 1.864 m`
+- `gid 16` (`Car`): `3.650 × 1.867 × 1.500 m`

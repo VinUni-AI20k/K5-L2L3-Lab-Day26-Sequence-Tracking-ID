@@ -30,13 +30,13 @@
   - Kế thừa đúng 12 `gid` bàn giao từ Quang tại frame 7 (`1–9, 11, 12, 15`), xử lý chính xác 2 người đi bộ rời khỏi vùng quan sát bằng nút **Outside (`O`)** (`gid = 12` từ F9; `gid = 15` từ F10), nối lại đúng **`gid = 10`** cho người đi bộ áo trắng tái xuất hiện ở F10–11 sau khi bị cây che khuất trong F7–9, và cấp mới **`gid = 16`** cho chiếc `Car (31.56, 6.38)` xuất hiện từ F8–11.
   - Cập nhật `SO_ID.csv` đến F11 (16 dòng `gid 1–16`), kiểm tra khớp nối `tools/ghep.py --track` tại frame 7 với bài Quang (`2.json`) đạt `0` lỗi, lưu bản gốc `nop_bai/p2/goc/3.json` và bàn giao 12 `gid` tại frame 11 (`1–11, 16`) cho Hương.
   - **Kiểm chéo Phase 2 khúc 11–16 của Hương (`3 → 4`):** Đối chiếu `nop_bai/p2/4.json` xác nhận đạt 12/12 Track (`gid 1–11, 16`), 0 Shape lẻ, khớp tập `gid` F11 và F16 (`SO_ID.csv`); đã ghi nhận vào `KIEM_CHEO.md` các điểm cần Hương kiểm tra lại gồm 2 lệch kích thước tại F11 (`gid 6, 9`), biến động kích thước của `Van gid 4` và chiều cao `gid 9, 10`, cùng xác minh trực quan `Outside` ở `gid 1, 3, 10, 11`.
-  - **Cập nhật tiếp theo (đang thực hiện):** Tiếp nhận phản hồi kiểm chéo từ Quang (`docs/P2_QUANG_KIEM_TRA_TRAI.md`), giữ nguyên `nop_bai/p2/goc/3.json`, chỉnh sửa chuẩn hóa kích thước các Track trên `nop_bai/p2/3.json` theo kích thước đồng bộ của nhóm, và cập nhật nốt phần F16–24 vào `SO_ID.csv` sau khi Hùng (`STT 5`) hoàn tất nộp Phase 2.
+  - **Cập nhật sau phản hồi & đồng thuận cuối:** Tiếp nhận phản hồi kiểm chéo từ Quang (`docs/P2_QUANG_KIEM_TRA_TRAI.md`), giữ nguyên `nop_bai/p2/goc/3.json`, tự chỉnh sửa chuẩn hóa các Track trên CVAT vào `nop_bai/p2/3.json` (`gid 2` Car và `gid 4` Van hết lệch >15% với Quang tại F7; `gid 1, 3, 6, 11, 12` ổn định lại kích thước dọc Track). Sau khi nhóm trưởng và Quang xác nhận nguyên tắc ưu tiên độ khớp point cloud thực tế, đã ghi nhận 9 chênh lệch kích thước còn lại tại F7 vào quyết định `#12` (`QUYET_DINH.md`), cập nhật `KIEM_CHEO.md` và bàn giao lại bảng `LWH` tại F11 (đặc biệt `gid 2` và `gid 3`) cho Hương đồng bộ khúc tiếp theo; `SO_ID.csv` toàn nhóm đã nối đủ 17 `gid` từ F0 tới F24.
 
 ## 4. Bằng chứng
 
 - Bản gốc cá nhân: `nop_bai/p1/goc/3.json` (commit `da17ab6`), `nop_bai/p2/goc/3.json` (commit `a38a4dd`)
-- Bản sau sửa: `nop_bai/p1/3.json` (commit `d9a1a67`, PR `#11`), `nop_bai/p2/3.json` (commit `a38a4dd`, đang tiếp tục chuẩn hóa sau kiểm chéo)
-- Ghi nhận khác: `QUYET_DINH.md` (mục `#7` và `#8`, PR `#17` và `#20`), `KIEM_CHEO.md` (biên bản `3 → 4` Phase 1, bàn giao Phase 2 và kiểm chéo Phase 2 `3 → 4`), `SO_ID.csv` (cập nhật `gid 1–16` tới F11; Hương đã nối tiếp tới F16)
+- Bản sau sửa: `nop_bai/p1/3.json` (commit `d9a1a67`, PR `#11`), `nop_bai/p2/3.json` (bản chuẩn hóa sau đối chiếu, giữ nguyên `nop_bai/p2/goc/3.json`)
+- Ghi nhận khác: `QUYET_DINH.md` (mục `#7`, `#8` và `#12`, PR `#17`, `#20` và bản cập nhật Phase 2), `KIEM_CHEO.md` (biên bản `3 → 4` Phase 1, bàn giao Phase 2, kiểm chéo `3 → 4` và biên bản bàn giao lại F11), `SO_ID.csv` (đủ `gid 1–17` tới F24)
 
 ## 5. Tự đánh giá và bài học rút ra
 
