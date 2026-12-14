@@ -80,3 +80,14 @@ Nguồn: main 540ee43, nop_bai/p2/3.json; ngày 14/12/2026. Chưa kiểm trực 
 | P2 | Quang → Trại | 7–11 | GID 1, 2, 3, 4 | Kích thước xe chưa ổn định; nổi bật Cyclist 3 dài F7–F8 lệch 66,4 cm, Van 4 dài F7–F11 lệch 48,1 cm, Car 1 rộng F7–F10 lệch 22 cm | Chờ Trại đối chiếu CVAT và sửa/xác nhận; xem docs/P2_QUANG_KIEM_TRA_TRAI.md |
 | P2 | Quang → Trại | 7–11 | Pedestrian 5–12, 15 | Chiều cao còn biến động; GID 8, 11, 12 có dài/rộng vượt 0,2 m; GID 6, 8, 11, 15 cao chênh hơn 0,2 m | Chờ chủ khúc rà từng frame theo bảng; không áp dụng dung sai bước chân cho chiều cao |
 | P2 | Quang → Trại | 7–10 | GID 10 | Bắt đầu lại F10; báo cáo Trại mô tả bị cây che ở F7–9, cần xác minh với giải trình Outside khúc Quang | Chờ đối chiếu camera/point cloud; chưa tự đổi Outside/Occluded |
+
+## Đồng bộ LWH F3 theo yêu cầu Quang — bản sau PR #35
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| P2 | Dũng ↔ Quang | 3–7 | GID 2, 3, 4, 5, 6, 7, 8, 12 | Quang yêu cầu lấy LWH F3 của Dũng tại nop_bai/p2/1.json (151c263) làm tham chiếu | Đã áp dụng cùng LWH cho mọi keyframe của 8 Track, kể cả Outside; 0 chênh LWH tại F3 so với nguồn; giữ đáy từng frame bằng điều chỉnh Z, giữ GID/class/yaw và các trạng thái |
+| P2 | Quang → Trại | 7 | 8 GID vừa đồng bộ | Kích thước bàn giao F7 đã đổi so với bản Trại hiện tại | Đã cập nhật docs/P2_QUANG_F7.csv và docs/P2_QUANG_BAN_GIAO_F7.md; chờ Trại kiểm CVAT, cập nhật 3.json và đối chiếu tiếp F11 với Hương; chưa xác nhận hai khúc đã khớp |
+
+Đây là đồng bộ số liệu theo lựa chọn trực tiếp của Quang, không phải kết luận kiểm trực quan mới. Xác nhận PASS của Dũng ở phần lịch sử áp dụng bản trước lần đổi LWH này. Không sửa P1, SO_ID.csv hay bất kỳ JSON gốc nào.
+
+Trạng thái bàn giao: Đã đồng bộ kích thước 8 GID theo Dũng, giữ nguyên đáy Cuboid và bàn giao F7 cho Trại. Nội dung nhận bàn giao đã đăng trên PR #36; chờ Trại xác nhận và thực hiện khúc tiếp theo.
