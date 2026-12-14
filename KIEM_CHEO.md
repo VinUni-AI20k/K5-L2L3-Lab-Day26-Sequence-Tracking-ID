@@ -91,3 +91,13 @@ Nguồn: `origin/main` (`89092d7`), `nop_bai/p2/4.json` (F11–F16). Đã đối
 | P2 | Trại → Hương | 11 | Pedestrian `gid 6`, `gid 9` | Lệch kích thước >15% tại frame gối F11 (`gid 6`: 0,40 m vs 0,55 m; `gid 9`: cao 1,76 m vs 1,51 m) | Chờ hai bên thống nhất kích thước tham chiếu |
 | P2 | Trại → Hương | 11–16 | Van `gid 4`, Pedestrian `gid 9, 10` | `Van gid 4` lệch dài 64,0 cm (4,47–5,11 m) và rộng 30,1 cm (2,03–2,33 m); chiều cao `gid 9` lệch 24,5 cm (1,51–1,76 m) và `gid 10` lệch 34,3 cm (1,59–1,93 m) | Chờ Hương rà và chuẩn hóa kích thước dọc Track |
 | P2 | Trại → Hương | 13–16 | `gid 1, 3, 10, 11` | `gid 11` Outside F13; `gid 1` và `gid 3` Outside F14 (`gid 1` có keyframe F11–12 trước Outside F14); `gid 10` Outside F16 — cần xác minh trực quan thời điểm vật rời vùng/khuất hết trên camera | Chờ Hương xác nhận trực quan trên CVAT |
+## Đồng bộ LWH F3 theo yêu cầu Quang — bản sau PR #35
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| P2 | Dũng ↔ Quang | 3–7 | GID 2, 3, 4, 5, 6, 7, 8, 12 | Quang yêu cầu lấy LWH F3 của Dũng tại nop_bai/p2/1.json (151c263) làm tham chiếu | Đã áp dụng cùng LWH cho mọi keyframe của 8 Track, kể cả Outside; 0 chênh LWH tại F3 so với nguồn; giữ đáy từng frame bằng điều chỉnh Z, giữ GID/class/yaw và các trạng thái |
+| P2 | Quang → Trại | 7 | 8 GID vừa đồng bộ | Kích thước bàn giao F7 đã đổi so với bản Trại hiện tại | Đã cập nhật docs/P2_QUANG_F7.csv và docs/P2_QUANG_BAN_GIAO_F7.md; chờ Trại kiểm CVAT, cập nhật 3.json và đối chiếu tiếp F11 với Hương; chưa xác nhận hai khúc đã khớp |
+
+Đây là đồng bộ số liệu theo lựa chọn trực tiếp của Quang, không phải kết luận kiểm trực quan mới. Xác nhận PASS của Dũng ở phần lịch sử áp dụng bản trước lần đổi LWH này. Không sửa P1, SO_ID.csv hay bất kỳ JSON gốc nào.
+
+Trạng thái bàn giao: Đã đồng bộ kích thước 8 GID theo Dũng, giữ nguyên đáy Cuboid và bàn giao F7 cho Trại. Nội dung nhận bàn giao đã đăng trên PR #36; chờ Trại xác nhận và thực hiện khúc tiếp theo.
