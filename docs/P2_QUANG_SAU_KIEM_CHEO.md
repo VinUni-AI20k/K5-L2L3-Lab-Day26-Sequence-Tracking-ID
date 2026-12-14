@@ -42,3 +42,7 @@ Không sửa P1, SO_ID.csv hoặc bản gốc P2. Không ghi toàn bộ lỗi đ
 ## Cập nhật xác nhận sau rà soát
 
 Dũng đã xác nhận PASS khúc Quang F3–F7 trong KIEM_CHEO.md tại commit aa7aa05 (đã vào main): GID 8 F6 cao độ hợp lệ, GID 2 F3–F7 khớp vật thể, chấp nhận giải trình GID 10. Các mục chờ trong phần lịch sử phía trên đã được Dũng xác nhận; không yêu cầu Quang sửa thêm các mục đó.
+
+## Đồng bộ sau bản chuẩn hóa của Dũng
+
+Theo yêu cầu Quang, đã đồng bộ LWH GID 2, 3, 4, 5, 6, 7, 8, 12 với F3 bản Dũng (151c263) trên mọi keyframe của tám Track, giữ nguyên đáy bằng dịch Z tương ứng nửa chênh H. File gốc giữ nguyên. Xác nhận PASS trước đây của Dũng áp dụng bản trước lần thay đổi này; lần sửa mới cần kiểm lại hình học và F7. Bảng F7 mới trong docs/P2_QUANG_F7.csv thay bảng cũ, chờ Trại tiếp nhận và nối kích thước đến F11.

@@ -36,3 +36,7 @@ Gán Cuboid Phase 1 và nối Track Phase 2 cho F3–F7. Đối chiếu F3 với
 Khúc cá nhân F3–F7 đã được Dũng xác nhận hợp lệ. Phần kiểm chéo Trại mới hoàn thành rà soát JSON, còn cần đối chiếu camera/point cloud và xác nhận bản sửa trước khi chốt biên bản.
 
 Các nguyên tắc từ những ca đã xử lý: giữ một GID cho cùng vật thể; phân biệt ra khỏi vùng với bị che; kiểm kích thước và cao độ ở từng frame, không chỉ kiểm đủ ID. Bản gốc phải giữ nguyên để đối chiếu trước và sau sửa.
+
+## 6. Cập nhật sau PR #35 của Dũng
+
+Theo lựa chọn của Quang, đã đồng bộ LWH của 8 GID (2, 3, 4, 5, 6, 7, 8, 12) với kích thước F3 của Dũng, áp dụng xuyên suốt Track và giữ nguyên cao độ đáy mỗi keyframe. Cập nhật bảng bàn giao F7 cho Trại. Bản này cần kiểm lại hình học sau đổi kích thước; xác nhận PASS trước đó không được tự coi là kiểm duyệt cho bản mới. Không sửa dữ liệu Phase 1 hoặc JSON gốc.
