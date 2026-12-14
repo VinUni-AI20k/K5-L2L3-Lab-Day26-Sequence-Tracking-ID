@@ -2,6 +2,7 @@
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
+| P2 – bàn giao trước kiểm chéo | Hương → Hùng | 11–16, bàn giao F16 | 12 Track, gid 1–11 và 16; F16 còn 8 vật (2, 4, 5, 6, 7, 8, 9, 16) | Đã kiểm đủ gid, không trùng, không còn Shape lẻ trong khúc; Outside đúng frame kế sau frame cuối (gid 11→F13, 1 và 3→F14, 10→F16, 4→F17); cập nhật SO_ID.csv, không cấp gid mới | Đã lưu bản gốc trước kiểm chéo (nop_bai/p2/goc/4.json); bàn giao F16 cho Hùng qua SO_ID.csv |
 | P2 – bàn giao trước kiểm chéo | Trại → Hương | 7–11, bàn giao F11 | 14 Track, gid 1–12, 15, 16; F11 có 12 vật | Đã kiểm khớp F7 với Quang (0 lỗi --track), đủ gid, không trùng, không còn Shape lẻ trong khúc; cập nhật SO_ID.csv (cấp mới gid 16) | Đã lưu bản gốc trước kiểm chéo (nop_bai/p2/goc/3.json); bàn giao F11 cho Hương |
 | P2 – bàn giao trước kiểm chéo | Quang → Trại | 3–7, bàn giao F7 | 15 Track, gid 1–15; F7 có 12 vật | Đã kiểm cấu trúc, đủ mã, không trùng, không còn Shape lẻ trong khúc; bảng nhận F7 tại docs/P2_QUANG_BAN_GIAO_F7.md và docs/P2_QUANG_F7.csv | Đã lưu bản gốc trước kiểm chéo; chưa xác nhận kiểm chéo trực quan hoàn tất |
 | P1 – cập nhật bản mới PR #12 | Quang ↔ Dũng | 3 | 15 khối mỗi bên | So với main 76ddd73: không báo thiếu/thừa hoặc khác lớp; còn 11 lệch kích thước >15%, 9 lệch hướng >15°. Các dòng kiểm trước là lịch sử của bản cũ. | Đã cập nhật tệp mới, chưa xác nhận hết khác biệt hoặc kiểm trực quan hoàn tất |
