@@ -2,6 +2,9 @@
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
+| P2 – cập nhật sau góp ý Dũng | Quang (chủ khúc) | 3–7 | GID 1, 3, 4 và Pedestrian 5–15 | Đã nhận backup sau sửa kích thước; biến động dài/rộng/cao trên các keyframe đang hiện đều dưới 1 cm, không còn biến động hàng chục cm như bản gốc. Giữ nguyên gid/class. | Đã cập nhật bản sau sửa; cần Dũng kiểm lại hình học, chi tiết docs/P2_QUANG_SAU_KIEM_CHEO.md |
+| P2 – giải trình Outside | Quang (chủ khúc) | 4–6 | GID 10 | Quang xác nhận vật thực sự ra khỏi vùng tại F4 rồi quay lại F5–F6, nhận diện là cùng một người. | Giữ Outside tại F4, cùng Track và gid 10; giải trình theo xác nhận Quang |
+| P2 – còn cần kiểm trực quan | Quang (chủ khúc) | 6 và 3–7 | GID 8, GID 2 | GID 8 F6 đã nâng tâm khoảng 70.4 cm, đáy mới -1.383 m, cao hơn F5/F7 khoảng 44 cm; GID 2 giữ box từ F3 đến F7. | Đã nhận bản chỉnh cao độ; còn cần xác nhận khớp mặt đường GID 8 và khớp vật thể GID 2, không ghi hoàn tất hai mục này |
 | P2 – bàn giao trước kiểm chéo | Trại → Hương | 7–11, bàn giao F11 | 14 Track, gid 1–12, 15, 16; F11 có 12 vật | Đã kiểm khớp F7 với Quang (0 lỗi --track), đủ gid, không trùng, không còn Shape lẻ trong khúc; cập nhật SO_ID.csv (cấp mới gid 16) | Đã lưu bản gốc trước kiểm chéo (nop_bai/p2/goc/3.json); bàn giao F11 cho Hương |
 | P2 – bàn giao trước kiểm chéo | Quang → Trại | 3–7, bàn giao F7 | 15 Track, gid 1–15; F7 có 12 vật | Đã kiểm cấu trúc, đủ mã, không trùng, không còn Shape lẻ trong khúc; bảng nhận F7 tại docs/P2_QUANG_BAN_GIAO_F7.md và docs/P2_QUANG_F7.csv | Đã lưu bản gốc trước kiểm chéo; chưa xác nhận kiểm chéo trực quan hoàn tất |
 | P1 – cập nhật bản mới PR #12 | Quang ↔ Dũng | 3 | 15 khối mỗi bên | So với main 76ddd73: không báo thiếu/thừa hoặc khác lớp; còn 11 lệch kích thước >15%, 9 lệch hướng >15°. Các dòng kiểm trước là lịch sử của bản cũ. | Đã cập nhật tệp mới, chưa xác nhận hết khác biệt hoặc kiểm trực quan hoàn tất |
