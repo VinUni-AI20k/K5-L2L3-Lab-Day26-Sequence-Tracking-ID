@@ -96,9 +96,22 @@ Nguồn: `origin/main` (`89092d7`), `nop_bai/p2/4.json` (F11–F16). Đã đối
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
 | P2 | Trại → Hương | 11–16 | 12 Track (`gid 1–11, 16`) | Đủ 12 Track, 0 Shape lẻ, không trùng/thiếu `gid`; khớp 12 `gid` tại F11 và khớp 8 `gid` (`2, 4–9, 16`) trong `SO_ID.csv` tại F16 | Đạt về cấu trúc và ID |
-| P2 | Trại → Hương | 11 | Pedestrian `gid 6`, `gid 9` | Lệch kích thước >15% tại frame gối F11 (`gid 6`: 0,40 m vs 0,55 m; `gid 9`: cao 1,76 m vs 1,51 m) | Chờ hai bên thống nhất kích thước tham chiếu |
-| P2 | Trại → Hương | 11–16 | Van `gid 4`, Pedestrian `gid 9, 10` | `Van gid 4` lệch dài 64,0 cm (4,47–5,11 m) và rộng 30,1 cm (2,03–2,33 m); chiều cao `gid 9` lệch 24,5 cm (1,51–1,76 m) và `gid 10` lệch 34,3 cm (1,59–1,93 m) | Chờ Hương rà và chuẩn hóa kích thước dọc Track |
-| P2 | Trại → Hương | 13–16 | `gid 1, 3, 10, 11` | `gid 11` Outside F13; `gid 1` và `gid 3` Outside F14 (`gid 1` có keyframe F11–12 trước Outside F14); `gid 10` Outside F16 — cần xác minh trực quan thời điểm vật rời vùng/khuất hết trên camera | Chờ Hương xác nhận trực quan trên CVAT |
+| P2 | Trại → Hương | 11 | Pedestrian `gid 6`, `gid 9` | Lệch kích thước >15% tại frame gối F11 (`gid 6`: 0,40 m vs 0,55 m; `gid 9`: cao 1,76 m vs 1,51 m) | Đã sửa: Hương chọn kích thước Trại tại F11 làm tham chiếu chung (gid 6 L=0.55 m; gid 9 H=1.51 m) và áp cho toàn Track. Ghép thử `--track` 5 người: hết dòng lệch F11. Chờ Trại xác nhận lại trên CVAT |
+| P2 | Trại → Hương | 11–16 | Van `gid 4`, Pedestrian `gid 9, 10` | `Van gid 4` lệch dài 64,0 cm (4,47–5,11 m) và rộng 30,1 cm (2,03–2,33 m); chiều cao `gid 9` lệch 24,5 cm (1,51–1,76 m) và `gid 10` lệch 34,3 cm (1,59–1,93 m) | Đã sửa: Hương chuẩn hóa LWH cả Track theo kích thước Trại tại F11 (Van 4.47/2.09/1.94; gid 9 H=1.51; gid 10 H=1.59; thêm gid 8 H=1.66), giữ nguyên cao độ đáy. Sửa trực tiếp `nop_bai/p2/4.json`; `goc/4.json` giữ nguyên. Chờ Trại xác nhận lại trên CVAT |
+| P2 | Trại → Hương | 13–16 | `gid 1, 3, 10, 11` | `gid 11` Outside F13; `gid 1` và `gid 3` Outside F14 (`gid 1` có keyframe F11–12 trước Outside F14); `gid 10` Outside F16 — cần xác minh trực quan thời điểm vật rời vùng/khuất hết trên camera | Hương đã xác nhận trực quan: Outside đúng thời điểm vật rời vùng. Không cần sửa |
+
+## Kiểm chéo Phase 2: Hương → Hùng
+
+Nguồn: `origin/main` (`d5a63c5`), `nop_bai/p2/5.json` (F16–F24), đối chiếu `nop_bai/p2/4.json` và `SO_ID.csv`. Cấu trúc đạt: 9 Track (gid 2, 4, 5, 6, 7, 8, 9, 16, 17), 0 Shape lẻ, không trùng/thiếu `gid`, mỗi `gid` một lớp. Điểm nối F16: 8 `gid` bàn giao nối đúng vật, đúng lớp, vị trí lệch 0.00–0.38 m, không tráo ID. Hùng đã cấp mới `gid 17` (Car, F19–24) và ghi vào `SO_ID.csv`.
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| P2 | Hương → Hùng | 16–24 | 9 Track | Kích thước dao động trong cùng Track, vượt ngưỡng: `gid 4` Van dài 77 cm; `gid 2` Car rộng 58 cm; `gid 7` Ped dài 55 cm; `gid 6` Ped dài 45 cm; `gid 8` Ped dài 37 cm; `gid 9` Ped dài 37 cm; `gid 5` Ped dài 33 cm; cao vượt 0,2 m ở `gid 2, 4, 7, 8, 9, 16` (lớn nhất 36 cm). Dài/rộng Pedestrian cho phép 0,2 m; chiều cao không được nới | Chờ Hùng sửa: chọn kích thước tham chiếu mỗi Track và áp ổn định, giữ đáy chạm đường |
+| P2 | Hương → Hùng | 16 | 8 `gid` nối (2, 4, 5–9, 16) | Kích thước lệch quá 15% so với khúc Hương tại F16: `gid 7, 8, 9` dài 0.99 m (Hùng) vs 0.71/0.58/0.82 m (Hương); `gid 2` rộng 2.04 vs 1.78 m; `gid 16` rộng 2.04 vs 1.87 m. `gid 4` Van lệch dài 5.11 vs 4.47 m (12.5%, dưới ngưỡng) | Chờ Hùng sửa: thống nhất kích thước tại F16 với khúc Hương; lưu ý Hùng đang dùng cùng một kích thước cho `gid 2` và `gid 16`, và cho `gid 7` và `gid 8`, cần vẽ lại theo từng vật |
+| P2 | Hương → Hùng | 18–21 | `gid 16` Car, `gid 2` Car | Không có keyframe (`gid 16` F18–21, `gid 2` F22–23) và không bật `Occluded`; trước đó cả hai bên đã ghi ở P1 là "sẽ bật Occluded (Q) ở Phase 2" cho các Car bị che hoàn toàn | Chờ Hùng sửa: tua F18–F24, bật `Occluded (Q)` ở frame Car bị che hoàn toàn nhưng vẫn còn trong vùng |
+| P2 | Hương → Hùng | 19 | `gid 17` Car @(39.2, 6.4) | Vật mới cách xe ghi hình ~39.7 m, sát ngưỡng 40 m; cần xác minh đủ ≥ 10 điểm LiDAR theo guideline | Chờ Hùng sửa: xác minh điểm LiDAR tại F19; nếu không đủ điều kiện thì xóa hoặc ghi quyết định vào `QUYET_DINH.md` |
+
+Hương đã xem trực quan trên CVAT và xác nhận: các Car `gid 2` và `gid 16` thực tế bị che hoàn toàn ở các frame không có keyframe, `gid 17` cần kiểm tra lại điểm LiDAR. Chưa chạy `Color by → Instance` toàn khúc.
 ## Đồng bộ LWH F3 theo yêu cầu Quang — bản sau PR #35
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |

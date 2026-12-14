@@ -31,19 +31,22 @@
   - Xử lý vật rời vùng gán bằng **Outside (`O`)** ngay frame kế sau frame cuối: `gid 11` từ F13, `gid 1` và `gid 3` từ F14, `gid 10` từ F16, `gid 4` từ F17.
   - Cập nhật `SO_ID.csv`: sửa `frame_cuoi` và bổ sung tọa độ frame cuối trong khúc; bàn giao 8 `gid` còn sống tại F16 (`2, 4, 5, 6, 7, 8, 9, 16`) cho Hùng.
   - Lưu bản gốc `nop_bai/p2/goc/4.json` trước kiểm chéo.
+  - **Sửa theo kiểm chéo Phase 2 của Trại (`3 → 4`):** chọn kích thước của Trại tại frame gối F11 làm tham chiếu chung và áp cho toàn Track trong `nop_bai/p2/4.json`, giữ nguyên cao độ đáy để khối vẫn chạm mặt đường: Van `gid 4` L/W/H = 4.47/2.09/1.94 m (trước lệch dài 64 cm, rộng 30 cm); Pedestrian `gid 6` L = 0.55 m (trước 0.40 m); `gid 8` H = 1.66 m, `gid 9` H = 1.51 m, `gid 10` H = 1.59 m (trước lệch cao 19–34 cm). Ghép thử `tools/ghep.py --track` đủ 5 người: hết dòng lệch tại F11. Đã xác nhận trực quan trên CVAT thời điểm Outside của `gid 1, 3, 10, 11` là đúng. `nop_bai/p2/goc/4.json` giữ nguyên.
 
 ## 4. Bằng chứng
 
 - Bản gốc cá nhân: `nop_bai/p1/goc/4.json` (commit `12d146a`), `nop_bai/p2/goc/4.json` (commit `dde1c4c`)
 - Sổ ID: `SO_ID.csv` (cập nhật `frame_cuoi` và tọa độ tới F16, commit `5f5a173`)
 - Quyết định: `QUYET_DINH.md` mục `#8` (frame 11 Trại – Hương) và `#9` (frame 16 Hương – Hùng)
-- Kiểm chéo: `KIEM_CHEO.md` (biên bản `3 → 4` Phase 1, dòng bàn giao `4 → 5` Phase 2)
+- Kiểm chéo: `KIEM_CHEO.md` (biên bản `3 → 4` Phase 1, dòng bàn giao `4 → 5` Phase 2, mục "Kiểm chéo Phase 2: Trại → Hương" với trạng thái đã sửa/đã xác nhận)
+- Bản sau sửa Phase 2: `nop_bai/p2/4.json` (nhánh `huong/p2-fix-trai-qc`)
 - Bàn giao cho Hùng: `SO_ID.csv` (8 `gid` còn sống tại F16: `2, 4, 5, 6, 7, 8, 9, 16`)
 
 ## 5. Hạn chế còn lại và bài học rút ra
 
-- **Hạn chế:** Track `Car` gid 2 và gid 16 không có keyframe ở F13 (CVAT nội suy từ F12 và F14); chưa kiểm chéo trực quan khúc 16–24 của Hùng ở Phase 2 (chờ Hùng nộp `nop_bai/p2/5.json`).
-- **Kết quả `python3 tools/kiem_tra.py --phase 2 --so-nguoi 5` (đã chạy):** CHƯA ĐẠT — 6 lỗi, 4 cảnh báo. Lỗi do thiếu bài của thành viên khác và hồ sơ nhóm chưa đủ: thiếu `nop_bai/p2/1.json`, `5.json`, `goc/5.json`, `nhom.json`; `group_report.md` còn chỗ `...`; mới có 2/5 báo cáo cá nhân. Cảnh báo: 4 tệp `.zip` ngoài `cvat/` chưa commit (đúng quy định, không đưa vào Git). Phần của Hương không bị báo lỗi thiếu `4.json` hay `goc/4.json`. `git diff --check`: sạch.
+- **Hạn chế:** Track `Car` gid 2 và gid 16 không có keyframe ở F13 (CVAT nội suy từ F12 và F14); các chỗ sửa kích thước được sửa trực tiếp trong `nop_bai/p2/4.json` nên task `P2` trên CVAT chưa đồng bộ, nếu xuất lại phải sửa lại 5 `gid` này; Trại chưa xác nhận lại các chỗ đã sửa.
+- **Kiểm chéo Phase 2 Hùng (`4 → 5`) đã ghi vào `KIEM_CHEO.md`:** cấu trúc đạt (9 Track, điểm nối F16 không tráo ID); 4 lỗi "chờ Hùng sửa": kích thước Track dao động vượt ngưỡng, kích thước F16 lệch >15% với khúc Hương ở gid 7/8/9 và gid 2/16, chưa bật `Occluded` cho Car bị che ở F18–21, `gid 17` sát ngưỡng 40 m. Hương đã xác nhận trực quan Car bị che hoàn toàn; chưa chạy `Color by → Instance` toàn khúc.
+- **Kết quả `python3 tools/kiem_tra.py --phase 2 --so-nguoi 5` (đã chạy lại sau khi sửa):** CHƯA ĐẠT — 1 lỗi, 4 cảnh báo. Lỗi duy nhất là thiếu `nop_bai/p2/nhom.json` (trưởng nhóm tạo khi ghép `--track`). Cảnh báo: 4 tệp `.zip` ngoài `cvat/` không đưa vào Git. Ghép thử `--track` còn 5 dòng lệch kích thước Pedestrian tại F16 (`gid 5–9`), giống hệt trước khi sửa, thuộc phạm vi đã chấp nhận ở quyết định `#9`. `git diff --check`: sạch.
 - **Bài học rút ra:**
   1. Khi merge Track, cần tua từng frame và kiểm tra keyframe; bỏ sót keyframe ở frame giữa làm vị trí đó bị nội suy, có thể lệch khỏi vật.
   2. Điểm nối frame gối phải đối chiếu cả lớp, kích thước, hướng và `gid` với người giữ khúc trước, không chỉ đếm số khối.
