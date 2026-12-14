@@ -29,13 +29,14 @@
   - Tạo task `P2` từ bản ghép Phase 1 đã khóa của nhóm (`nhom_p1.zip`), gộp toàn bộ cuboid khúc 7–11 thành **14 `CUBOID TRACK`** (0 Shape lẻ sót lại) và chuẩn hóa kích thước ổn định dọc từng Track trên các frame 8–11.
   - Kế thừa đúng 12 `gid` bàn giao từ Quang tại frame 7 (`1–9, 11, 12, 15`), xử lý chính xác 2 người đi bộ rời khỏi vùng quan sát bằng nút **Outside (`O`)** (`gid = 12` từ F9; `gid = 15` từ F10), nối lại đúng **`gid = 10`** cho người đi bộ áo trắng tái xuất hiện ở F10–11 sau khi bị cây che khuất trong F7–9, và cấp mới **`gid = 16`** cho chiếc `Car (31.56, 6.38)` xuất hiện từ F8–11.
   - Cập nhật `SO_ID.csv` đến F11 (16 dòng `gid 1–16`), kiểm tra khớp nối `tools/ghep.py --track` tại frame 7 với bài Quang (`2.json`) đạt `0` lỗi, lưu bản gốc `nop_bai/p2/goc/3.json` và bàn giao 12 `gid` tại frame 11 (`1–11, 16`) cho Hương.
-  - *(Phần kiểm chéo Phase 2 `3 → 4` và tổng hợp cuối `SO_ID.csv` cho F12–24 sẽ cập nhật tiếp khi Hương và Hùng hoàn tất đẩy Phase 2).*
+  - **Kiểm chéo Phase 2 khúc 11–16 của Hương (`3 → 4`):** Đối chiếu `nop_bai/p2/4.json` xác nhận đạt 12/12 Track (`gid 1–11, 16`), 0 Shape lẻ, khớp tập `gid` F11 và F16 (`SO_ID.csv`); đã ghi nhận vào `KIEM_CHEO.md` các điểm cần Hương kiểm tra lại gồm 2 lệch kích thước tại F11 (`gid 6, 9`), biến động kích thước của `Van gid 4` và chiều cao `gid 9, 10`, cùng xác minh trực quan `Outside` ở `gid 1, 3, 10, 11`.
+  - **Cập nhật tiếp theo (đang thực hiện):** Tiếp nhận phản hồi kiểm chéo từ Quang (`docs/P2_QUANG_KIEM_TRA_TRAI.md`), giữ nguyên `nop_bai/p2/goc/3.json`, chỉnh sửa chuẩn hóa kích thước các Track trên `nop_bai/p2/3.json` theo kích thước đồng bộ của nhóm, và cập nhật nốt phần F16–24 vào `SO_ID.csv` sau khi Hùng (`STT 5`) hoàn tất nộp Phase 2.
 
 ## 4. Bằng chứng
 
 - Bản gốc cá nhân: `nop_bai/p1/goc/3.json` (commit `da17ab6`), `nop_bai/p2/goc/3.json` (commit `a38a4dd`)
-- Bản sau sửa: `nop_bai/p1/3.json` (commit `d9a1a67`, PR `#11`), `nop_bai/p2/3.json` (commit `a38a4dd`)
-- Ghi nhận khác: `QUYET_DINH.md` (mục `#7` và `#8`, PR `#17` và `#20`), `KIEM_CHEO.md` (biên bản `3 → 4` Phase 1 và bàn giao Phase 2), `SO_ID.csv` (cập nhật `gid 1–16` tới F11)
+- Bản sau sửa: `nop_bai/p1/3.json` (commit `d9a1a67`, PR `#11`), `nop_bai/p2/3.json` (commit `a38a4dd`, đang tiếp tục chuẩn hóa sau kiểm chéo)
+- Ghi nhận khác: `QUYET_DINH.md` (mục `#7` và `#8`, PR `#17` và `#20`), `KIEM_CHEO.md` (biên bản `3 → 4` Phase 1, bàn giao Phase 2 và kiểm chéo Phase 2 `3 → 4`), `SO_ID.csv` (cập nhật `gid 1–16` tới F11; Hương đã nối tiếp tới F16)
 
 ## 5. Tự đánh giá và bài học rút ra
 

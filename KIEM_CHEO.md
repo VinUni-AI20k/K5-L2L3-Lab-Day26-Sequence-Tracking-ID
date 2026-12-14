@@ -80,3 +80,14 @@ Nguồn: main 540ee43, nop_bai/p2/3.json; ngày 14/12/2026. Chưa kiểm trực 
 | P2 | Quang → Trại | 7–11 | GID 1, 2, 3, 4 | Kích thước xe chưa ổn định; nổi bật Cyclist 3 dài F7–F8 lệch 66,4 cm, Van 4 dài F7–F11 lệch 48,1 cm, Car 1 rộng F7–F10 lệch 22 cm | Chờ Trại đối chiếu CVAT và sửa/xác nhận; xem docs/P2_QUANG_KIEM_TRA_TRAI.md |
 | P2 | Quang → Trại | 7–11 | Pedestrian 5–12, 15 | Chiều cao còn biến động; GID 8, 11, 12 có dài/rộng vượt 0,2 m; GID 6, 8, 11, 15 cao chênh hơn 0,2 m | Chờ chủ khúc rà từng frame theo bảng; không áp dụng dung sai bước chân cho chiều cao |
 | P2 | Quang → Trại | 7–10 | GID 10 | Bắt đầu lại F10; báo cáo Trại mô tả bị cây che ở F7–9, cần xác minh với giải trình Outside khúc Quang | Chờ đối chiếu camera/point cloud; chưa tự đổi Outside/Occluded |
+
+## Kiểm chéo Phase 2: Trại → Hương
+
+Nguồn: `origin/main` (`89092d7`), `nop_bai/p2/4.json` (F11–F16). Đã đối chiếu JSON và khớp nối F11 (`--track`); chờ Hương kiểm tra lại trực quan trên CVAT.
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| P2 | Trại → Hương | 11–16 | 12 Track (`gid 1–11, 16`) | Đủ 12 Track, 0 Shape lẻ, không trùng/thiếu `gid`; khớp 12 `gid` tại F11 và khớp 8 `gid` (`2, 4–9, 16`) trong `SO_ID.csv` tại F16 | Đạt về cấu trúc và ID |
+| P2 | Trại → Hương | 11 | Pedestrian `gid 6`, `gid 9` | Lệch kích thước >15% tại frame gối F11 (`gid 6`: 0,40 m vs 0,55 m; `gid 9`: cao 1,76 m vs 1,51 m) | Chờ hai bên thống nhất kích thước tham chiếu |
+| P2 | Trại → Hương | 11–16 | Van `gid 4`, Pedestrian `gid 9, 10` | `Van gid 4` lệch dài 64,0 cm (4,47–5,11 m) và rộng 30,1 cm (2,03–2,33 m); chiều cao `gid 9` lệch 24,5 cm (1,51–1,76 m) và `gid 10` lệch 34,3 cm (1,59–1,93 m) | Chờ Hương rà và chuẩn hóa kích thước dọc Track |
+| P2 | Trại → Hương | 13–16 | `gid 1, 3, 10, 11` | `gid 11` Outside F13; `gid 1` và `gid 3` Outside F14 (`gid 1` có keyframe F11–12 trước Outside F14); `gid 10` Outside F16 — cần xác minh trực quan thời điểm vật rời vùng/khuất hết trên camera | Chờ Hương xác nhận trực quan trên CVAT |
